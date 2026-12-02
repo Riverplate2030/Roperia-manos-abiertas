@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="108" fill="#273576"/>
+  <rect x="36" y="36" width="440" height="440" rx="82" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="10"/>
+  <text x="256" y="276" text-anchor="middle" font-family="Rubik, Arial, Helvetica, sans-serif" font-size="198" font-weight="700" letter-spacing="-6" fill="#FFFFFF">OB</text>
+  <text x="256" y="380" text-anchor="middle" font-family="Rubik, Arial, Helvetica, sans-serif" font-size="60" font-weight="600" letter-spacing="14" fill="rgba(255,255,255,0.92)">SALTA</text>
+</svg>
