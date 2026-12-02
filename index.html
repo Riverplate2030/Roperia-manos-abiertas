@@ -2066,17 +2066,20 @@ h1, h2, h3, h4 {
           </div>
 
           <div class="card">
-            <h3 class="card-title" style="margin-bottom:10px;">❄️ Pan en Freezers</h3>
+            <h3 class="card-title" style="margin-bottom:10px;">❄️ Freezers</h3>
             <div id="almacen-freezers-grid" class="freezer-grid"></div>
           </div>
 
           <div class="card">
-            <div class="card-header-row" style="margin-bottom:10px;gap:8px;">
-              <h3 class="card-title">🥫 Listado de Almacén General</h3>
+            <div class="card-header-row" style="margin-bottom:10px;gap:8px;flex-wrap:wrap;">
               <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <h3 class="card-title" style="margin:0;">🥫 Listado de Almacén General</h3>
                 <span id="almacen-count-badge" class="count-badge">0 insumos</span>
+              </div>
+              <div class="almacen-header-actions">
+                <button type="button" id="btn-toggle-almacen-list" class="btn btn-outline btn-sm" aria-expanded="true">▲ Contraer</button>
                 <button type="button" id="btn-almacen-notas" class="btn btn-accent btn-sm btn-novedades">
-                  <span>📝 Notas / Observaciones</span>
+                  <span>📝 Notas</span>
                   <span id="almacen-notas-badge" class="novedad-badge" hidden>0</span>
                 </button>
                 <button type="button" id="btn-add-almacen-item" class="btn btn-primary btn-sm">
@@ -2085,14 +2088,22 @@ h1, h2, h3, h4 {
                 </button>
               </div>
             </div>
-            <div class="toolbar" style="margin-bottom:10px;">
-              <div class="search-box">
-                <span class="search-icon" data-ui-icon="search"></span>
-                <input type="search" id="almacen-search" placeholder="Buscar insumo (ej. latas de atún, fideos, arroz)..." autocomplete="off" />
-                <button type="button" id="btn-clear-almacen-search" class="search-clear" hidden aria-label="Limpiar búsqueda">×</button>
+            <div id="almacen-general-collapsible">
+              <div class="almacen-search-row">
+                <div class="search-box">
+                  <span class="search-icon" data-ui-icon="search"></span>
+                  <input type="search" id="almacen-search" placeholder="Buscar insumo (ej. arroz, fideos, shampoo)..." autocomplete="off" />
+                  <button type="button" id="btn-clear-almacen-search" class="search-clear" hidden aria-label="Limpiar búsqueda">×</button>
+                </div>
+                <select id="almacen-expiry-filter" class="select-input" aria-label="Filtrar por vencimiento">
+                  <option value="all">Todos</option>
+                  <option value="critical">⚠️ Vencidos y por vencer</option>
+                  <option value="expired">🔴 Solo vencidos</option>
+                  <option value="soon">🟠 Por vencer (≤ 14 días)</option>
+                </select>
               </div>
+              <div id="almacen-list-wrap" class="table-wrap"></div>
             </div>
-            <div id="almacen-list-wrap" class="table-wrap"></div>
           </div>
 
           <div class="card">
@@ -2893,27 +2904,54 @@ h1, h2, h3, h4 {
     </div>
   </div>
 
-  <!-- MODAL: PAN EN FREEZER (CANTIDAD + OBSERVACIÓN) -->
+  <!-- MODAL: PRODUCTO EN FREEZER (ETIQUETA + CANTIDAD + VENCIMIENTO) -->
   <div id="modal-freezer" class="modal-backdrop" hidden role="dialog" aria-modal="true">
     <div class="modal-sheet">
       <div class="modal-header">
-        <h2 id="modal-freezer-title">Pan en Freezer</h2>
+        <h2 id="modal-freezer-title">Agregar producto al Freezer</h2>
         <button type="button" class="modal-close" data-close-modal="modal-freezer" aria-label="Cerrar">×</button>
       </div>
       <form id="freezer-form" class="modal-body stack-form">
         <input type="hidden" id="freezer-form-id" />
-        <input type="hidden" id="freezer-form-mode" value="add" />
-        <div class="field" id="freezer-bags-field">
-          <label id="freezer-bags-label" for="freezer-form-bags">Cantidad de bolsas de pan</label>
-          <input id="freezer-form-bags" type="number" min="0" required value="2" inputmode="numeric" />
-        </div>
+        <input type="hidden" id="freezer-form-item-id" />
         <div class="field">
-          <label for="freezer-form-note">Observación (opcional)</label>
-          <textarea id="freezer-form-note" rows="3" placeholder="Ej. Consumir primero todo el pan de este freezer o de la cocina..."></textarea>
+          <label for="freezer-form-name">Producto / Etiqueta *</label>
+          <input id="freezer-form-name" type="text" required placeholder="Ej. Pan, Gaseosa, Fiambre, Dulce..." />
+        </div>
+        <div class="two-col-fields">
+          <div class="field">
+            <label for="freezer-form-bags">Cantidad *</label>
+            <input id="freezer-form-bags" type="number" min="0" required value="1" inputmode="numeric" />
+          </div>
+          <div class="field">
+            <label for="freezer-form-expiry">Vencimiento (opcional)</label>
+            <input id="freezer-form-expiry" type="date" />
+          </div>
         </div>
         <div class="modal-footer modal-footer--inline">
           <button type="button" class="btn btn-ghost" data-close-modal="modal-freezer">Cancelar</button>
           <button type="submit" class="btn btn-primary">Guardar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: NOTAS DEL FREEZER -->
+  <div id="modal-freezer-note" class="modal-backdrop" hidden role="dialog" aria-modal="true">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h2 id="modal-freezer-note-title">📝 Notas del Freezer</h2>
+        <button type="button" class="modal-close" data-close-modal="modal-freezer-note" aria-label="Cerrar">×</button>
+      </div>
+      <form id="freezer-note-form" class="modal-body stack-form">
+        <input type="hidden" id="freezer-note-form-id" />
+        <div class="field">
+          <label for="freezer-note-form-text">Notas</label>
+          <textarea id="freezer-note-form-text" rows="3" placeholder="Ej. Consumir primero el pan de este freezer, revisar gaseosas..."></textarea>
+        </div>
+        <div class="modal-footer modal-footer--inline">
+          <button type="button" class="btn btn-ghost" data-close-modal="modal-freezer-note">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Guardar nota</button>
         </div>
       </form>
     </div>

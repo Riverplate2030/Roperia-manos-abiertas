@@ -724,11 +724,16 @@
           }</div>${del.notes ? `<div class="muted-text" style="font-size:0.78rem;margin-top:4px;">📝 ${escapeHtml(del.notes)}</div>` : ''}`
         : '';
 
+      const obsText = (del && del.notes ? del.notes.trim() : '') || (p.notes ? p.notes.trim() : '');
+      const obsFlagHtml = obsText
+        ? `<span class="obs-flag-badge" title="${escapeHtml(obsText)}">📝 Observación</span>`
+        : '';
+
       return `
         <tr class="${del ? 'row-delivered' : ''}">
           <td class="cell-avatar">${renderAvatarHtml(p)}</td>
           <td class="person-name-cell">
-            <strong>${escapeHtml(p.full_name)}</strong>
+            <strong>${escapeHtml(p.full_name)}</strong>${obsFlagHtml}
             <div style="margin-top:2px;">${genderPillHtml(p.gender)} <small class="muted-text">· ${escapeHtml(formatPersonMeta(p))}</small></div>
             ${chipsHtml}
           </td>

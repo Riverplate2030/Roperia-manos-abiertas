@@ -2813,9 +2813,6 @@ window.RoperiaDB = (() => {
     const items = isCloudMode() ? await listAlmacenItems() : ensureLocalAlmacenSeed().items;
     const target = items.find((x) => x.id === itemId);
     if (!target) return;
-    if (FIXED_MERIENDA_IDS.has(target.id) || (target.section === 'merienda' && FIXED_MERIENDA_NAMES.has(normalizeTextKey(target.name)))) {
-      throw new Error('Las tarjetas base Té y Azúcar se pueden renombrar o poner en 0, no eliminar.');
-    }
     if (isCloudMode()) {
       await supabaseRequest(`/rest/v1/almacen_items?id=eq.${encodeURIComponent(itemId)}`, { method: 'DELETE' });
     } else {
@@ -2823,23 +2820,49 @@ window.RoperiaDB = (() => {
     }
   }
 
-  async function updateAlmacenFreezer(freezerId, { has_bread, bags, note, actionType, actionQty }) {
-    if (!canEditAlmacen()) {
-      throw new Error('No tenés autorización para modificar los freezers del Almacén. Pedile permiso al Administrador.');
+  function decodeFreezerPayload(rawNote, fallbackBags = 0) {
+    const str = String(rawNote || '').trim();
+    if (str.startsWith('{"__v":2')) {
+      try {
+        const parsed = JSON.parse(str);
+        const items = Array.isArray(parsed.items)
+          ? parsed.items.map((it) => ({
+              id: String(it.id || generateId()),
+              name: String(it.name || 'Producto').trim(),
+              qty: Math.max(0, parseInt(it.qty, 10) || 0),
+              expiry_date: String(it.expiry_date || '').trim()
+            }))
+          : [];
+        return { items, note: String(parsed.note || '').trim() };
+      } catch (_) {}
     }
-    const u = getCurrentUser();
-    const { freezers } = ensureLocalAlmacenSeed();
-    const f = freezers.find((x) => x.id === freezerId);
-    if (!f) throw new Error('Freezer no encontrado.');
-    const cleanBags = Math.max(0, parseInt(bags, 10) || 0);
-    f.bags = cleanBags;
-    f.has_bread = has_bread !== undefined ? Boolean(has_bread) : cleanBags > 0;
-    if (!f.has_bread) f.bags = 0;
-    if (note !== undefined) f.note = String(note || '').trim();
-    f.updated_by = u ? u.name : 'Voluntario';
-    f.updated_at = new Date().toISOString();
-    writeJSON(KEYS.ALMACEN_FREEZERS, freezers);
+    const items = [];
+    const nBags = Math.max(0, parseInt(fallbackBags, 10) || 0);
+    if (nBags > 0) {
+      items.push({ id: 'legacy-pan', name: 'Pan', qty: nBags, expiry_date: '' });
+    }
+    return { items, note: str };
+  }
 
+  function encodeFreezerPayload(items, note) {
+    return JSON.stringify({
+      __v: 2,
+      items: (items || []).map((it) => ({
+        id: String(it.id || generateId()),
+        name: String(it.name || '').trim(),
+        qty: Math.max(0, parseInt(it.qty, 10) || 0),
+        expiry_date: String(it.expiry_date || '').trim()
+      })),
+      note: String(note || '').trim()
+    });
+  }
+
+  async function persistFreezerRecord(f) {
+    const freezers = ensureLocalAlmacenSeed().freezers;
+    const idx = freezers.findIndex((x) => x.id === f.id);
+    if (idx >= 0) freezers[idx] = f;
+    else freezers.push(f);
+    writeJSON(KEYS.ALMACEN_FREEZERS, freezers);
     if (isCloudMode()) {
       try {
         await supabaseRequest('/rest/v1/almacen_freezers?on_conflict=id', {
@@ -2849,15 +2872,156 @@ window.RoperiaDB = (() => {
         });
       } catch (_) {}
     }
+  }
 
+  async function getFreezerById(freezerId) {
+    const list = await listAlmacenFreezers();
+    const f = list.find((x) => x.id === freezerId);
+    if (!f) throw new Error('Freezer no encontrado.');
+    return Object.assign({}, f);
+  }
+
+  async function saveFreezerItem(freezerId, { id, name, qty, expiry_date }) {
+    if (!canEditAlmacen()) throw new Error('No tenés autorización para modificar los freezers.');
+    const cleanName = String(name || '').trim();
+    if (!cleanName) throw new Error('Escribí el nombre del producto (ej. Pan, Fiambre, Gaseosa...).');
+    const cleanQty = Math.max(0, parseInt(qty, 10) || 0);
+    const cleanExp = String(expiry_date || '').trim();
+    const u = getCurrentUser();
+    const f = await getFreezerById(freezerId);
+    const payload = decodeFreezerPayload(f.note, f.bags);
+    let actionType = 'in';
+    let actionQty = Math.max(1, cleanQty);
+
+    if (id) {
+      const idx = payload.items.findIndex((x) => x.id === id);
+      if (idx >= 0) {
+        const diff = cleanQty - (payload.items[idx].qty || 0);
+        actionType = diff >= 0 ? 'in' : 'out';
+        actionQty = Math.abs(diff);
+        payload.items[idx] = { id, name: cleanName, qty: cleanQty, expiry_date: cleanExp };
+      } else {
+        payload.items.push({ id: generateId(), name: cleanName, qty: cleanQty, expiry_date: cleanExp });
+      }
+    } else {
+      payload.items.push({ id: generateId(), name: cleanName, qty: cleanQty, expiry_date: cleanExp });
+    }
+
+    const totalQty = payload.items.reduce((s, it) => s + (Number(it.qty) || 0), 0);
+    f.bags = totalQty;
+    f.has_bread = totalQty > 0;
+    f.note = encodeFreezerPayload(payload.items, payload.note);
+    f.updated_by = u ? u.name : 'Voluntario';
+    f.updated_at = new Date().toISOString();
+    await persistFreezerRecord(f);
+
+    if (actionQty > 0) {
+      await recordAlmacenMovement({
+        item_name: cleanName,
+        unit: 'u.',
+        action: actionType,
+        qty: actionQty,
+        location: f.label,
+        note: cleanExp ? `Vence ${cleanExp}` : ''
+      });
+    }
+    return f;
+  }
+
+  async function adjustFreezerItemQty(freezerId, itemId, delta) {
+    if (!canEditAlmacen()) throw new Error('No tenés autorización para modificar los freezers.');
+    const u = getCurrentUser();
+    const f = await getFreezerById(freezerId);
+    const payload = decodeFreezerPayload(f.note, f.bags);
+    const it = payload.items.find((x) => x.id === itemId);
+    if (!it) return f;
+    const prev = Math.max(0, Number(it.qty) || 0);
+    const next = Math.max(0, prev + (parseInt(delta, 10) || 0));
+    if (next === prev) return f;
+    it.qty = next;
+    const totalQty = payload.items.reduce((s, x) => s + (Number(x.qty) || 0), 0);
+    f.bags = totalQty;
+    f.has_bread = totalQty > 0;
+    f.note = encodeFreezerPayload(payload.items, payload.note);
+    f.updated_by = u ? u.name : 'Voluntario';
+    f.updated_at = new Date().toISOString();
+    await persistFreezerRecord(f);
+    await recordAlmacenMovement({
+      item_name: it.name,
+      unit: 'u.',
+      action: next > prev ? 'in' : 'out',
+      qty: Math.abs(next - prev),
+      location: f.label,
+      note: ''
+    });
+    return f;
+  }
+
+  async function deleteFreezerItem(freezerId, itemId) {
+    if (!canEditAlmacen()) throw new Error('No tenés autorización para modificar los freezers.');
+    const u = getCurrentUser();
+    const f = await getFreezerById(freezerId);
+    const payload = decodeFreezerPayload(f.note, f.bags);
+    const removed = payload.items.find((x) => x.id === itemId);
+    payload.items = payload.items.filter((x) => x.id !== itemId);
+    const totalQty = payload.items.reduce((s, x) => s + (Number(x.qty) || 0), 0);
+    f.bags = totalQty;
+    f.has_bread = totalQty > 0;
+    f.note = encodeFreezerPayload(payload.items, payload.note);
+    f.updated_by = u ? u.name : 'Voluntario';
+    f.updated_at = new Date().toISOString();
+    await persistFreezerRecord(f);
+    if (removed && (removed.qty || 0) > 0) {
+      await recordAlmacenMovement({
+        item_name: removed.name,
+        unit: 'u.',
+        action: 'out',
+        qty: removed.qty,
+        location: f.label,
+        note: 'Retirado del freezer'
+      });
+    }
+    return f;
+  }
+
+  async function saveFreezerNote(freezerId, noteText) {
+    if (!canEditAlmacen()) throw new Error('No tenés autorización para modificar las notas del freezer.');
+    const u = getCurrentUser();
+    const f = await getFreezerById(freezerId);
+    const payload = decodeFreezerPayload(f.note, f.bags);
+    payload.note = String(noteText || '').trim();
+    const totalQty = payload.items.reduce((s, x) => s + (Number(x.qty) || 0), 0);
+    f.bags = totalQty;
+    f.has_bread = totalQty > 0;
+    f.note = encodeFreezerPayload(payload.items, payload.note);
+    f.updated_by = u ? u.name : 'Voluntario';
+    f.updated_at = new Date().toISOString();
+    await persistFreezerRecord(f);
+    return f;
+  }
+
+  async function updateAlmacenFreezer(freezerId, { has_bread, bags, note, actionType, actionQty }) {
+    if (!canEditAlmacen()) {
+      throw new Error('No tenés autorización para modificar los freezers del Almacén. Pedile permiso al Administrador.');
+    }
+    const u = getCurrentUser();
+    const f = await getFreezerById(freezerId);
+    const cleanBags = Math.max(0, parseInt(bags, 10) || 0);
+    f.bags = cleanBags;
+    f.has_bread = has_bread !== undefined ? Boolean(has_bread) : cleanBags > 0;
+    if (!f.has_bread) f.bags = 0;
+    if (note !== undefined) f.note = String(note || '').trim();
+    f.updated_by = u ? u.name : 'Voluntario';
+    f.updated_at = new Date().toISOString();
+    await persistFreezerRecord(f);
     if (actionType) {
       await recordAlmacenMovement({
-        item_name: 'Pan',
-        unit: 'bolsas',
+        item_name: 'Freezer',
+        unit: 'u.',
         action: actionType,
         qty: Math.max(1, Number(actionQty) || 1),
         location: f.label,
-        note: f.has_bread ? (f.note || 'Pan disponible') : 'Se quitó / sin pan'
+        note: f.has_bread ? 'Actualizado' : 'Vaciado'
       });
     }
     return f;
@@ -3010,6 +3174,11 @@ window.RoperiaDB = (() => {
     adjustAlmacenItemQty,
     deleteAlmacenItem,
     updateAlmacenFreezer,
+    decodeFreezerPayload,
+    saveFreezerItem,
+    adjustFreezerItemQty,
+    deleteFreezerItem,
+    saveFreezerNote,
     listFoundationVideos,
     addFoundationVideo,
     deleteFoundationVideo,
