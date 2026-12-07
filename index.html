@@ -11,12 +11,12 @@
 
   <title>Obra Bañadores</title>
 
-  <link rel="manifest" href="/manifest.webmanifest?v=19" />
-  <link rel="shortcut icon" href="/favicon.ico?v=19" />
-  <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png?v=19" />
-  <link rel="icon" type="image/png" sizes="512x512" href="/icons/icon-512.png?v=19" />
-  <link rel="icon" type="image/svg+xml" href="/icons/icon.svg?v=19" />
-  <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png?v=19" />
+  <link rel="manifest" href="/manifest.webmanifest?v=23" />
+  <link rel="shortcut icon" href="/favicon.ico?v=23" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png?v=23" />
+  <link rel="icon" type="image/png" sizes="512x512" href="/icons/icon-512.png?v=23" />
+  <link rel="icon" type="image/svg+xml" href="/icons/icon.svg?v=23" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png?v=23" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1550,7 +1550,7 @@ h1, h2, h3, h4 {
 }
 .freezer-item-name {
   font-weight: 700;
-  font-size: 0.88rem;
+  font-size: 1.02rem;
   color: var(--ma-heading);
 }
 .freezer-item-controls {
@@ -1606,6 +1606,32 @@ h1, h2, h3, h4 {
   background: var(--ma-surface-soft);
 }
 
+.padron-new-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  margin-bottom: 10px;
+  border-radius: 12px;
+  background: var(--ma-surface);
+  border: 2px solid #0f766e;
+  box-shadow: 0 2px 6px rgba(15, 118, 110, 0.1);
+}
+.padron-new-banner-lbl {
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--ma-heading);
+}
+.padron-new-banner-num {
+  font-size: 1.65rem;
+  font-weight: 800;
+  color: #0f766e;
+  line-height: 1;
+}
+[data-theme="dark"] .padron-new-banner-num {
+  color: #2dd4bf;
+}
 .padron-stats-grid--5 {
   grid-template-columns: repeat(5, minmax(0, 1fr));
 }
@@ -1618,12 +1644,19 @@ h1, h2, h3, h4 {
 [data-theme="dark"] .padron-stat-card--new .padron-stat-num {
   color: #2dd4bf;
 }
-@media (max-width: 720px) {
-  .padron-stats-grid--5 {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+@media (max-width: 600px) {
+  .padron-stats-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 6px !important;
   }
-  .padron-stats-grid--5 .padron-stat-card--new {
-    grid-column: 1 / -1;
+  .padron-stat-card {
+    padding: 8px 4px !important;
+  }
+  .padron-stat-num {
+    font-size: 1.25rem !important;
+  }
+  .padron-stat-lbl {
+    font-size: 0.68rem !important;
   }
 }
 .new-person-badge {
@@ -1837,9 +1870,9 @@ h1, h2, h3, h4 {
   font-size: 0.8rem;
 }
 .freezer-item-unit {
-  font-size: 0.78rem;
+  font-size: 0.9rem;
   color: var(--ma-muted);
-  font-weight: 500;
+  font-weight: 600;
 }
 
 /* Almacén General: barra de filtros izquierda + Ver derecha sin encimarse */
@@ -2170,12 +2203,22 @@ h1, h2, h3, h4 {
 
             <div class="summary-stats-strip">
               <div class="summary-stat-block">
-                <strong id="day-people-count" class="summary-num-xl">0</strong>
+                <div class="summary-stat-val-row">
+                  <span class="summary-stat-icon" aria-hidden="true">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                  </span>
+                  <strong id="day-people-count" class="summary-num-xl">0</strong>
+                </div>
                 <span>personas atendidas</span>
               </div>
               <div class="summary-stat-divider"></div>
               <div class="summary-stat-block">
-                <strong id="day-garments-count" class="summary-num-xl">0</strong>
+                <div class="summary-stat-val-row">
+                  <span class="summary-stat-icon" aria-hidden="true">
+                    <svg width="36" height="26" viewBox="0 0 38 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 4.5c.8 1.2 1.8 1.8 3 1.8s2.2-.6 3-1.8L16 7l-1.6 3.2-1.9-.8V20H4.5V9.4l-1.9.8L1 7l4.5-2.5z"/><path d="M22 4h11l1.5 16h-4.8L27.5 11.5 25.3 20h-4.8L22 4z"/><line x1="21.7" y1="7.5" x2="33.3" y2="7.5"/></svg>
+                  </span>
+                  <strong id="day-garments-count" class="summary-num-xl">0</strong>
+                </div>
                 <span>prendas registradas</span>
               </div>
             </div>
@@ -2235,14 +2278,15 @@ h1, h2, h3, h4 {
             </div>
           </div>
 
-          <div class="padron-stats-grid padron-stats-grid--5" aria-label="Resumen del Padrón">
+          <div class="padron-new-banner" aria-label="Total de personas nuevas">
+            <span class="padron-new-banner-lbl">🆕 Total de personas nuevas</span>
+            <strong id="padron-stat-new" class="padron-new-banner-num">0</strong>
+          </div>
+
+          <div class="padron-stats-grid" aria-label="Resumen del Padrón">
             <div class="padron-stat-card padron-stat-card--total">
               <strong id="padron-stat-total" class="padron-stat-num">0</strong>
               <span class="padron-stat-lbl">Total en Padrón</span>
-            </div>
-            <div class="padron-stat-card padron-stat-card--new">
-              <strong id="padron-stat-new" class="padron-stat-num">0</strong>
-              <span class="padron-stat-lbl">Personas nuevas</span>
             </div>
             <div class="padron-stat-card padron-stat-card--h">
               <strong id="padron-stat-h" class="padron-stat-num">0</strong>
@@ -2602,6 +2646,12 @@ h1, h2, h3, h4 {
                 <div id="merienda-today-date" class="insumos-section-banner-sub">Retiros de nuestra área · reinicio diario a cero</div>
               </div>
               <div class="insumos-banner-actions">
+                <div class="date-mini-bar" aria-label="Fecha de Merienda">
+                  <button type="button" id="btn-merienda-prev-day" class="date-nav-btn" aria-label="Día anterior">‹</button>
+                  <input type="date" id="merienda-date" class="date-input-dark" aria-label="Fecha de Merienda" />
+                  <button type="button" id="btn-merienda-next-day" class="date-nav-btn" aria-label="Día siguiente">›</button>
+                  <button type="button" id="btn-merienda-wednesday" class="date-nav-pill">Miércoles</button>
+                </div>
                 <button type="button" class="btn-banner" data-insumos-pdf="merienda">📄 PDF</button>
                 <button type="button" class="btn-banner btn-novedades" data-open-section-nota="Merienda">
                   <span>📝 Notas</span>
@@ -2653,7 +2703,13 @@ h1, h2, h3, h4 {
                 <input type="search" id="almacen-search" placeholder="Buscar producto en Almacén General (ej. arroz, fideos, atún)..." autocomplete="off" />
                 <button type="button" id="btn-clear-almacen-search" class="search-clear" hidden aria-label="Limpiar búsqueda">×</button>
               </div>
-              <div class="almacen-filter-bar">
+              <div class="almacen-filter-bar" style="margin-bottom:6px;">
+                <div class="date-mini-bar" style="background:var(--ma-navy);border-radius:8px;padding:3px 6px;" aria-label="Fecha de Almacén General">
+                  <button type="button" id="btn-almgen-prev-day" class="date-nav-btn" aria-label="Día anterior">‹</button>
+                  <input type="date" id="almacen-gen-date" class="date-input-dark" aria-label="Fecha de Almacén General" />
+                  <button type="button" id="btn-almgen-next-day" class="date-nav-btn" aria-label="Día siguiente">›</button>
+                  <button type="button" id="btn-almgen-wednesday" class="date-nav-pill">Miércoles</button>
+                </div>
                 <select id="almacen-expiry-filter" class="select-input" aria-label="Filtrar por vencimiento">
                   <option value="all">Todos</option>
                   <option value="expired">🔴 Solo vencidos</option>
@@ -2670,9 +2726,15 @@ h1, h2, h3, h4 {
             <div class="insumos-section-banner insumos-section-banner--limpieza">
               <div>
                 <h3>🧴 LIMPIEZA Y PERFUMERÍA</h3>
-                <div class="insumos-section-banner-sub">Stock continuo de artículos de Limpieza y Perfumería</div>
+                <div id="limpieza-date-label" class="insumos-section-banner-sub">Stock continuo de artículos de Limpieza y Perfumería</div>
               </div>
               <div class="insumos-banner-actions">
+                <div class="date-mini-bar" aria-label="Fecha de Limpieza y Perfumería">
+                  <button type="button" id="btn-limpieza-prev-day" class="date-nav-btn" aria-label="Día anterior">‹</button>
+                  <input type="date" id="limpieza-date" class="date-input-dark" aria-label="Fecha de Limpieza y Perfumería" />
+                  <button type="button" id="btn-limpieza-next-day" class="date-nav-btn" aria-label="Día siguiente">›</button>
+                  <button type="button" id="btn-limpieza-wednesday" class="date-nav-pill">Miércoles</button>
+                </div>
                 <button type="button" class="btn-banner" data-insumos-pdf="limpieza_perfumeria">📄 PDF</button>
               </div>
             </div>
@@ -2681,7 +2743,29 @@ h1, h2, h3, h4 {
             </div>
           </div>
 
-          <!-- 5. LAVADO DE TOALLONES -->
+          <!-- 5. BANDEJAS DE COMIDA -->
+          <div class="card insumos-section-card">
+            <div class="insumos-section-banner insumos-section-banner--bandejas">
+              <div>
+                <h3>🍱 BANDEJAS DE COMIDA</h3>
+                <div id="bandejas-date-label" class="insumos-section-banner-sub">Registro diario de bandejas preparadas y entregadas</div>
+              </div>
+              <div class="insumos-banner-actions">
+                <div class="date-mini-bar" aria-label="Fecha de Bandejas de comida">
+                  <button type="button" id="btn-bandejas-prev-day" class="date-nav-btn" aria-label="Día anterior">‹</button>
+                  <input type="date" id="bandejas-date" class="date-input-dark" aria-label="Fecha de Bandejas de comida" />
+                  <button type="button" id="btn-bandejas-next-day" class="date-nav-btn" aria-label="Día siguiente">›</button>
+                  <button type="button" id="btn-bandejas-wednesday" class="date-nav-pill">Miércoles</button>
+                </div>
+                <button type="button" class="btn-banner" data-insumos-pdf="bandejas">📄 PDF</button>
+              </div>
+            </div>
+            <div class="insumos-section-body">
+              <div id="insumos-bandejas-grid" class="freezer-grid"></div>
+            </div>
+          </div>
+
+          <!-- 6. LAVADO DE TOALLONES -->
           <div class="card insumos-section-card">
             <div class="insumos-section-banner insumos-section-banner--toallones">
               <div>
@@ -3669,6 +3753,47 @@ h1, h2, h3, h4 {
     </div>
   </div>
 
+  <!-- MODAL: ELEGIR PERÍODO PARA DESCARGAR REPORTE PDF DE INSUMOS -->
+  <div id="modal-insumos-pdf-period" class="modal-backdrop" hidden role="dialog" aria-modal="true">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div>
+          <h2 id="modal-insumos-pdf-title">📄 Descargar Reporte PDF</h2>
+          <p id="modal-insumos-pdf-sub" class="muted-text" style="margin:2px 0 0;font-size:0.82rem;">Elegí el período de consumo que querés descargar</p>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="modal-insumos-pdf-period" aria-label="Cerrar">×</button>
+      </div>
+      <form id="insumos-pdf-period-form" class="modal-body stack-form">
+        <input type="hidden" id="insumos-pdf-section-key" value="merienda" />
+        <div class="field">
+          <label for="insumos-pdf-mode">Tipo de período</label>
+          <select id="insumos-pdf-mode" class="select-input">
+            <option value="day">Día elegido</option>
+            <option value="month" selected>Mes completo</option>
+            <option value="year">Año completo</option>
+            <option value="all">Todo el historial</option>
+          </select>
+        </div>
+        <div class="field" id="insumos-pdf-day-wrap" hidden>
+          <label for="insumos-pdf-day">Elegir fecha</label>
+          <input id="insumos-pdf-day" type="date" class="date-input" />
+        </div>
+        <div class="field" id="insumos-pdf-month-wrap">
+          <label for="insumos-pdf-month">Elegir mes</label>
+          <input id="insumos-pdf-month" type="month" class="date-input" />
+        </div>
+        <div class="field" id="insumos-pdf-year-wrap" hidden>
+          <label for="insumos-pdf-year">Elegir año</label>
+          <select id="insumos-pdf-year" class="select-input"></select>
+        </div>
+        <div class="modal-footer modal-footer--inline">
+          <button type="button" class="btn btn-ghost" data-close-modal="modal-insumos-pdf-period">Cancelar</button>
+          <button type="submit" class="btn btn-accent">Descargar PDF</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <div id="toast-container" class="toast-container" aria-live="polite"></div>
   <div id="print-report-root" class="print-only"></div>
 
@@ -3969,7 +4094,7 @@ window.RoperiaIcons = (() => {
   const UI_ICONS = {
     calendar: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>`,
     tshirt: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3.5c1.1 1.6 2.5 2.4 4 2.4s2.9-.8 4-2.4L21.5 7l-2.2 4.3-2.5-1.1V20.5H7.2V10.2l-2.5 1.1L2.5 7 8 3.5z"/></svg>`,
-    pantry: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>`,
+    pantry: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="6.5" ry="2.5"/><path d="M5.5 5v14c0 1.4 2.9 2.5 6.5 2.5s6.5-1.1 6.5-2.5V5"/><path d="M5.5 10.5c0 1.3 2.9 2.2 6.5 2.2s6.5-.9 6.5-2.2"/><path d="M5.5 15c0 1.3 2.9 2.2 6.5 2.2s6.5-.9 6.5-2.2"/></svg>`,
     eye: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>`,
     eyeOff: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>`,
     users: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>`,
@@ -6142,10 +6267,11 @@ window.RoperiaDB = (() => {
 
   // Regularizar asistencia del 02/12/2026 para personas a las que se cargó foto o DNI sin entrega de ropa
   async function backfillDec2Attendance(beneficiaries, allDeliveries, fichas) {
-    const flagKey = 'roperia_obs_dec2_backfill_v1';
+    const flagKey = 'roperia_obs_dec2_backfill_v2';
     if (!canEditRoperia() || localStorage.getItem(flagKey) === '1') return 0;
     const TARGET_DATE = '2026-12-02';
     const hasDec2 = new Set((allDeliveries || []).filter((d) => d.delivery_date === TARGET_DATE).map((d) => d.beneficiary_id));
+    const hasAnyDelivery = new Set((allDeliveries || []).map((d) => d.beneficiary_id));
     const fichaByKey = new Map();
     (fichas || []).forEach((f) => {
       const k = buildPersonNameKey(f.last_name, f.first_name, f.full_name);
@@ -6154,8 +6280,7 @@ window.RoperiaDB = (() => {
     const isOnDec2 = (ts) => {
       if (!ts) return false;
       const s = String(ts);
-      // Zona horaria Argentina UTC-3: 2026-12-02 00:00 AR = 2026-12-02T03:00Z hasta 2026-12-03T03:00Z
-      return s >= '2026-12-02T03:00:00' && s < '2026-12-03T03:30:00';
+      return s >= '2026-12-02T03:00:00' && s < '2026-12-03T04:00:00';
     };
     let added = 0;
     for (const p of (beneficiaries || [])) {
@@ -6164,7 +6289,7 @@ window.RoperiaDB = (() => {
       if (!hasPhotoOrDni) continue;
       const fk = buildPersonNameKey(p.last_name, p.first_name, p.full_name);
       const matchedFicha = fichaByKey.get(fk);
-      const updatedDec2 = isOnDec2(p.created_at) || (matchedFicha && (isOnDec2(matchedFicha.updated_at) || isOnDec2(matchedFicha.created_at)));
+      const updatedDec2 = !hasAnyDelivery.has(p.id) || isOnDec2(p.created_at) || (matchedFicha && (isOnDec2(matchedFicha.updated_at) || isOnDec2(matchedFicha.created_at)));
       if (updatedDec2) {
         try {
           await ensureAttendanceForDataUpdate(p.id, TARGET_DATE, 'Actualización de foto/DNI el 02/12/2026 (sin entrega de ropa)');
@@ -6777,7 +6902,7 @@ window.RoperiaDB = (() => {
     writeJSON(KEYS.ALMACEN_MOVES, moves.filter((m) => m.id !== id));
   }
 
-  async function recordAlmacenMovement({ item_id, item_name, unit, action, qty, location, note }) {
+  async function recordAlmacenMovement({ item_id, item_name, unit, action, qty, location, note, created_at }) {
     const u = getCurrentUser();
     const move = {
       id: generateId(),
@@ -6789,21 +6914,23 @@ window.RoperiaDB = (() => {
       location: location || 'Almacén',
       note: String(note || '').trim(),
       volunteer_name: u ? u.name : 'Voluntario',
-      created_at: new Date().toISOString()
+      created_at: created_at || new Date().toISOString()
     };
     if (isCloudMode()) {
       try {
+        const body = {
+          item_name: move.item_name,
+          unit: move.unit,
+          action: move.action,
+          qty: move.qty,
+          location: move.location,
+          note: move.note,
+          volunteer_name: move.volunteer_name
+        };
+        if (created_at) body.created_at = created_at;
         await supabaseRequest('/rest/v1/almacen_movements', {
           method: 'POST',
-          body: {
-            item_name: move.item_name,
-            unit: move.unit,
-            action: move.action,
-            qty: move.qty,
-            location: move.location,
-            note: move.note,
-            volunteer_name: move.volunteer_name
-          }
+          body
         });
       } catch (_) {}
     }
@@ -6927,8 +7054,8 @@ window.RoperiaDB = (() => {
     return created;
   }
 
-  // En Merienda el contador se reinicia a 0 cada nuevo día (los retiros históricos quedan en almacen_movements)
-  async function adjustAlmacenItemQty(itemId, delta, note = '') {
+  // En Merienda el contador trabaja por fecha seleccionada (y se reinicia a 0 cada nuevo día)
+  async function adjustAlmacenItemQty(itemId, delta, note = '', targetDateIso = '') {
     if (!canEditAlmacen()) {
       throw new Error('No tenés autorización para modificar Insumos. Pedile permiso al Administrador.');
     }
@@ -6939,6 +7066,50 @@ window.RoperiaDB = (() => {
     if (d === 0) return item;
     const isMerienda = item.section === 'merienda';
     const today = localTodayISO();
+    const cleanTargetDate = String(targetDateIso || '').trim();
+    const isOtherDayMerienda = isMerienda && cleanTargetDate && cleanTargetDate !== today;
+
+    // Si es Merienda, descontar (o devolver) automáticamente del producto con el mismo nombre en Almacén General
+    const syncMeriendaToGeneral = async (merName, deltaVal) => {
+      const targetKey = normalizeTextKey(merName);
+      if (!targetKey || !deltaVal) return;
+      const genMatch = items.find((x) => x.section !== 'merienda' && normalizeTextKey(x.name) === targetKey);
+      if (!genMatch) return;
+      const gPrev = Math.max(0, Number(genMatch.quantity) || 0);
+      const gNext = Math.max(0, gPrev - deltaVal);
+      if (gNext === gPrev) return;
+      genMatch.quantity = gNext;
+      genMatch.updated_at = new Date().toISOString();
+      if (isCloudMode()) {
+        const isGenUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(String(genMatch.id));
+        if (isGenUuid) {
+          try {
+            await supabaseRequest(`/rest/v1/almacen_items?id=eq.${encodeURIComponent(genMatch.id)}`, {
+              method: 'PATCH',
+              body: { quantity: gNext, updated_at: genMatch.updated_at }
+            });
+          } catch (_) {}
+        }
+      } else {
+        writeJSON(KEYS.ALMACEN_ITEMS, items);
+      }
+    };
+
+    if (isOtherDayMerienda) {
+      await recordAlmacenMovement({
+        item_id: item.id,
+        item_name: item.name,
+        unit: item.unit,
+        action: d > 0 ? 'out' : 'undo',
+        qty: Math.abs(d),
+        location: 'Merienda',
+        note: d > 0 ? 'Retiro de área' : 'Corrección de retiro',
+        created_at: `${cleanTargetDate}T15:00:00.000Z`
+      });
+      await syncMeriendaToGeneral(item.name, d);
+      return item;
+    }
+
     const isStaleMerienda = isMerienda && isoLocalDateOf(item.updated_at) !== today;
     const prev = isStaleMerienda ? 0 : Math.max(0, Number(item.quantity) || 0);
     const next = Math.max(0, prev + d);
@@ -6959,6 +7130,9 @@ window.RoperiaDB = (() => {
     }
 
     if (next !== prev) {
+      if (isMerienda) {
+        await syncMeriendaToGeneral(item.name, next - prev);
+      }
       await recordAlmacenMovement({
         item_id: item.id,
         item_name: item.name,
@@ -8945,6 +9119,9 @@ window.RoperiaPDF = (() => {
   const state = {
     view: 'entregas',
     selectedDate: todayISO(),
+    meriendaDate: todayISO(),
+    almacenGenDate: todayISO(),
+    limpiezaDate: todayISO(),
     beneficiaries: [],
     dayDeliveries: [],
     allDeliveries: [],
@@ -11170,15 +11347,54 @@ window.RoperiaPDF = (() => {
     }
   }
 
-  function exportInsumosSectionPDF(sectionKey, useStatsPeriod = false) {
+  function openInsumosPdfPeriodModal(sectionKey) {
+    const titles = {
+      merienda: 'Merienda',
+      freezer_heladera: 'Freezer y Heladera',
+      general: 'Almacén General',
+      limpieza_perfumeria: 'Limpieza y Perfumería',
+      toallones: 'Lavado de Toallones'
+    };
+    const today = todayISO();
+    const secDate = sectionKey === 'merienda'
+      ? (state.meriendaDate || today)
+      : (sectionKey === 'general' ? (state.almacenGenDate || today) : (sectionKey === 'limpieza_perfumeria' ? (state.limpiezaDate || today) : today));
+    document.getElementById('insumos-pdf-section-key').value = sectionKey;
+    document.getElementById('modal-insumos-pdf-title').textContent = `📄 Reporte PDF — ${titles[sectionKey] || 'Insumos'}`;
+    document.getElementById('insumos-pdf-day').value = secDate;
+    document.getElementById('insumos-pdf-month').value = secDate.slice(0, 7);
+    const curY = Number(secDate.slice(0, 4)) || new Date().getFullYear();
+    const yearSel = document.getElementById('insumos-pdf-year');
+    if (yearSel) {
+      yearSel.innerHTML = [curY - 1, curY, curY + 1]
+        .map((y) => `<option value="${y}" ${y === curY ? 'selected' : ''}>${y}</option>`)
+        .join('');
+    }
+    const modeSel = document.getElementById('insumos-pdf-mode');
+    if (modeSel) {
+      modeSel.value = 'month';
+      document.getElementById('insumos-pdf-day-wrap').hidden = true;
+      document.getElementById('insumos-pdf-month-wrap').hidden = false;
+      document.getElementById('insumos-pdf-year-wrap').hidden = true;
+    }
+    openModal('modal-insumos-pdf-period');
+  }
+
+  function exportInsumosSectionPDF(sectionKey, useStatsPeriod = false, customQuery = null) {
     try {
       const user = DB.getCurrentUser();
-      const q = useStatsPeriod ? getActiveReportQuery() : {
+      const merDateSel = state.meriendaDate || todayISO();
+      const q = customQuery || (useStatsPeriod ? getActiveReportQuery() : (sectionKey === 'merienda' ? {
+        fromDate: merDateSel,
+        toDate: merDateSel,
+        periodLabel: `Merienda — ${formatHumanDate(merDateSel)}`,
+        fileSlug: merDateSel
+      } : {
         fromDate: '2000-01-01',
         toDate: '2099-12-31',
         periodLabel: `Emitido el ${formatShortAR(todayISO())}`,
         fileSlug: todayISO()
-      };
+      }));
       const titles = {
         merienda: 'Merienda',
         freezer_heladera: 'Freezer y Heladera',
@@ -11310,10 +11526,23 @@ window.RoperiaPDF = (() => {
     const movements = state.almacenMovements || [];
     const today = todayISO();
 
-    // Fecha de hoy en encabezado de Merienda
+    // Fecha seleccionada en Merienda, Almacén General y Limpieza y Perfumería
+    const merDate = state.meriendaDate || today;
+    const almGenDate = state.almacenGenDate || today;
+    const limpDate = state.limpiezaDate || today;
+    const merDateInp = document.getElementById('merienda-date');
+    if (merDateInp) merDateInp.value = merDate;
+    const almGenInp = document.getElementById('almacen-gen-date');
+    if (almGenInp) almGenInp.value = almGenDate;
+    const limpInp = document.getElementById('limpieza-date');
+    if (limpInp) limpInp.value = limpDate;
     const merDateEl = document.getElementById('merienda-today-date');
     if (merDateEl) {
-      merDateEl.textContent = `Hoy: ${formatShortAR(today)} · Los contadores se reinician a 0 cada nuevo día`;
+      merDateEl.textContent = `${formatHumanDate(merDate)} · Descuenta stock de Almacén General al coincidir el nombre`;
+    }
+    const limpDateLbl = document.getElementById('limpieza-date-label');
+    if (limpDateLbl) {
+      limpDateLbl.textContent = `${formatHumanDate(limpDate)} · Stock continuo de Limpieza y Perfumería`;
     }
 
     // Mostrar aviso de movimientos nuevos al entrar y limpiar burbuja de la solapa
@@ -11334,21 +11563,37 @@ window.RoperiaPDF = (() => {
     localStorage.setItem(seenKey, new Date().toISOString());
     refreshAlmacenBadge();
 
-    // 1. Merienda (reinicio diario automático a 0; los retiros históricos quedan en Estadísticas)
+    // 1. Merienda (por fecha seleccionada + sincronizada con Almacén General si coincide el nombre)
+    const normName = (s) => String(s || '').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]/g, '');
+    const merDayMoves = movements.filter((m) => {
+      if (!m || !m.created_at) return false;
+      if (!String(m.location || '').toLowerCase().includes('merienda')) return false;
+      const iso = DB.isoLocalDateOf ? DB.isoLocalDateOf(m.created_at) : String(m.created_at).slice(0, 10);
+      return iso === merDate;
+    });
     const merGrid = document.getElementById('almacen-merienda-grid');
     merGrid.innerHTML = meriendaItems.map((item) => {
-      const isToday = DB.isoLocalDateOf ? DB.isoLocalDateOf(item.updated_at) === today : true;
-      const qty = isToday ? (item.quantity || 0) : 0;
+      const kItem = normName(item.name);
+      const itemMoves = merDayMoves.filter((m) => normName(m.item_name) === kItem);
+      let qty = 0;
+      if (itemMoves.length > 0) {
+        qty = Math.max(0, itemMoves.reduce((s, m) => s + (m.action === 'undo' ? -(Number(m.qty) || 1) : (m.action === 'out' ? (Number(m.qty) || 1) : 0)), 0));
+      } else if (merDate === today) {
+        const isToday = DB.isoLocalDateOf ? DB.isoLocalDateOf(item.updated_at) === today : true;
+        qty = isToday ? (item.quantity || 0) : 0;
+      }
+      const linkedGen = generalItems.find((g) => normName(g.name) === kItem);
+      const stockHint = linkedGen ? ` · Stock Gral: ${linkedGen.quantity || 0}` : '';
       return `
         <div class="merienda-card">
           <div>
             <div class="merienda-card-title">${escapeHtml(item.name)}</div>
-            <div class="merienda-card-unit">Retirado hoy (${escapeHtml(item.unit || 'u.')})</div>
+            <div class="merienda-card-unit">${merDate === today ? 'Retirado hoy' : `Retirado ${formatShortAR(merDate)}`} (${escapeHtml(item.unit || 'u.')})${escapeHtml(stockHint)}</div>
           </div>
           <div class="merienda-stepper">
-            <button type="button" class="merienda-step-btn" data-alm-delta="-1" data-alm-id="${item.id}" ${qty <= 0 ? 'disabled style="opacity:0.4;"' : ''} aria-label="Restar">−</button>
+            <button type="button" class="merienda-step-btn" data-alm-delta="-1" data-alm-id="${item.id}" data-alm-sec="merienda" ${qty <= 0 ? 'disabled style="opacity:0.4;"' : ''} aria-label="Restar">−</button>
             <span class="merienda-step-val">${qty}</span>
-            <button type="button" class="merienda-step-btn merienda-step-btn--plus" data-alm-delta="1" data-alm-id="${item.id}" aria-label="Sumar retiro">+</button>
+            <button type="button" class="merienda-step-btn merienda-step-btn--plus" data-alm-delta="1" data-alm-id="${item.id}" data-alm-sec="merienda" aria-label="Sumar retiro">+</button>
           </div>
           <div style="display:flex;gap:10px;align-items:center;justify-content:center;">
             <button type="button" class="btn-link" style="font-size:0.75rem;" data-alm-edit="${item.id}">✏️ Editar</button>
@@ -11442,7 +11687,7 @@ window.RoperiaPDF = (() => {
         .filter(Boolean);
       lpGrid.innerHTML = lpCards.map((c) => renderStockCardHtml(c, {
         icon: c.id === 'stock-limpieza' ? '🧹' : '🧴',
-        showExpiry: false
+        showExpiry: true
       })).join('');
     }
 
@@ -11531,8 +11776,9 @@ window.RoperiaPDF = (() => {
       btn.onclick = async () => {
         const id = btn.getAttribute('data-alm-id');
         const delta = Number(btn.getAttribute('data-alm-delta'));
+        const isMer = btn.getAttribute('data-alm-sec') === 'merienda';
         try {
-          await DB.adjustAlmacenItemQty(id, delta);
+          await DB.adjustAlmacenItemQty(id, delta, '', isMer ? (state.meriendaDate || todayISO()) : '');
           await loadAllData();
         } catch (err) { toast(err.message); }
       };
@@ -11666,7 +11912,7 @@ window.RoperiaPDF = (() => {
       alert('No tenés autorización para modificar Insumos. Pedile permiso al Administrador.');
       return;
     }
-    const hideExpiry = ['heladera-principal', 'stock-limpieza', 'stock-perfumeria'].includes(freezer.id);
+    const hideExpiry = freezer.id === 'heladera-principal';
     document.getElementById('freezer-form-id').value = freezer.id;
     document.getElementById('freezer-form-item-id').value = item ? item.id : '';
     document.getElementById('modal-freezer-title').textContent = item
@@ -12535,8 +12781,8 @@ window.RoperiaPDF = (() => {
           photo_url: photoVal,
           notes: notesVal
         });
-        // Si se cargó foto, DNI u otro dato, contabilizar y pintar de verde en Ropería aunque no reciba ropa
-        if ((photoVal || dniVal || ageVal || notesVal) && typeof DB.ensureAttendanceForDataUpdate === 'function') {
+        // Al cargar o actualizar cualquier dato (foto, DNI, edad, talles o alta nueva), contabilizar y pintar de verde en Ropería
+        if (typeof DB.ensureAttendanceForDataUpdate === 'function') {
           try {
             await DB.ensureAttendanceForDataUpdate(saved.id, state.selectedDate, 'Registro de datos (foto/DNI sin entrega de ropa)');
           } catch (_) {}
@@ -12753,13 +12999,81 @@ window.RoperiaPDF = (() => {
     }
 
     document.querySelectorAll('[data-insumos-pdf]').forEach((btn) => {
-      btn.onclick = () => exportInsumosSectionPDF(btn.getAttribute('data-insumos-pdf'), false);
+      btn.onclick = () => openInsumosPdfPeriodModal(btn.getAttribute('data-insumos-pdf'));
     });
+    const pdfModeSel = document.getElementById('insumos-pdf-mode');
+    if (pdfModeSel) {
+      pdfModeSel.addEventListener('change', () => {
+        const v = pdfModeSel.value;
+        document.getElementById('insumos-pdf-day-wrap').hidden = v !== 'day';
+        document.getElementById('insumos-pdf-month-wrap').hidden = v !== 'month';
+        document.getElementById('insumos-pdf-year-wrap').hidden = v !== 'year';
+      });
+    }
+    const pdfPeriodForm = document.getElementById('insumos-pdf-period-form');
+    if (pdfPeriodForm) {
+      pdfPeriodForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const sk = document.getElementById('insumos-pdf-section-key').value || 'merienda';
+        const mode = document.getElementById('insumos-pdf-mode').value || 'month';
+        let customQ = null;
+        if (mode === 'day') {
+          const d = document.getElementById('insumos-pdf-day').value || todayISO();
+          customQ = { fromDate: d, toDate: d, periodLabel: `Día: ${formatHumanDate(d)}`, fileSlug: `dia_${d}` };
+        } else if (mode === 'month') {
+          const ym = document.getElementById('insumos-pdf-month').value || todayISO().slice(0, 7);
+          const { from, to } = getMonthBounds(ym);
+          const lbl = parseISO(from).toLocaleDateString('es-AR', { month: 'long', year: 'numeric' });
+          customQ = { fromDate: from, toDate: to, periodLabel: `Mes: ${lbl.charAt(0).toUpperCase() + lbl.slice(1)}`, fileSlug: `mes_${ym}` };
+        } else if (mode === 'year') {
+          const y = Number(document.getElementById('insumos-pdf-year').value) || new Date().getFullYear();
+          customQ = { fromDate: `${y}-01-01`, toDate: `${y}-12-31`, periodLabel: `Año completo ${y}`, fileSlug: `anio_${y}` };
+        } else {
+          customQ = { fromDate: '2000-01-01', toDate: '2099-12-31', periodLabel: 'Historial completo', fileSlug: `completo_${todayISO()}` };
+        }
+        closeModal('modal-insumos-pdf-period');
+        exportInsumosSectionPDF(sk, false, customQ);
+      });
+    }
+    const almGenDateInp = document.getElementById('almacen-gen-date');
+    if (almGenDateInp) almGenDateInp.addEventListener('change', (e) => { if (e.target.value) { state.almacenGenDate = e.target.value; renderAlmacenView(); } });
+    const btnAlmGenPrev = document.getElementById('btn-almgen-prev-day');
+    if (btnAlmGenPrev) btnAlmGenPrev.onclick = () => { state.almacenGenDate = shiftDate(state.almacenGenDate || todayISO(), -1); renderAlmacenView(); };
+    const btnAlmGenNext = document.getElementById('btn-almgen-next-day');
+    if (btnAlmGenNext) btnAlmGenNext.onclick = () => { state.almacenGenDate = shiftDate(state.almacenGenDate || todayISO(), 1); renderAlmacenView(); };
+    const btnAlmGenWed = document.getElementById('btn-almgen-wednesday');
+    if (btnAlmGenWed) btnAlmGenWed.onclick = () => { state.almacenGenDate = getMostRecentWednesdayISO(); renderAlmacenView(); };
+
+    const limpDateInp = document.getElementById('limpieza-date');
+    if (limpDateInp) limpDateInp.addEventListener('change', (e) => { if (e.target.value) { state.limpiezaDate = e.target.value; renderAlmacenView(); } });
+    const btnLimpPrev = document.getElementById('btn-limpieza-prev-day');
+    if (btnLimpPrev) btnLimpPrev.onclick = () => { state.limpiezaDate = shiftDate(state.limpiezaDate || todayISO(), -1); renderAlmacenView(); };
+    const btnLimpNext = document.getElementById('btn-limpieza-next-day');
+    if (btnLimpNext) btnLimpNext.onclick = () => { state.limpiezaDate = shiftDate(state.limpiezaDate || todayISO(), 1); renderAlmacenView(); };
+    const btnLimpWed = document.getElementById('btn-limpieza-wednesday');
+    if (btnLimpWed) btnLimpWed.onclick = () => { state.limpiezaDate = getMostRecentWednesdayISO(); renderAlmacenView(); };
+
     document.querySelectorAll('[data-stats-pdf]').forEach((btn) => {
       btn.onclick = () => exportInsumosSectionPDF(btn.getAttribute('data-stats-pdf'), true);
     });
     const btnStatsRopPdf = document.getElementById('btn-stats-pdf-roperia');
     if (btnStatsRopPdf) btnStatsRopPdf.onclick = exportCurrentReportPDF;
+
+    const merDateInput = document.getElementById('merienda-date');
+    if (merDateInput) {
+      merDateInput.addEventListener('change', (e) => {
+        if (e.target.value) {
+          state.meriendaDate = e.target.value;
+          renderAlmacenView();
+        }
+      });
+    }
+    const btnMerPrev = document.getElementById('btn-merienda-prev-day');
+    if (btnMerPrev) btnMerPrev.onclick = () => { state.meriendaDate = shiftDate(state.meriendaDate || todayISO(), -1); renderAlmacenView(); };
+    const btnMerNext = document.getElementById('btn-merienda-next-day');
+    if (btnMerNext) btnMerNext.onclick = () => { state.meriendaDate = shiftDate(state.meriendaDate || todayISO(), 1); renderAlmacenView(); };
+    const btnMerWed = document.getElementById('btn-merienda-wednesday');
+    if (btnMerWed) btnMerWed.onclick = () => { state.meriendaDate = getMostRecentWednesdayISO(); renderAlmacenView(); };
 
     document.getElementById('btn-add-merienda-card').onclick = () => openAlmacenItemModal(null, 'merienda');
     document.getElementById('btn-add-almacen-item').onclick = () => openAlmacenItemModal(null, 'general');
