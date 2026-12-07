@@ -11,12 +11,12 @@
 
   <title>Obra Bañadores</title>
 
-  <link rel="manifest" href="/manifest.webmanifest?v=23" />
-  <link rel="shortcut icon" href="/favicon.ico?v=23" />
-  <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png?v=23" />
-  <link rel="icon" type="image/png" sizes="512x512" href="/icons/icon-512.png?v=23" />
-  <link rel="icon" type="image/svg+xml" href="/icons/icon.svg?v=23" />
-  <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png?v=23" />
+  <link rel="manifest" href="/manifest.webmanifest?v=24" />
+  <link rel="shortcut icon" href="/favicon.ico?v=24" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png?v=24" />
+  <link rel="icon" type="image/png" sizes="512x512" href="/icons/icon-512.png?v=24" />
+  <link rel="icon" type="image/svg+xml" href="/icons/icon.svg?v=24" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png?v=24" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1606,6 +1606,20 @@ h1, h2, h3, h4 {
   background: var(--ma-surface-soft);
 }
 
+.summary-stat-val-row {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.summary-stat-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.92;
+  color: #ffffff;
+  flex-shrink: 0;
+}
 .padron-new-banner {
   display: flex;
   align-items: center;
@@ -1797,6 +1811,9 @@ h1, h2, h3, h4 {
 }
 .insumos-section-banner--limpieza {
   background: linear-gradient(135deg, #0f766e 0%, #14b8a6 100%);
+}
+.insumos-section-banner--bandejas {
+  background: linear-gradient(135deg, #9f1239 0%, #e11d48 100%);
 }
 .insumos-section-banner--toallones {
   background: linear-gradient(135deg, #5b21b6 0%, #7c3aed 100%);
@@ -6528,6 +6545,7 @@ window.RoperiaDB = (() => {
     { id: 'heladera-principal', label: 'Heladera', has_bread: false, bags: 0, note: '', updated_by: '', updated_at: '' },
     { id: 'stock-limpieza', label: 'Limpieza', has_bread: false, bags: 0, note: '', updated_by: '', updated_at: '' },
     { id: 'stock-perfumeria', label: 'Perfumería', has_bread: false, bags: 0, note: '', updated_by: '', updated_at: '' },
+    { id: 'stock-bandejas', label: 'Bandejas de comida', has_bread: false, bags: 0, note: '', updated_by: '', updated_at: '' },
     { id: 'lavado-toallones', label: 'Lavado de toallones', has_bread: false, bags: 0, note: '', updated_by: '', updated_at: '' }
   ];
 
@@ -8328,6 +8346,7 @@ window.RoperiaPDF = (() => {
     freezer_heladera: 'Freezers y Heladera',
     general: 'Almacén General',
     limpieza_perfumeria: 'Limpieza y Perfumería',
+    bandejas: 'Bandejas de comida',
     toallones: 'Lavado de Toallones'
   };
 
@@ -8928,7 +8947,7 @@ window.RoperiaPDF = (() => {
             }
           });
           curY = (doc.lastAutoTable ? doc.lastAutoTable.finalY : curY + 22) + 8;
-        } else if ((key === 'freezer_heladera' || key === 'limpieza_perfumeria') && (Array.isArray(cards) || Array.isArray(items))) {
+        } else if ((key === 'freezer_heladera' || key === 'limpieza_perfumeria' || key === 'bandejas') && (Array.isArray(cards) || Array.isArray(items))) {
           curY = drawInsumosSectionHeading(doc, 'Stock Actual', curY);
           const rows = [];
           if (Array.isArray(cards)) {
@@ -9122,6 +9141,7 @@ window.RoperiaPDF = (() => {
     meriendaDate: todayISO(),
     almacenGenDate: todayISO(),
     limpiezaDate: todayISO(),
+    bandejasDate: todayISO(),
     beneficiaries: [],
     dayDeliveries: [],
     allDeliveries: [],
@@ -11147,6 +11167,7 @@ window.RoperiaPDF = (() => {
     if (loc.includes('merienda')) return 'merienda';
     if (loc.includes('freezer') || loc.includes('heladera')) return 'freezer_heladera';
     if (loc.includes('limpieza') || loc.includes('perfumer')) return 'limpieza_perfumeria';
+    if (loc.includes('bandeja')) return 'bandejas';
     if (loc.includes('toall')) return 'toallones';
     return 'general';
   }
@@ -11353,12 +11374,17 @@ window.RoperiaPDF = (() => {
       freezer_heladera: 'Freezer y Heladera',
       general: 'Almacén General',
       limpieza_perfumeria: 'Limpieza y Perfumería',
+      bandejas: 'Bandejas de comida',
       toallones: 'Lavado de Toallones'
     };
     const today = todayISO();
     const secDate = sectionKey === 'merienda'
       ? (state.meriendaDate || today)
-      : (sectionKey === 'general' ? (state.almacenGenDate || today) : (sectionKey === 'limpieza_perfumeria' ? (state.limpiezaDate || today) : today));
+      : (sectionKey === 'general'
+        ? (state.almacenGenDate || today)
+        : (sectionKey === 'limpieza_perfumeria'
+          ? (state.limpiezaDate || today)
+          : (sectionKey === 'bandejas' ? (state.bandejasDate || today) : today)));
     document.getElementById('insumos-pdf-section-key').value = sectionKey;
     document.getElementById('modal-insumos-pdf-title').textContent = `📄 Reporte PDF — ${titles[sectionKey] || 'Insumos'}`;
     document.getElementById('insumos-pdf-day').value = secDate;
@@ -11422,6 +11448,8 @@ window.RoperiaPDF = (() => {
         cards = (state.almacenFreezers || []).filter((f) => ['freezer-cocina', 'freezer-oficina', 'heladera-principal'].includes(f.id));
       } else if (sectionKey === 'limpieza_perfumeria') {
         cards = (state.almacenFreezers || []).filter((f) => ['stock-limpieza', 'stock-perfumeria'].includes(f.id));
+      } else if (sectionKey === 'bandejas') {
+        cards = (state.almacenFreezers || []).filter((f) => f.id === 'stock-bandejas');
       } else if (sectionKey === 'toallones') {
         const rec = (state.almacenFreezers || []).find((f) => f.id === 'lavado-toallones');
         toallones = DB.decodeToallonesPayload ? DB.decodeToallonesPayload(rec ? rec.note : '') : { sin_lavar: 0, en_proceso: 0, lavados: 0 };
@@ -11530,12 +11558,15 @@ window.RoperiaPDF = (() => {
     const merDate = state.meriendaDate || today;
     const almGenDate = state.almacenGenDate || today;
     const limpDate = state.limpiezaDate || today;
+    const bandDate = state.bandejasDate || today;
     const merDateInp = document.getElementById('merienda-date');
     if (merDateInp) merDateInp.value = merDate;
     const almGenInp = document.getElementById('almacen-gen-date');
     if (almGenInp) almGenInp.value = almGenDate;
     const limpInp = document.getElementById('limpieza-date');
     if (limpInp) limpInp.value = limpDate;
+    const bandInp = document.getElementById('bandejas-date');
+    if (bandInp) bandInp.value = bandDate;
     const merDateEl = document.getElementById('merienda-today-date');
     if (merDateEl) {
       merDateEl.textContent = `${formatHumanDate(merDate)} · Descuenta stock de Almacén General al coincidir el nombre`;
@@ -11543,6 +11574,10 @@ window.RoperiaPDF = (() => {
     const limpDateLbl = document.getElementById('limpieza-date-label');
     if (limpDateLbl) {
       limpDateLbl.textContent = `${formatHumanDate(limpDate)} · Stock continuo de Limpieza y Perfumería`;
+    }
+    const bandDateLbl = document.getElementById('bandejas-date-label');
+    if (bandDateLbl) {
+      bandDateLbl.textContent = `${formatHumanDate(bandDate)} · Bandejas preparadas y entregadas`;
     }
 
     // Mostrar aviso de movimientos nuevos al entrar y limpiar burbuja de la solapa
@@ -11689,6 +11724,16 @@ window.RoperiaPDF = (() => {
         icon: c.id === 'stock-limpieza' ? '🧹' : '🧴',
         showExpiry: true
       })).join('');
+    }
+
+    // 5. Bandejas de comida
+    const bandGrid = document.getElementById('insumos-bandejas-grid');
+    if (bandGrid) {
+      const bandCard = freezers.find((f) => f.id === 'stock-bandejas');
+      bandGrid.innerHTML = bandCard ? renderStockCardHtml(bandCard, {
+        icon: '🍱',
+        showExpiry: true
+      }) : '';
     }
 
     // 5. Lavado de toallones (Sin lavar / En proceso / Lavados)
@@ -13052,6 +13097,15 @@ window.RoperiaPDF = (() => {
     if (btnLimpNext) btnLimpNext.onclick = () => { state.limpiezaDate = shiftDate(state.limpiezaDate || todayISO(), 1); renderAlmacenView(); };
     const btnLimpWed = document.getElementById('btn-limpieza-wednesday');
     if (btnLimpWed) btnLimpWed.onclick = () => { state.limpiezaDate = getMostRecentWednesdayISO(); renderAlmacenView(); };
+
+    const bandDateInp = document.getElementById('bandejas-date');
+    if (bandDateInp) bandDateInp.addEventListener('change', (e) => { if (e.target.value) { state.bandejasDate = e.target.value; renderAlmacenView(); } });
+    const btnBandPrev = document.getElementById('btn-bandejas-prev-day');
+    if (btnBandPrev) btnBandPrev.onclick = () => { state.bandejasDate = shiftDate(state.bandejasDate || todayISO(), -1); renderAlmacenView(); };
+    const btnBandNext = document.getElementById('btn-bandejas-next-day');
+    if (btnBandNext) btnBandNext.onclick = () => { state.bandejasDate = shiftDate(state.bandejasDate || todayISO(), 1); renderAlmacenView(); };
+    const btnBandWed = document.getElementById('btn-bandejas-wednesday');
+    if (btnBandWed) btnBandWed.onclick = () => { state.bandejasDate = getMostRecentWednesdayISO(); renderAlmacenView(); };
 
     document.querySelectorAll('[data-stats-pdf]').forEach((btn) => {
       btn.onclick = () => exportInsumosSectionPDF(btn.getAttribute('data-stats-pdf'), true);
