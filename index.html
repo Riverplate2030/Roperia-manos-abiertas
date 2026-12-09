@@ -2948,6 +2948,7 @@ h1, h2, h3, h4 {
               </div>
             </div>
             <div class="insumos-section-body">
+              <div id="merienda-ult-mod-bar" style="display:flex;justify-content:flex-end;margin-bottom:8px;"></div>
               <div id="almacen-merienda-grid" class="merienda-cards-grid"></div>
             </div>
           </div>
@@ -2960,6 +2961,11 @@ h1, h2, h3, h4 {
                 <button type="button" id="sec-act-badge-freezer_heladera" class="sec-activity-pill" data-mark-sec-seen="freezer_heladera" title="Tocar para marcar como visto" hidden>🔔 0</button>
               </div>
               <div class="insumos-banner-actions">
+                <div class="date-mini-bar" aria-label="Fecha de Freezer y Heladera">
+                  <button type="button" id="btn-frio-prev-day" class="date-nav-btn" aria-label="Día anterior">‹</button>
+                  <input type="date" id="frio-date" class="date-input-dark" aria-label="Fecha de Freezer y Heladera" />
+                  <button type="button" id="btn-frio-next-day" class="date-nav-btn" aria-label="Día siguiente">›</button>
+                </div>
                 <button type="button" class="btn-banner" data-insumos-pdf="freezer_heladera">📄 PDF</button>
               </div>
             </div>
@@ -2995,7 +3001,6 @@ h1, h2, h3, h4 {
                   <button type="button" id="btn-almgen-prev-day" class="date-nav-btn" aria-label="Día anterior">‹</button>
                   <input type="date" id="almacen-gen-date" class="date-input-dark" aria-label="Fecha de Almacén General" />
                   <button type="button" id="btn-almgen-next-day" class="date-nav-btn" aria-label="Día siguiente">›</button>
-                  <button type="button" id="btn-almgen-wednesday" class="date-nav-pill">Miércoles</button>
                 </div>
                 <select id="almacen-expiry-filter" class="select-input" aria-label="Filtrar por vencimiento">
                   <option value="all">Todos</option>
@@ -3004,6 +3009,7 @@ h1, h2, h3, h4 {
                 </select>
                 <button type="button" id="btn-toggle-almacen-list" class="btn btn-primary btn-sm" aria-expanded="false">Ver</button>
               </div>
+              <div id="almacen-gen-ult-mod-bar" style="display:flex;justify-content:flex-end;margin-bottom:6px;"></div>
               <div id="almacen-list-wrap" class="table-wrap"></div>
             </div>
           </div>
@@ -3020,7 +3026,6 @@ h1, h2, h3, h4 {
                   <button type="button" id="btn-limpieza-prev-day" class="date-nav-btn" aria-label="Día anterior">‹</button>
                   <input type="date" id="limpieza-date" class="date-input-dark" aria-label="Fecha de Limpieza y Perfumería" />
                   <button type="button" id="btn-limpieza-next-day" class="date-nav-btn" aria-label="Día siguiente">›</button>
-                  <button type="button" id="btn-limpieza-wednesday" class="date-nav-pill">Miércoles</button>
                 </div>
                 <button type="button" class="btn-banner" data-insumos-pdf="limpieza_perfumeria">📄 PDF</button>
               </div>
@@ -3292,9 +3297,37 @@ h1, h2, h3, h4 {
             <div id="chart-annual-wrap" class="annual-chart-wrap"></div>
           </div>
 
-          <div class="stats-section-bar stats-section-bar--almacen">
-            <span>📦</span>
-            <span>INSUMOS — Consumo, entradas y reportes individuales del período</span>
+          <div class="card">
+            <h3 class="card-title">Detalle del período</h3>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Fecha</th>
+                    <th>Persona</th>
+                    <th class="num">Género</th>
+                    <th class="num">Edad</th>
+                    <th class="num">Remeras</th>
+                    <th class="num">Pantalones</th>
+                    <th class="num">Abrigo</th>
+                    <th class="num">Medias</th>
+                    <th class="num">R. Interior</th>
+                    <th class="num">Zapatillas</th>
+                    <th class="num">Total</th>
+                    <th>Voluntario</th>
+                  </tr>
+                </thead>
+                <tbody id="report-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="stats-section-bar stats-section-bar--almacen" style="justify-content:space-between;flex-wrap:wrap;">
+            <div style="display:flex;align-items:center;gap:8px;">
+              <span>📦</span>
+              <span>INSUMOS — Consumo, entradas y reportes individuales del período</span>
+            </div>
+            <button type="button" id="btn-reset-all-insumos-stats" class="btn-banner" style="font-size:0.76rem;" hidden>🔄 Limpiar datos de Insumos</button>
           </div>
 
           <div class="card chart-card stats-card--accent-merienda">
@@ -3386,31 +3419,6 @@ h1, h2, h3, h4 {
             </div>
             <div id="chart-stats-toallones-period" class="padron-stats-grid"></div>
             <div id="chart-stats-toallones-moves" class="hbar-chart" style="margin-top:10px;"></div>
-          </div>
-
-          <div class="card">
-            <h3 class="card-title">Detalle del período</h3>
-            <div class="table-wrap">
-              <table class="data-table">
-                <thead>
-                  <tr>
-                    <th>Fecha</th>
-                    <th>Persona</th>
-                    <th class="num">Género</th>
-                    <th class="num">Edad</th>
-                    <th class="num">Remeras</th>
-                    <th class="num">Pantalones</th>
-                    <th class="num">Abrigo</th>
-                    <th class="num">Medias</th>
-                    <th class="num">R. Interior</th>
-                    <th class="num">Zapatillas</th>
-                    <th class="num">Total</th>
-                    <th>Voluntario</th>
-                  </tr>
-                </thead>
-                <tbody id="report-table-body"></tbody>
-              </table>
-            </div>
           </div>
         </section>
 
