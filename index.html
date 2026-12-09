@@ -2752,21 +2752,22 @@ h1, h2, h3, h4 {
           <!-- Accesos rápidos de Insumos (2 botones más largos arriba + 3 más cortos abajo) -->
           <div class="insumos-quick-nav" aria-label="Accesos rápidos de Insumos">
             <div class="insumos-quick-row insumos-quick-row--2">
-              <button type="button" class="insumos-quick-btn insumos-quick-btn--frio" data-jump-sec="sec-insumos-frio">❄️ Free. y Hel.</button>
-              <button type="button" class="insumos-quick-btn insumos-quick-btn--general" data-jump-sec="sec-insumos-general">🥫 Alm. Gral.</button>
+              <button type="button" class="insumos-quick-btn insumos-quick-btn--frio" data-jump-sec="sec-insumos-frio" data-jump-sec-key="freezer_heladera"><span>❄️ Free. y Hel.</span><span id="quick-badge-frio" class="quick-notif-dot" hidden>0</span></button>
+              <button type="button" class="insumos-quick-btn insumos-quick-btn--general" data-jump-sec="sec-insumos-general" data-jump-sec-key="general"><span>🥫 Alm. Gral.</span><span id="quick-badge-general" class="quick-notif-dot" hidden>0</span></button>
             </div>
             <div class="insumos-quick-row insumos-quick-row--3">
-              <button type="button" class="insumos-quick-btn insumos-quick-btn--limpieza" data-jump-sec="sec-insumos-limpieza">🧴 Limpieza</button>
-              <button type="button" class="insumos-quick-btn insumos-quick-btn--bandejas" data-jump-sec="sec-insumos-bandejas">🍱 Bandejas</button>
-              <button type="button" class="insumos-quick-btn insumos-quick-btn--toallones" data-jump-sec="sec-insumos-toallones">🧺 Toallas</button>
+              <button type="button" class="insumos-quick-btn insumos-quick-btn--limpieza" data-jump-sec="sec-insumos-limpieza" data-jump-sec-key="limpieza_perfumeria"><span>🧴 Limpieza</span><span id="quick-badge-limpieza" class="quick-notif-dot" hidden>0</span></button>
+              <button type="button" class="insumos-quick-btn insumos-quick-btn--bandejas" data-jump-sec="sec-insumos-bandejas" data-jump-sec-key="bandejas"><span>🍱 Bandejas</span><span id="quick-badge-bandejas" class="quick-notif-dot" hidden>0</span></button>
+              <button type="button" class="insumos-quick-btn insumos-quick-btn--toallones" data-jump-sec="sec-insumos-toallones" data-jump-sec-key="toallones"><span>🧺 Toallas</span><span id="quick-badge-toallones" class="quick-notif-dot" hidden>0</span></button>
             </div>
           </div>
 
           <!-- 1. MERIENDA -->
           <div id="sec-insumos-merienda" class="card insumos-section-card">
             <div class="insumos-section-banner insumos-section-banner--merienda">
-              <div>
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
                 <h3>☕ MERIENDA</h3>
+                <button type="button" id="sec-act-badge-merienda" class="sec-activity-pill" data-mark-sec-seen="merienda" title="Tocar para marcar como visto" hidden>🔔 0</button>
               </div>
               <div class="insumos-banner-actions">
                 <div class="date-mini-bar" aria-label="Fecha de Merienda">
@@ -2791,8 +2792,9 @@ h1, h2, h3, h4 {
           <!-- 2. FREEZER Y HELADERA -->
           <div id="sec-insumos-frio" class="card insumos-section-card">
             <div class="insumos-section-banner insumos-section-banner--frio">
-              <div>
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
                 <h3>❄️ FREEZER Y HELADERA</h3>
+                <button type="button" id="sec-act-badge-freezer_heladera" class="sec-activity-pill" data-mark-sec-seen="freezer_heladera" title="Tocar para marcar como visto" hidden>🔔 0</button>
               </div>
               <div class="insumos-banner-actions">
                 <button type="button" class="btn-banner" data-insumos-pdf="freezer_heladera">📄 PDF</button>
@@ -2806,8 +2808,9 @@ h1, h2, h3, h4 {
           <!-- 3. ALMACÉN GENERAL -->
           <div id="sec-insumos-general" class="card insumos-section-card">
             <div class="insumos-section-banner insumos-section-banner--general">
-              <div>
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
                 <h3>🥫 ALMACÉN GENERAL <span id="almacen-count-badge" class="count-badge" style="background:rgba(255,255,255,0.2);color:#fff;border:none;font-size:0.74rem;">0 insumos</span></h3>
+                <button type="button" id="sec-act-badge-general" class="sec-activity-pill" data-mark-sec-seen="general" title="Tocar para marcar como visto" hidden>🔔 0</button>
               </div>
               <div class="insumos-banner-actions">
                 <button type="button" class="btn-banner" data-insumos-pdf="general">📄 PDF</button>
@@ -2845,8 +2848,9 @@ h1, h2, h3, h4 {
           <!-- 4. LIMPIEZA Y PERFUMERÍA -->
           <div id="sec-insumos-limpieza" class="card insumos-section-card">
             <div class="insumos-section-banner insumos-section-banner--limpieza">
-              <div>
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
                 <h3>🧴 LIMPIEZA Y PERFUMERÍA</h3>
+                <button type="button" id="sec-act-badge-limpieza_perfumeria" class="sec-activity-pill" data-mark-sec-seen="limpieza_perfumeria" title="Tocar para marcar como visto" hidden>🔔 0</button>
               </div>
               <div class="insumos-banner-actions">
                 <div class="date-mini-bar" aria-label="Fecha de Limpieza y Perfumería">
@@ -2866,15 +2870,15 @@ h1, h2, h3, h4 {
           <!-- 5. BANDEJA DE COMIDA (BUSCADORES) -->
           <div id="sec-insumos-bandejas" class="card insumos-section-card">
             <div class="insumos-section-banner insumos-section-banner--bandejas">
-              <div>
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
                 <h3>🍱 BANDEJA DE COMIDA (BUSCADORES)</h3>
+                <button type="button" id="sec-act-badge-bandejas" class="sec-activity-pill" data-mark-sec-seen="bandejas" title="Tocar para marcar como visto" hidden>🔔 0</button>
               </div>
               <div class="insumos-banner-actions">
                 <div class="date-mini-bar" aria-label="Fecha de Bandeja de comida (Buscadores)">
                   <button type="button" id="btn-bandejas-prev-day" class="date-nav-btn" aria-label="Día anterior">‹</button>
                   <input type="date" id="bandejas-date" class="date-input-dark" aria-label="Fecha de Bandeja de comida (Buscadores)" />
                   <button type="button" id="btn-bandejas-next-day" class="date-nav-btn" aria-label="Día siguiente">›</button>
-                  <button type="button" id="btn-bandejas-wednesday" class="date-nav-pill">Miércoles</button>
                 </div>
                 <button type="button" class="btn-banner" data-insumos-pdf="bandejas">📄 PDF</button>
               </div>
@@ -2887,10 +2891,17 @@ h1, h2, h3, h4 {
           <!-- 6. LAVADO DE TOALLONES -->
           <div id="sec-insumos-toallones" class="card insumos-section-card">
             <div class="insumos-section-banner insumos-section-banner--toallones">
-              <div>
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
                 <h3>🧺 LAVADO DE TOALLONES</h3>
+                <span id="toallones-dirty-banner-badge" class="toallones-alert-pill" hidden>🔴 0 sin lavar</span>
+                <button type="button" id="sec-act-badge-toallones" class="sec-activity-pill" data-mark-sec-seen="toallones" title="Tocar para marcar como visto" hidden>🔔 0</button>
               </div>
               <div class="insumos-banner-actions">
+                <div class="date-mini-bar" aria-label="Fecha de Lavado de toallones">
+                  <button type="button" id="btn-toallones-prev-day" class="date-nav-btn" aria-label="Día anterior">‹</button>
+                  <input type="date" id="toallones-date" class="date-input-dark" aria-label="Fecha de Lavado de toallones" />
+                  <button type="button" id="btn-toallones-next-day" class="date-nav-btn" aria-label="Día siguiente">›</button>
+                </div>
                 <button type="button" class="btn-banner" data-insumos-pdf="toallones">📄 PDF</button>
                 <button type="button" class="btn-banner btn-novedades" data-open-section-nota="Lavado de toallones">
                   <span>📝 Notas</span>
@@ -3123,7 +3134,7 @@ h1, h2, h3, h4 {
             <span>INSUMOS — Consumo, entradas y reportes individuales del período</span>
           </div>
 
-          <div class="card chart-card">
+          <div class="card chart-card stats-card--accent-merienda">
             <div class="stats-sub-header">
               <div class="stats-sub-header-left">
                 <h3 class="card-title">☕ Merienda — Consumo del Período</h3>
@@ -3138,7 +3149,7 @@ h1, h2, h3, h4 {
             <div id="chart-almacen-period" class="hbar-chart"></div>
           </div>
 
-          <div class="card chart-card">
+          <div class="card chart-card stats-card--accent-frio">
             <div class="stats-sub-header">
               <div class="stats-sub-header-left">
                 <h3 class="card-title">❄️ Freezer y Heladera — Cargado vs. Consumido</h3>
@@ -3153,7 +3164,7 @@ h1, h2, h3, h4 {
             <div id="chart-stats-freezer-period" class="hbar-chart"></div>
           </div>
 
-          <div class="card chart-card">
+          <div class="card chart-card stats-card--accent-general">
             <div class="stats-sub-header">
               <div class="stats-sub-header-left">
                 <h3 class="card-title">🥫 Almacén General — Movimientos y Stock Actual</h3>
@@ -3169,7 +3180,7 @@ h1, h2, h3, h4 {
             <div id="chart-almacen-general-period" class="hbar-chart"></div>
           </div>
 
-          <div class="card chart-card">
+          <div class="card chart-card stats-card--accent-limpieza">
             <div class="stats-sub-header">
               <div class="stats-sub-header-left">
                 <h3 class="card-title">🧴 Limpieza y Perfumería — Consumo y Stock</h3>
@@ -3184,7 +3195,7 @@ h1, h2, h3, h4 {
             <div id="chart-stats-limpieza-period" class="hbar-chart"></div>
           </div>
 
-          <div class="card chart-card">
+          <div class="card chart-card stats-card--accent-bandejas">
             <div class="stats-sub-header">
               <div class="stats-sub-header-left">
                 <h3 class="card-title">🍱 Bandeja de comida (Buscadores) — Consumo y Stock</h3>
@@ -3199,15 +3210,19 @@ h1, h2, h3, h4 {
             <div id="chart-stats-bandejas-period" class="hbar-chart"></div>
           </div>
 
-          <div class="card chart-card">
+          <div class="card chart-card stats-card--accent-toallones">
             <div class="stats-sub-header">
               <div class="stats-sub-header-left">
                 <h3 class="card-title">🧺 Lavado de Toallones — Estado y Resumen</h3>
                 <span id="rep-toallones-badge" class="count-badge">0 toallones</span>
               </div>
-              <button type="button" class="btn btn-accent btn-xs" data-stats-pdf="toallones">📄 PDF Toallones</button>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <button type="button" class="btn btn-outline btn-xs" data-reset-stats-sec="toallones" data-reset-stats-label="Lavado de Toallones" hidden>🔄 Restablecer datos</button>
+                <button type="button" class="btn btn-accent btn-xs" data-stats-pdf="toallones">📄 PDF Toallones</button>
+              </div>
             </div>
             <div id="chart-stats-toallones-period" class="padron-stats-grid"></div>
+            <div id="chart-stats-toallones-moves" class="hbar-chart" style="margin-top:10px;"></div>
           </div>
 
           <div class="card">
@@ -3838,10 +3853,10 @@ h1, h2, h3, h4 {
         </div>
         <div class="two-col-fields">
           <div class="field">
-            <label for="freezer-form-bags">Cantidad *</label>
+            <label for="freezer-form-bags" id="freezer-form-qty-label">Cantidad *</label>
             <input id="freezer-form-bags" type="number" min="0" step="any" required value="1" inputmode="decimal" />
           </div>
-          <div class="field">
+          <div class="field" id="freezer-form-unit-wrap">
             <label for="freezer-form-unit">Unidad *</label>
             <select id="freezer-form-unit" class="select-input">
               <option value="unidades">unidades</option>
