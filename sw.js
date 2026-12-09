@@ -1,4 +1,4 @@
-const CACHE_NAME = 'obra-banadores-salta-v21';
+const CACHE_NAME = 'obra-banadores-salta-v22';
 const ASSETS = [
   './',
   './index.html',

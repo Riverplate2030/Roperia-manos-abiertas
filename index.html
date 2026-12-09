@@ -11,12 +11,12 @@
 
   <title>Obra Bañadores</title>
 
-  <link rel="manifest" href="/manifest.webmanifest?v=21" />
-  <link rel="shortcut icon" href="/favicon.ico?v=21" />
-  <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png?v=21" />
-  <link rel="icon" type="image/png" sizes="512x512" href="/icons/icon-512.png?v=21" />
-  <link rel="icon" type="image/svg+xml" href="/icons/icon.svg?v=21" />
-  <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png?v=21" />
+  <link rel="manifest" href="/manifest.webmanifest?v=22" />
+  <link rel="shortcut icon" href="/favicon.ico?v=22" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png?v=22" />
+  <link rel="icon" type="image/png" sizes="512x512" href="/icons/icon-512.png?v=22" />
+  <link rel="icon" type="image/svg+xml" href="/icons/icon.svg?v=22" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png?v=22" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -2179,6 +2179,50 @@ h1, h2, h3, h4 {
   font-weight: 800;
   min-width: 36px;
   color: var(--ma-heading);
+}
+.toallones-num-input {
+  width: 100%;
+  max-width: 120px;
+  margin: 0 auto;
+  text-align: center;
+  font-size: 1.85rem;
+  font-weight: 800;
+  padding: 8px 10px;
+  border-radius: 12px;
+  border: 2px solid var(--ma-border);
+  background: var(--ma-surface-soft);
+  color: var(--ma-heading);
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+.toallones-num-input::-webkit-outer-spin-button,
+.toallones-num-input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+.toallones-num-input:focus {
+  outline: none;
+  border-color: var(--ma-navy);
+  background: var(--ma-surface);
+  box-shadow: 0 0 0 3px rgba(39, 53, 118, 0.18);
+}
+.toallones-box--dirty-alert .toallones-num-input {
+  border-color: #d5352c;
+  color: #b91c1c !important;
+  background: #ffffff;
+}
+[data-theme="dark"] .toallones-box--dirty-alert .toallones-num-input {
+  background: #2a1416;
+  color: #fca5a5 !important;
+  border-color: #f87171;
+}
+.toallones-save-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 2px;
 }
 
 /* Estadísticas: encabezados por subsección con botón PDF individual */
@@ -7083,6 +7127,11 @@ window.RoperiaDB = (() => {
     const removeIds = new Set(toRemove.map((m) => m.id));
     const localMoves = readJSON(KEYS.ALMACEN_MOVES, []);
     writeJSON(KEYS.ALMACEN_MOVES, localMoves.filter((m) => !removeIds.has(m.id) && !matchMovementToSectionKey(m, sectionKey)));
+    if (sectionKey === 'toallones') {
+      try {
+        await updateToallonesState({ sin_lavar: 0, en_proceso: 0, lavados: 0 });
+      } catch (_) {}
+    }
     return toRemove.length;
   }
 
@@ -7586,7 +7635,7 @@ window.RoperiaDB = (() => {
     return { sin_lavar: 0, en_proceso: 0, lavados: 0, note: '' };
   }
 
-  async function updateToallonesState({ sin_lavar, en_proceso, lavados, note, movementAction, movementQty, movementNote, targetDateISO }) {
+  async function updateToallonesState({ sin_lavar, en_proceso, lavados, note, movementAction, movementQty, movementNote, movementsList, targetDateISO }) {
     if (!canEditAlmacen()) throw new Error('No tenés autorización para modificar Lavado de toallones.');
     const u = getCurrentUser();
     const f = await getFreezerById('lavado-toallones');
@@ -7603,9 +7652,23 @@ window.RoperiaDB = (() => {
     f.updated_by = u ? u.name : 'Voluntario';
     f.updated_at = new Date().toISOString();
     await persistFreezerRecord(f);
-    if (movementAction && (movementQty || 0) > 0) {
-      const todayStr = isoLocalDateOf(new Date().toISOString());
-      const customCreatedAt = (targetDateISO && targetDateISO !== todayStr) ? `${targetDateISO}T15:00:00.000Z` : undefined;
+    const todayStr = isoLocalDateOf(new Date().toISOString());
+    const customCreatedAt = (targetDateISO && targetDateISO !== todayStr) ? `${targetDateISO}T15:00:00.000Z` : undefined;
+    if (Array.isArray(movementsList) && movementsList.length) {
+      for (const mv of movementsList) {
+        if (mv && mv.action && (mv.qty || 0) > 0) {
+          await recordAlmacenMovement({
+            item_name: 'Toallones',
+            unit: 'unidades',
+            action: mv.action,
+            qty: mv.qty,
+            location: 'Lavado de toallones',
+            note: mv.note || '',
+            created_at: customCreatedAt
+          });
+        }
+      }
+    } else if (movementAction && (movementQty || 0) > 0) {
       await recordAlmacenMovement({
         item_name: 'Toallones',
         unit: 'unidades',
@@ -10010,13 +10073,39 @@ window.RoperiaPDF = (() => {
           const addedDec2 = await DB.backfillDec2Attendance(beneficiaries, allDeliveries, fichas).catch(() => 0);
           if (addedDec2 > 0) needsReload = true;
         }
+        if (DB.isAdmin() && localStorage.getItem('roperia_toal_test_cleared_v22') !== '1') {
+          const CUTOFF = '2026-12-09T19:30:00.000Z';
+          const hasOldToalMoves = (almacenMovements || []).some(
+            (m) => m && classifyMovementSection(m) === 'toallones' && String(m.created_at || '') < CUTOFF
+          );
+          const toalRec = (almacenFreezers || []).find((f) => f.id === 'lavado-toallones');
+          const toalVal = toalRec && DB.decodeToallonesPayload ? DB.decodeToallonesPayload(toalRec.note) : null;
+          const hasOldToalState = Boolean(
+            toalRec && toalVal &&
+            (toalVal.sin_lavar > 0 || toalVal.en_proceso > 0 || toalVal.lavados > 0) &&
+            (!toalRec.updated_at || String(toalRec.updated_at) < CUTOFF)
+          );
+          if (hasOldToalMoves || hasOldToalState) {
+            await DB.clearAlmacenMovementsBySection('toallones').catch(() => 0);
+            needsReload = true;
+          }
+          try { localStorage.setItem('roperia_toal_test_cleared_v22', '1'); } catch (_) {}
+        }
         if (needsReload) {
-          const [b2, d2, f2] = await Promise.all([
+          const [b2, d2, f2, fr2, mv2] = await Promise.all([
             DB.listBeneficiaries().catch(() => beneficiaries),
             DB.listDeliveries().catch(() => allDeliveries),
-            DB.listFichas().catch(() => fichas)
+            DB.listFichas().catch(() => fichas),
+            DB.listAlmacenFreezers().catch(() => almacenFreezers),
+            DB.listAlmacenMovements().catch(() => almacenMovements)
           ]);
-          const updatedSnap = Object.assign({}, freshSnap, { beneficiaries: b2, allDeliveries: d2, fichas: f2 });
+          const updatedSnap = Object.assign({}, freshSnap, {
+            beneficiaries: b2,
+            allDeliveries: d2,
+            fichas: f2,
+            almacenFreezers: fr2,
+            almacenMovements: mv2
+          });
           applyLoadedDataToState(updatedSnap);
           if (typeof DB.saveCachedSnapshot === 'function') DB.saveCachedSnapshot(updatedSnap);
         }
@@ -12462,31 +12551,23 @@ window.RoperiaPDF = (() => {
         <div class="toallones-grid">
           <div class="toallones-box toallones-box--dirty ${dirtyAlert ? 'toallones-box--dirty-alert' : ''}">
             <div class="toallones-title">${dirtyAlert ? '🔴 Sin lavar (Pendiente)' : '🧺 Sin lavar'}</div>
-            <div class="toallones-stepper">
-              <button type="button" class="merienda-step-btn" data-toal-field="sin_lavar" data-toal-delta="-1" ${t.sin_lavar <= 0 ? 'disabled style="opacity:0.4;"' : ''}>−</button>
-              <span class="toallones-val">${t.sin_lavar}</span>
-              <button type="button" class="merienda-step-btn merienda-step-btn--plus" data-toal-field="sin_lavar" data-toal-delta="1">+</button>
-            </div>
-            <button type="button" class="btn btn-outline btn-xs" data-toal-move="dirty_to_washing" ${t.sin_lavar <= 0 ? 'disabled style="opacity:0.4;"' : ''}>Pasar 1 a En proceso →</button>
+            <input type="number" inputmode="numeric" pattern="[0-9]*" min="0" step="1" class="toallones-num-input" id="toal-input-sin-lavar" value="${t.sin_lavar}" aria-label="Cantidad sin lavar" />
+            <button type="button" class="btn btn-outline btn-xs" data-toal-move="dirty_to_washing" ${t.sin_lavar <= 0 ? 'disabled style="opacity:0.4;"' : ''}>Pasar todos a En proceso →</button>
           </div>
           <div class="toallones-box toallones-box--washing">
             <div class="toallones-title">🫧 En proceso</div>
-            <div class="toallones-stepper">
-              <button type="button" class="merienda-step-btn" data-toal-field="en_proceso" data-toal-delta="-1" ${t.en_proceso <= 0 ? 'disabled style="opacity:0.4;"' : ''}>−</button>
-              <span class="toallones-val">${t.en_proceso}</span>
-              <button type="button" class="merienda-step-btn merienda-step-btn--plus" data-toal-field="en_proceso" data-toal-delta="1">+</button>
-            </div>
-            <button type="button" class="btn btn-primary btn-xs" data-toal-move="washing_to_clean" ${t.en_proceso <= 0 ? 'disabled style="opacity:0.4;"' : ''}>Marcar 1 Lavado ✓</button>
+            <input type="number" inputmode="numeric" pattern="[0-9]*" min="0" step="1" class="toallones-num-input" id="toal-input-en-proceso" value="${t.en_proceso}" aria-label="Cantidad en proceso" />
+            <button type="button" class="btn btn-primary btn-xs" data-toal-move="washing_to_clean" ${t.en_proceso <= 0 ? 'disabled style="opacity:0.4;"' : ''}>Marcar todos Lavados ✓</button>
           </div>
           <div class="toallones-box toallones-box--clean">
             <div class="toallones-title">✅ Lavados</div>
-            <div class="toallones-stepper">
-              <button type="button" class="merienda-step-btn" data-toal-field="lavados" data-toal-delta="-1" ${t.lavados <= 0 ? 'disabled style="opacity:0.4;"' : ''}>−</button>
-              <span class="toallones-val">${t.lavados}</span>
-              <button type="button" class="merienda-step-btn merienda-step-btn--plus" data-toal-field="lavados" data-toal-delta="1">+</button>
-            </div>
-            <button type="button" class="btn btn-outline btn-xs" data-toal-move="dirty_to_clean" ${t.sin_lavar <= 0 ? 'disabled style="opacity:0.4;"' : ''}>Lavar directo (−1 sin lavar)</button>
+            <input type="number" inputmode="numeric" pattern="[0-9]*" min="0" step="1" class="toallones-num-input" id="toal-input-lavados" value="${t.lavados}" aria-label="Cantidad lavados" />
+            <button type="button" class="btn btn-outline btn-xs" data-toal-move="dirty_to_clean" ${t.sin_lavar <= 0 ? 'disabled style="opacity:0.4;"' : ''}>Lavar todos directo ✓</button>
           </div>
+        </div>
+        <div class="toallones-save-row">
+          <span class="muted-text" style="margin:0;font-size:0.78rem;">🔢 Tocá cada número para escribir la cantidad directa con el teclado numérico.</span>
+          <button type="button" id="btn-save-toallones-nums" class="btn btn-primary btn-sm">Guardar cantidades</button>
         </div>`;
     }
 
@@ -12632,26 +12713,46 @@ window.RoperiaPDF = (() => {
         } catch (err) { toast(err.message); }
       };
     });
-    viewEl.querySelectorAll('[data-toal-field]').forEach((btn) => {
-      btn.onclick = async () => {
-        const field = btn.getAttribute('data-toal-field');
-        const delta = Number(btn.getAttribute('data-toal-delta'));
-        const rec = freezers.find((x) => x.id === 'lavado-toallones');
-        const cur = DB.decodeToallonesPayload(rec ? rec.note : '');
-        const nextVal = Math.max(0, (cur[field] || 0) + delta);
-        if (nextVal === cur[field]) return;
-        const patch = {
-          [field]: nextVal,
-          movementAction: delta > 0 ? 'in' : 'out',
-          movementQty: Math.abs(delta),
-          movementNote: field.replace('_', ' '),
+    const saveToallonesInputs = async () => {
+      const inpDirty = document.getElementById('toal-input-sin-lavar');
+      const inpWash = document.getElementById('toal-input-en-proceso');
+      const inpClean = document.getElementById('toal-input-lavados');
+      if (!inpDirty || !inpWash || !inpClean) return;
+      const rec = freezers.find((x) => x.id === 'lavado-toallones');
+      const cur = DB.decodeToallonesPayload(rec ? rec.note : '');
+      const nextDirty = Math.max(0, parseInt(inpDirty.value, 10) || 0);
+      const nextWash = Math.max(0, parseInt(inpWash.value, 10) || 0);
+      const nextClean = Math.max(0, parseInt(inpClean.value, 10) || 0);
+      if (nextDirty === cur.sin_lavar && nextWash === cur.en_proceso && nextClean === cur.lavados) return;
+      const movementsList = [];
+      if (nextDirty > cur.sin_lavar) movementsList.push({ action: 'in', qty: nextDirty - cur.sin_lavar, note: 'sin lavar' });
+      else if (nextDirty < cur.sin_lavar) movementsList.push({ action: 'out', qty: cur.sin_lavar - nextDirty, note: 'sin lavar' });
+      if (nextWash > cur.en_proceso) movementsList.push({ action: 'out', qty: nextWash - cur.en_proceso, note: 'Pasó a En proceso' });
+      if (nextClean > cur.lavados) movementsList.push({ action: 'in', qty: nextClean - cur.lavados, note: 'Toallón lavado' });
+      else if (nextClean < cur.lavados) movementsList.push({ action: 'out', qty: cur.lavados - nextClean, note: 'lavados' });
+      try {
+        await DB.updateToallonesState({
+          sin_lavar: nextDirty,
+          en_proceso: nextWash,
+          lavados: nextClean,
+          movementsList,
           targetDateISO: state.toallonesDate || todayISO()
-        };
-        try {
-          await DB.updateToallonesState(patch);
-          await loadAllData();
-        } catch (err) { toast(err.message); }
-      };
+        });
+        await loadAllData();
+      } catch (err) { toast(err.message); }
+    };
+    const btnSaveToal = document.getElementById('btn-save-toallones-nums');
+    if (btnSaveToal) btnSaveToal.onclick = saveToallonesInputs;
+    ['toal-input-sin-lavar', 'toal-input-en-proceso', 'toal-input-lavados'].forEach((id) => {
+      const inp = document.getElementById(id);
+      if (!inp) return;
+      inp.addEventListener('focus', () => { try { inp.select(); } catch (_) {} });
+      inp.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          saveToallonesInputs();
+        }
+      });
     });
     viewEl.querySelectorAll('[data-toal-move]').forEach((btn) => {
       btn.onclick = async () => {
@@ -12661,11 +12762,11 @@ window.RoperiaPDF = (() => {
         const tDate = state.toallonesDate || todayISO();
         let patch = null;
         if (kind === 'dirty_to_washing' && cur.sin_lavar > 0) {
-          patch = { sin_lavar: cur.sin_lavar - 1, en_proceso: cur.en_proceso + 1, movementAction: 'out', movementQty: 1, movementNote: 'Pasó a En proceso', targetDateISO: tDate };
+          patch = { sin_lavar: 0, en_proceso: cur.en_proceso + cur.sin_lavar, movementAction: 'out', movementQty: cur.sin_lavar, movementNote: 'Pasó a En proceso', targetDateISO: tDate };
         } else if (kind === 'washing_to_clean' && cur.en_proceso > 0) {
-          patch = { en_proceso: cur.en_proceso - 1, lavados: cur.lavados + 1, movementAction: 'in', movementQty: 1, movementNote: 'Toallón lavado', targetDateISO: tDate };
+          patch = { en_proceso: 0, lavados: cur.lavados + cur.en_proceso, movementAction: 'in', movementQty: cur.en_proceso, movementNote: 'Toallón lavado', targetDateISO: tDate };
         } else if (kind === 'dirty_to_clean' && cur.sin_lavar > 0) {
-          patch = { sin_lavar: cur.sin_lavar - 1, lavados: cur.lavados + 1, movementAction: 'in', movementQty: 1, movementNote: 'Toallón lavado', targetDateISO: tDate };
+          patch = { sin_lavar: 0, lavados: cur.lavados + cur.sin_lavar, movementAction: 'in', movementQty: cur.sin_lavar, movementNote: 'Toallón lavado', targetDateISO: tDate };
         }
         if (!patch) return;
         try {
