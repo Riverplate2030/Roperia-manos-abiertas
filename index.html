@@ -11,12 +11,12 @@
 
   <title>Obra Bañadores</title>
 
-  <link rel="manifest" href="/manifest.webmanifest?v=22" />
-  <link rel="shortcut icon" href="/favicon.ico?v=22" />
-  <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png?v=22" />
-  <link rel="icon" type="image/png" sizes="512x512" href="/icons/icon-512.png?v=22" />
-  <link rel="icon" type="image/svg+xml" href="/icons/icon.svg?v=22" />
-  <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png?v=22" />
+  <link rel="manifest" href="/manifest.webmanifest?v=24" />
+  <link rel="shortcut icon" href="/favicon.ico?v=24" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png?v=24" />
+  <link rel="icon" type="image/png" sizes="512x512" href="/icons/icon-512.png?v=24" />
+  <link rel="icon" type="image/svg+xml" href="/icons/icon.svg?v=24" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png?v=24" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -417,10 +417,45 @@ h1, h2, h3, h4 {
   display: flex; align-items: center; justify-content: center; gap: 24px; flex-wrap: wrap;
   background: rgba(255, 255, 255, 0.12); border-radius: 10px; padding: 9px 14px; margin-bottom: 12px;
 }
-.summary-stat-block { display: flex; align-items: center; gap: 9px; }
-.summary-num-xl { font-size: 2.15rem; font-weight: 700; color: #fff; line-height: 1; }
-.summary-stat-block span { font-size: 0.95rem; color: rgba(255,255,255,0.94); font-weight: 500; line-height: 1.2; }
+.summary-stats-strip {
+  display: flex; align-items: center; gap: 18px; flex-wrap: wrap;
+}
+.summary-stat-block {
+  display: grid;
+  grid-template-columns: 36px minmax(32px, auto) auto;
+  align-items: center;
+  column-gap: 8px;
+}
+.summary-stat-val-row {
+  display: contents;
+}
+.summary-stat-icon {
+  width: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.92;
+  color: #ffffff;
+  flex-shrink: 0;
+}
+.summary-num-xl { font-size: 2.15rem; font-weight: 700; color: #fff; line-height: 1; text-align: center; }
+.summary-stat-block > span { font-size: 0.95rem; color: rgba(255,255,255,0.94); font-weight: 500; line-height: 1.2; }
 .summary-stat-divider { width: 1px; height: 28px; background: rgba(255,255,255,0.24); }
+@media (max-width: 560px) {
+  .summary-stats-strip {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .summary-stat-divider {
+    display: none;
+  }
+  .summary-stat-block {
+    grid-template-columns: 36px 42px 1fr;
+    width: 100%;
+  }
+}
 .summary-bottom-action { margin-top: 14px; display: flex; justify-content: center; }
 .btn-pdf-full { width: 100%; max-width: 340px; }
 
@@ -1615,12 +1650,10 @@ h1, h2, h3, h4 {
 }
 
 .summary-stat-val-row {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
+  display: contents;
 }
 .summary-stat-icon {
+  width: 36px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -2067,6 +2100,33 @@ h1, h2, h3, h4 {
 }
 .btn-banner--solid:hover {
   background: #f1f5f9;
+}
+.insumos-section-banner .date-mini-bar {
+  background: rgba(15, 23, 42, 0.34);
+  border: 1.5px solid rgba(255, 255, 255, 0.45);
+  border-radius: 9px;
+  padding: 2px 5px;
+}
+.insumos-section-banner .date-input-dark,
+.date-mini-bar .date-input-dark {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  color-scheme: dark;
+  font-weight: 700 !important;
+  font-size: 0.88rem !important;
+  background: transparent !important;
+  opacity: 1 !important;
+}
+.insumos-section-banner .date-input-dark::-webkit-calendar-picker-indicator,
+.date-mini-bar .date-input-dark::-webkit-calendar-picker-indicator {
+  filter: invert(1) brightness(2);
+  opacity: 1;
+  cursor: pointer;
+}
+.insumos-section-banner .date-nav-btn,
+.date-mini-bar .date-nav-btn {
+  color: #ffffff !important;
+  font-weight: 800;
 }
 .insumos-section-body {
   padding: 14px 16px 16px;
@@ -2982,6 +3042,11 @@ h1, h2, h3, h4 {
                 <button type="button" id="sec-act-badge-general" class="sec-activity-pill" data-mark-sec-seen="general" title="Tocar para marcar como visto" hidden>🔔 0</button>
               </div>
               <div class="insumos-banner-actions">
+                <div class="date-mini-bar" aria-label="Fecha de Almacén General">
+                  <button type="button" id="btn-almgen-prev-day" class="date-nav-btn" aria-label="Día anterior">‹</button>
+                  <input type="date" id="almacen-gen-date" class="date-input-dark" aria-label="Fecha de Almacén General" />
+                  <button type="button" id="btn-almgen-next-day" class="date-nav-btn" aria-label="Día siguiente">›</button>
+                </div>
                 <button type="button" class="btn-banner" data-insumos-pdf="general">📄 PDF</button>
                 <button type="button" id="btn-almacen-notas" class="btn-banner btn-novedades">
                   <span>📝 Notas</span>
@@ -2997,11 +3062,6 @@ h1, h2, h3, h4 {
                 <button type="button" id="btn-clear-almacen-search" class="search-clear" hidden aria-label="Limpiar búsqueda">×</button>
               </div>
               <div class="almacen-filter-bar" style="margin-bottom:6px;">
-                <div class="date-mini-bar" style="background:var(--ma-navy);border-radius:8px;padding:3px 6px;" aria-label="Fecha de Almacén General">
-                  <button type="button" id="btn-almgen-prev-day" class="date-nav-btn" aria-label="Día anterior">‹</button>
-                  <input type="date" id="almacen-gen-date" class="date-input-dark" aria-label="Fecha de Almacén General" />
-                  <button type="button" id="btn-almgen-next-day" class="date-nav-btn" aria-label="Día siguiente">›</button>
-                </div>
                 <select id="almacen-expiry-filter" class="select-input" aria-label="Filtrar por vencimiento">
                   <option value="all">Todos</option>
                   <option value="expired">🔴 Solo vencidos</option>
@@ -3031,6 +3091,11 @@ h1, h2, h3, h4 {
               </div>
             </div>
             <div class="insumos-section-body">
+              <div class="search-box" style="margin-bottom:10px;">
+                <span class="search-icon" data-ui-icon="search"></span>
+                <input type="search" id="limpieza-search" placeholder="Buscar en Limpieza y Perfumería (ej. lavandina, detergente, jabón)..." autocomplete="off" />
+                <button type="button" id="btn-clear-limpieza-search" class="search-clear" hidden aria-label="Limpiar búsqueda">×</button>
+              </div>
               <div id="insumos-limpieza-grid" class="freezer-grid"></div>
             </div>
           </div>
@@ -9634,6 +9699,7 @@ window.RoperiaPDF = (() => {
     view: 'entregas',
     selectedDate: todayISO(),
     meriendaDate: todayISO(),
+    frioDate: todayISO(),
     almacenGenDate: todayISO(),
     limpiezaDate: todayISO(),
     bandejasDate: todayISO(),
@@ -10081,11 +10147,17 @@ window.RoperiaPDF = (() => {
           const addedDec2 = await DB.backfillDec2Attendance(beneficiaries, allDeliveries, fichas).catch(() => 0);
           if (addedDec2 > 0) needsReload = true;
         }
-        if (DB.isAdmin() && localStorage.getItem('roperia_toal_test_cleared_v22') !== '1') {
-          const CUTOFF = '2026-12-09T19:30:00.000Z';
-          const hasOldToalMoves = (almacenMovements || []).some(
-            (m) => m && classifyMovementSection(m) === 'toallones' && String(m.created_at || '') < CUTOFF
+        if (DB.isAdmin() && localStorage.getItem('roperia_insumos_stats_cleared_v24') !== '1') {
+          const CUTOFF = '2026-12-09T20:30:00.000Z';
+          const oldInsumosMoves = (almacenMovements || []).filter(
+            (m) => m && m.action !== 'novedad' && m.action !== 'almacen_nota' && String(m.created_at || '') < CUTOFF
           );
+          if (oldInsumosMoves.length > 0) {
+            for (const om of oldInsumosMoves) {
+              await DB.deleteAlmacenMovement(om.id).catch(() => {});
+            }
+            needsReload = true;
+          }
           const toalRec = (almacenFreezers || []).find((f) => f.id === 'lavado-toallones');
           const toalVal = toalRec && DB.decodeToallonesPayload ? DB.decodeToallonesPayload(toalRec.note) : null;
           const hasOldToalState = Boolean(
@@ -10093,11 +10165,15 @@ window.RoperiaPDF = (() => {
             (toalVal.sin_lavar > 0 || toalVal.en_proceso > 0 || toalVal.lavados > 0) &&
             (!toalRec.updated_at || String(toalRec.updated_at) < CUTOFF)
           );
-          if (hasOldToalMoves || hasOldToalState) {
-            await DB.clearAlmacenMovementsBySection('toallones').catch(() => 0);
+          if (hasOldToalState) {
+            await DB.updateToallonesState({ sin_lavar: 0, en_proceso: 0, lavados: 0 }).catch(() => {});
             needsReload = true;
           }
-          try { localStorage.setItem('roperia_toal_test_cleared_v22', '1'); } catch (_) {}
+          try {
+            localStorage.setItem('roperia_insumos_stats_cleared_v24', '1');
+            localStorage.setItem('roperia_insumos_stats_cleared_v23', '1');
+            localStorage.setItem('roperia_toal_test_cleared_v22', '1');
+          } catch (_) {}
         }
         if (needsReload) {
           const [b2, d2, f2, fr2, mv2] = await Promise.all([
@@ -11923,6 +11999,8 @@ window.RoperiaPDF = (() => {
     document.querySelectorAll('[data-reset-stats-sec]').forEach((btn) => {
       btn.hidden = !canResetStats;
     });
+    const btnResetAllIns = document.getElementById('btn-reset-all-insumos-stats');
+    if (btnResetAllIns) btnResetAllIns.hidden = !canResetStats;
 
     const addAgg = (mapObj, m) => {
       const key = `${m.item_name}__${m.unit || 'u.'}`;
@@ -12059,21 +12137,16 @@ window.RoperiaPDF = (() => {
 
     // 4. Limpieza y Perfumería
     const lpCards = (state.almacenFreezers || []).filter((f) => ['stock-limpieza', 'stock-perfumeria'].includes(f.id));
-    const lpCurrentItems = [];
-    lpCards.forEach((c) => {
-      const dec = DB.decodeFreezerPayload(c.note, c.bags);
-      (dec.items || []).forEach((it) => lpCurrentItems.push({ name: `${it.name} (${c.label})`, qty: it.qty, unit: it.unit || 'u.' }));
-    });
     const lpIn = Array.from(byLimpieza.values()).reduce((s, r) => s + r.inQty, 0);
     const lpOut = Array.from(byLimpieza.values()).reduce((s, r) => s + r.out, 0);
     const lpBadge = document.getElementById('rep-limpieza-badge');
-    if (lpBadge) lpBadge.textContent = (lpIn + lpOut) > 0 ? `+${lpIn} / −${lpOut}` : `${lpCurrentItems.length} en stock`;
+    if (lpBadge) lpBadge.textContent = (lpIn + lpOut) > 0 ? `+${lpIn} / −${lpOut}` : '0 movimientos';
     renderMovementAggBars(
       document.getElementById('chart-stats-limpieza-period'),
       byLimpieza,
       ['#0f766e', '#14b8a6', '#273576', '#D97736'],
-      'Todavía no hay movimientos ni productos en Limpieza y Perfumería.',
-      lpCurrentItems,
+      'Sin movimientos registrados en Limpieza y Perfumería en este período.',
+      [],
       { sectionKey: 'limpieza_perfumeria', previewLimit: 6 }
     );
 
@@ -12174,13 +12247,15 @@ window.RoperiaPDF = (() => {
     const today = todayISO();
     const secDate = sectionKey === 'merienda'
       ? (state.meriendaDate || today)
-      : (sectionKey === 'general'
-        ? (state.almacenGenDate || today)
-        : (sectionKey === 'limpieza_perfumeria'
-          ? (state.limpiezaDate || today)
-          : (sectionKey === 'bandejas'
-            ? (state.bandejasDate || today)
-            : (sectionKey === 'toallones' ? (state.toallonesDate || today) : today))));
+      : (sectionKey === 'freezer_heladera'
+        ? (state.frioDate || today)
+        : (sectionKey === 'general'
+          ? (state.almacenGenDate || today)
+          : (sectionKey === 'limpieza_perfumeria'
+            ? (state.limpiezaDate || today)
+            : (sectionKey === 'bandejas'
+              ? (state.bandejasDate || today)
+              : (sectionKey === 'toallones' ? (state.toallonesDate || today) : today)))));
     document.getElementById('insumos-pdf-section-key').value = sectionKey;
     document.getElementById('modal-insumos-pdf-title').textContent = `📄 Reporte PDF — ${titles[sectionKey] || 'Insumos'}`;
     document.getElementById('insumos-pdf-day').value = secDate;
@@ -12280,19 +12355,23 @@ window.RoperiaPDF = (() => {
     return { state: 'ok', label: `✅ Al día (${formatShortAR(expiryDate)})` };
   }
 
-  function formatUltModShort(ts) {
+  function formatUltModShort(ts, byName = '') {
     if (!ts) return 'Últ. mod.: —';
     const d = new Date(ts);
     if (isNaN(d.getTime())) return 'Últ. mod.: —';
-    return `Últ. mod. ${d.toLocaleString('es-AR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })}`;
+    const dt = d.toLocaleString('es-AR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+    const who = String(byName || '').trim();
+    return who ? `${dt} · ${who}` : `Últ. mod. ${dt}`;
   }
 
-  function renderStockCardHtml(card, { icon = '❄️', showExpiry = true } = {}) {
+  function renderStockCardHtml(card, { icon = '❄️', showExpiry = true, searchQuery = '' } = {}) {
     const decoded = DB.decodeFreezerPayload ? DB.decodeFreezerPayload(card.note, card.bags) : { items: [], note: '' };
-    const items = [...(decoded.items || [])].sort((a, b) => String(a.name || '').localeCompare(String(b.name || ''), 'es', { sensitivity: 'base' }));
-    const totalItemsQty = items.reduce((s, it) => s + (Number(it.qty) || 0), 0);
+    const qNorm = String(searchQuery || '').trim().toLowerCase();
+    const allItems = [...(decoded.items || [])].sort((a, b) => String(a.name || '').localeCompare(String(b.name || ''), 'es', { sensitivity: 'base' }));
+    const items = qNorm ? allItems.filter((it) => String(it.name || '').toLowerCase().includes(qNorm)) : allItems;
+    const totalItemsQty = allItems.reduce((s, it) => s + (Number(it.qty) || 0), 0);
     const hasStock = totalItemsQty > 0;
-    const isExpanded = Boolean(state.stockCardExpanded[card.id]);
+    const isExpanded = Boolean(qNorm || state.stockCardExpanded[card.id]);
     const PREVIEW_LIMIT = 2;
     const visibleItems = isExpanded ? items : items.slice(0, PREVIEW_LIMIT);
     const noteCount = getNotesCountForSection(card.label) + (decoded.note ? 1 : 0);
@@ -12322,13 +12401,15 @@ window.RoperiaPDF = (() => {
               </div>
             </div>`;
         }).join('')}${!isExpanded && items.length > PREVIEW_LIMIT ? `<div class="muted-text" style="font-size:0.76rem;text-align:center;">Mostrando 2 de ${items.length} productos · Tocá <strong>Ver lista</strong> para ver todos</div>` : ''}</div>`
-      : '<div class="muted-text" style="font-size:0.84rem;margin:6px 0;">Sin productos cargados aún. Tocá <strong>Cargar</strong> para sumar.</div>';
+      : (qNorm
+        ? '<div class="muted-text" style="font-size:0.84rem;margin:6px 0;">Sin coincidencias para esa búsqueda.</div>'
+        : '<div class="muted-text" style="font-size:0.84rem;margin:6px 0;">Sin productos cargados aún. Tocá <strong>Cargar</strong> para sumar.</div>');
 
     return `
       <div class="freezer-card ${hasStock ? 'freezer-card--available' : ''}">
         <div class="freezer-head">
           <span class="freezer-title">${icon} ${escapeHtml(card.label)}</span>
-          <button type="button" class="ult-mod-btn" data-ult-mod-id="${card.id}" title="Tocar para ver quién hizo la última modificación">🕒 ${escapeHtml(formatUltModShort(card.updated_at))}</button>
+          <button type="button" class="ult-mod-btn" data-ult-mod-id="${card.id}" title="Última modificación y responsable">🕒 ${escapeHtml(formatUltModShort(card.updated_at, card.updated_by))}</button>
         </div>
         <div class="freezer-status">
           ${itemsHtml}
@@ -12352,14 +12433,17 @@ window.RoperiaPDF = (() => {
     const movements = state.almacenMovements || [];
     const today = todayISO();
 
-    // Fecha seleccionada en Merienda, Almacén General, Limpieza, Bandejas y Toallones
+    // Fecha seleccionada en Merienda, Freezer/Heladera, Almacén General, Limpieza, Bandejas y Toallones
     const merDate = state.meriendaDate || today;
+    const frioDate = state.frioDate || today;
     const almGenDate = state.almacenGenDate || today;
     const limpDate = state.limpiezaDate || today;
     const bandDate = state.bandejasDate || today;
     const toalDate = state.toallonesDate || today;
     const merDateInp = document.getElementById('merienda-date');
     if (merDateInp) merDateInp.value = merDate;
+    const frioDateInp = document.getElementById('frio-date');
+    if (frioDateInp) frioDateInp.value = frioDate;
     const almGenInp = document.getElementById('almacen-gen-date');
     if (almGenInp) almGenInp.value = almGenDate;
     const limpInp = document.getElementById('limpieza-date');
@@ -12368,6 +12452,23 @@ window.RoperiaPDF = (() => {
     if (bandInp) bandInp.value = bandDate;
     const toalDateInp = document.getElementById('toallones-date');
     if (toalDateInp) toalDateInp.value = toalDate;
+
+    // Última persona que modificó Merienda y Almacén General
+    const lastMoveFor = (secKey) => movements.find((m) => m && classifyMovementSection(m) === secKey) || null;
+    const merLastMove = lastMoveFor('merienda');
+    const merUltBar = document.getElementById('merienda-ult-mod-bar');
+    if (merUltBar) {
+      merUltBar.innerHTML = merLastMove
+        ? `<span class="ult-mod-btn" style="cursor:default;">🕒 ${escapeHtml(formatUltModShort(merLastMove.created_at, merLastMove.volunteer_name))}</span>`
+        : '';
+    }
+    const genLastMove = lastMoveFor('general');
+    const genUltBar = document.getElementById('almacen-gen-ult-mod-bar');
+    if (genUltBar) {
+      genUltBar.innerHTML = genLastMove
+        ? `<span class="ult-mod-btn" style="cursor:default;">🕒 ${escapeHtml(formatUltModShort(genLastMove.created_at, genLastMove.volunteer_name))}</span>`
+        : '';
+    }
 
     // Mostrar aviso de movimientos nuevos al entrar y limpiar burbuja de la solapa
     const seenKey = 'roperia_obs_almacen_seen_at_v1';
@@ -12503,15 +12604,20 @@ window.RoperiaPDF = (() => {
       }).join('')}${!isExpanded && filtered.length > PREVIEW_LIMIT ? `<div class="muted-text" style="font-size:0.78rem;text-align:center;margin-top:4px;">Mostrando 2 de ${filtered.length} productos · Tocá <strong>Ver</strong> arriba a la derecha para desplegar todo</div>` : ''}</div>`;
     }
 
-    // 4. Limpieza y Perfumería (2 tarjetas: Limpieza y Perfumería)
+    // 4. Limpieza y Perfumería (2 tarjetas: Limpieza y Perfumería + buscador en vivo)
     const lpGrid = document.getElementById('insumos-limpieza-grid');
+    const lpSearchInp = document.getElementById('limpieza-search');
+    const lpSearchClear = document.getElementById('btn-clear-limpieza-search');
+    const lpQ = lpSearchInp ? (lpSearchInp.value || '').trim().toLowerCase() : '';
+    if (lpSearchClear) lpSearchClear.hidden = !lpQ;
     if (lpGrid) {
       const lpCards = ['stock-limpieza', 'stock-perfumeria']
         .map((id) => freezers.find((f) => f.id === id))
         .filter(Boolean);
       lpGrid.innerHTML = lpCards.map((c) => renderStockCardHtml(c, {
         icon: c.id === 'stock-limpieza' ? '🧹' : '🧴',
-        showExpiry: true
+        showExpiry: true,
+        searchQuery: lpQ
       })).join('');
     }
 
@@ -12547,14 +12653,15 @@ window.RoperiaPDF = (() => {
         else if (nl.includes('proceso')) dayProc += q;
         else if (nl.includes('sin lavar') && m.action === 'in') dayDirty += q;
       });
+      const dayLastAuthor = toalDayMoves.length && toalDayMoves[0].volunteer_name ? ` · ✍️ ${toalDayMoves[0].volunteer_name}` : '';
       const daySummaryTxt = toalDayMoves.length
-        ? `📅 ${formatShortAR(toalDate)}: +${dayDirty} sin lavar · ${dayProc} en proceso · ${dayLav} lavados`
+        ? `📅 ${formatShortAR(toalDate)}: +${dayDirty} sin lavar · ${dayProc} en proceso · ${dayLav} lavados${dayLastAuthor}`
         : `📅 ${formatShortAR(toalDate)}: sin registros cargados en esta fecha`;
 
       toalWrap.innerHTML = `
         <div class="toallones-day-strip">
           <span><strong>${escapeHtml(daySummaryTxt)}</strong></span>
-          <button type="button" class="ult-mod-btn" data-ult-mod-id="lavado-toallones" title="Ver quién actualizó por última vez">🕒 ${escapeHtml(formatUltModShort(toalRec.updated_at))}</button>
+          <button type="button" class="ult-mod-btn" data-ult-mod-id="lavado-toallones" title="Última modificación y responsable">🕒 ${escapeHtml(formatUltModShort(toalRec.updated_at, toalRec.updated_by))}</button>
         </div>
         <div class="toallones-grid">
           <div class="toallones-box toallones-box--dirty ${dirtyAlert ? 'toallones-box--dirty-alert' : ''}">
@@ -12694,7 +12801,9 @@ window.RoperiaPDF = (() => {
         const delta = Number(btn.getAttribute('data-fr-item-delta'));
         const secDate = fid === 'stock-bandejas'
           ? (state.bandejasDate || todayISO())
-          : ((fid === 'stock-limpieza' || fid === 'stock-perfumeria') ? (state.limpiezaDate || todayISO()) : '');
+          : ((fid === 'stock-limpieza' || fid === 'stock-perfumeria')
+            ? (state.limpiezaDate || todayISO())
+            : (['freezer-cocina', 'freezer-oficina', 'heladera-principal'].includes(fid) ? (state.frioDate || todayISO()) : ''));
         try {
           await DB.adjustFreezerItemQty(fid, iid, delta, secDate);
           await loadAllData();
@@ -13858,7 +13967,9 @@ window.RoperiaPDF = (() => {
         const expiry_date = isBandejas ? '' : (document.getElementById('freezer-form-expiry').value || '');
         const targetDateISO = isBandejas
           ? (state.bandejasDate || todayISO())
-          : ((fid === 'stock-limpieza' || fid === 'stock-perfumeria') ? (state.limpiezaDate || todayISO()) : '');
+          : ((fid === 'stock-limpieza' || fid === 'stock-perfumeria')
+            ? (state.limpiezaDate || todayISO())
+            : (['freezer-cocina', 'freezer-oficina', 'heladera-principal'].includes(fid) ? (state.frioDate || todayISO()) : ''));
         try {
           await DB.saveFreezerItem(fid, { id: itemId, name, qty, unit, expiry_date, targetDateISO });
           closeModal('modal-freezer');
@@ -13926,14 +14037,19 @@ window.RoperiaPDF = (() => {
         exportInsumosSectionPDF(sk, false, customQ);
       });
     }
+    const frioDateInp = document.getElementById('frio-date');
+    if (frioDateInp) frioDateInp.addEventListener('change', (e) => { if (e.target.value) { state.frioDate = e.target.value; renderAlmacenView(); } });
+    const btnFrioPrev = document.getElementById('btn-frio-prev-day');
+    if (btnFrioPrev) btnFrioPrev.onclick = () => { state.frioDate = shiftDate(state.frioDate || todayISO(), -1); renderAlmacenView(); };
+    const btnFrioNext = document.getElementById('btn-frio-next-day');
+    if (btnFrioNext) btnFrioNext.onclick = () => { state.frioDate = shiftDate(state.frioDate || todayISO(), 1); renderAlmacenView(); };
+
     const almGenDateInp = document.getElementById('almacen-gen-date');
     if (almGenDateInp) almGenDateInp.addEventListener('change', (e) => { if (e.target.value) { state.almacenGenDate = e.target.value; renderAlmacenView(); } });
     const btnAlmGenPrev = document.getElementById('btn-almgen-prev-day');
     if (btnAlmGenPrev) btnAlmGenPrev.onclick = () => { state.almacenGenDate = shiftDate(state.almacenGenDate || todayISO(), -1); renderAlmacenView(); };
     const btnAlmGenNext = document.getElementById('btn-almgen-next-day');
     if (btnAlmGenNext) btnAlmGenNext.onclick = () => { state.almacenGenDate = shiftDate(state.almacenGenDate || todayISO(), 1); renderAlmacenView(); };
-    const btnAlmGenWed = document.getElementById('btn-almgen-wednesday');
-    if (btnAlmGenWed) btnAlmGenWed.onclick = () => { state.almacenGenDate = getMostRecentWednesdayISO(); renderAlmacenView(); };
 
     const limpDateInp = document.getElementById('limpieza-date');
     if (limpDateInp) limpDateInp.addEventListener('change', (e) => { if (e.target.value) { state.limpiezaDate = e.target.value; renderAlmacenView(); } });
@@ -13941,8 +14057,6 @@ window.RoperiaPDF = (() => {
     if (btnLimpPrev) btnLimpPrev.onclick = () => { state.limpiezaDate = shiftDate(state.limpiezaDate || todayISO(), -1); renderAlmacenView(); };
     const btnLimpNext = document.getElementById('btn-limpieza-next-day');
     if (btnLimpNext) btnLimpNext.onclick = () => { state.limpiezaDate = shiftDate(state.limpiezaDate || todayISO(), 1); renderAlmacenView(); };
-    const btnLimpWed = document.getElementById('btn-limpieza-wednesday');
-    if (btnLimpWed) btnLimpWed.onclick = () => { state.limpiezaDate = getMostRecentWednesdayISO(); renderAlmacenView(); };
 
     const bandDateInp = document.getElementById('bandejas-date');
     if (bandDateInp) bandDateInp.addEventListener('change', (e) => { if (e.target.value) { state.bandejasDate = e.target.value; renderAlmacenView(); } });
@@ -13987,6 +14101,15 @@ window.RoperiaPDF = (() => {
       document.getElementById('almacen-search').value = '';
       renderAlmacenView();
     };
+    const lpSearchEl = document.getElementById('limpieza-search');
+    if (lpSearchEl) lpSearchEl.addEventListener('input', renderAlmacenView);
+    const lpClearBtn = document.getElementById('btn-clear-limpieza-search');
+    if (lpClearBtn) {
+      lpClearBtn.onclick = () => {
+        if (lpSearchEl) lpSearchEl.value = '';
+        renderAlmacenView();
+      };
+    }
     document.getElementById('almacen-moves-filter').addEventListener('change', renderAlmacenView);
     document.getElementById('almacen-item-form').addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -14317,6 +14440,18 @@ window.RoperiaPDF = (() => {
         } catch (err) { toast(err.message); }
       };
     });
+    const btnResetAllInsumos = document.getElementById('btn-reset-all-insumos-stats');
+    if (btnResetAllInsumos) {
+      btnResetAllInsumos.onclick = async () => {
+        if (!confirm('¿Limpiar TODOS los datos estadísticos de Insumos (Merienda, Freezer, Almacén General, Limpieza, Bandejas y Toallones)? El stock actual y los datos de Ropería NO se tocan.')) return;
+        try {
+          await DB.clearAlmacenMovements();
+          await DB.updateToallonesState({ sin_lavar: 0, en_proceso: 0, lavados: 0 });
+          toast('Datos estadísticos de Insumos limpiados en cero (stock y Ropería intactos).', 'success');
+          await loadAllData();
+        } catch (err) { toast(err.message); }
+      };
+    }
 
     // Admin
     document.getElementById('btn-mark-notifs-seen').onclick = async () => {
