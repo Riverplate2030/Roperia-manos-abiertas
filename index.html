@@ -11,12 +11,12 @@
 
   <title>Obra Bañadores</title>
 
-  <link rel="manifest" href="/manifest.webmanifest?v=24" />
-  <link rel="shortcut icon" href="/favicon.ico?v=24" />
-  <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png?v=24" />
-  <link rel="icon" type="image/png" sizes="512x512" href="/icons/icon-512.png?v=24" />
-  <link rel="icon" type="image/svg+xml" href="/icons/icon.svg?v=24" />
-  <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png?v=24" />
+  <link rel="manifest" href="/manifest.webmanifest?v=20" />
+  <link rel="shortcut icon" href="/favicon.ico?v=20" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png?v=20" />
+  <link rel="icon" type="image/png" sizes="512x512" href="/icons/icon-512.png?v=20" />
+  <link rel="icon" type="image/svg+xml" href="/icons/icon.svg?v=20" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png?v=20" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -426,36 +426,44 @@ h1, h2, h3, h4 {
 
 .date-mini-bar {
   display: inline-flex; align-items: center; gap: 4px;
-  background: rgba(255,255,255,0.12); padding: 3px 5px; border-radius: 7px;
+  background: rgba(15, 23, 42, 0.34); border: 1px solid rgba(255,255,255,0.34);
+  padding: 3px 6px; border-radius: 8px;
 }
 .date-nav-btn {
-  width: 26px; height: 26px; border: none; border-radius: 5px; background: rgba(255,255,255,0.14);
-  color: #fff; font-size: 1.05rem; cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+  width: 26px; height: 26px; border: none; border-radius: 5px; background: rgba(255,255,255,0.2);
+  color: #fff; font-size: 1.05rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
 }
-.date-nav-btn:hover { background: rgba(255,255,255,0.26); }
+.date-nav-btn:hover { background: rgba(255,255,255,0.32); }
 .date-input-dark {
-  border: none; background: transparent; color: #fff; font-weight: 600; font-size: 0.84rem;
+  border: none; background: transparent; color: #ffffff !important; font-weight: 700; font-size: 0.88rem;
   padding: 2px 4px; outline: none; color-scheme: dark;
 }
 .date-nav-pill {
-  border: none; background: rgba(255,255,255,0.2); color: #fff; font-size: 0.74rem; font-weight: 600;
+  border: none; background: rgba(255,255,255,0.26); color: #ffffff !important; font-size: 0.76rem; font-weight: 700;
   padding: 4px 8px; border-radius: 5px; cursor: pointer;
 }
-.date-nav-pill:hover { background: rgba(255,255,255,0.32); }
+.date-nav-pill:hover { background: rgba(255,255,255,0.38); }
 
 .garment-pills-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 9px; }
 .garment-stat-pill {
-  background: rgba(255, 255, 255, 0.11); border: 1px solid rgba(255, 255, 255, 0.16);
-  border-radius: 10px; padding: 10px 6px;
-  display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px;
+  background: rgba(255, 255, 255, 0.14); border: 1.5px solid rgba(255, 255, 255, 0.28);
+  border-radius: 12px; padding: 10px 6px;
+  display: flex; flex-direction: column; align-items: center; text-align: center; gap: 5px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.14);
 }
+.garment-stat-pill[data-garment-key="remeras"] { background: linear-gradient(145deg, #2563eb 0%, #3b82f6 100%); border-color: rgba(255,255,255,0.4); }
+.garment-stat-pill[data-garment-key="pantalones"] { background: linear-gradient(145deg, #4f46e5 0%, #6366f1 100%); border-color: rgba(255,255,255,0.4); }
+.garment-stat-pill[data-garment-key="abrigo"] { background: linear-gradient(145deg, #dc2626 0%, #ef4444 100%); border-color: rgba(255,255,255,0.4); }
+.garment-stat-pill[data-garment-key="medias"] { background: linear-gradient(145deg, #059669 0%, #10b981 100%); border-color: rgba(255,255,255,0.4); }
+.garment-stat-pill[data-garment-key="ropa_interior"] { background: linear-gradient(145deg, #7c3aed 0%, #8b5cf6 100%); border-color: rgba(255,255,255,0.4); }
+.garment-stat-pill[data-garment-key="zapatillas"] { background: linear-gradient(145deg, #ea580c 0%, #f97316 100%); border-color: rgba(255,255,255,0.4); }
 .garment-stat-pill svg {
-  width: 38px; height: 38px; background: #fff; border-radius: 9px; padding: 4px;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
+  width: 40px; height: 40px; background: #fff; border-radius: 10px; padding: 4px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.16);
 }
-.garment-stat-name { font-size: 0.78rem; font-weight: 600; color: #fff; line-height: 1.15; }
-.garment-stat-meta { font-size: 0.74rem; color: rgba(255,255,255,0.9); }
-.garment-stat-meta strong { color: #fff; font-size: 0.86rem; }
+.garment-stat-name { font-size: 0.82rem; font-weight: 700; color: #fff; line-height: 1.15; text-shadow: 0 1px 2px rgba(0,0,0,0.18); }
+.garment-stat-meta { font-size: 0.82rem; color: #fff; margin-top: 1px; }
+.garment-stat-meta strong { color: #fff; font-size: 1.4rem; font-weight: 800; line-height: 1.05; display: inline-block; text-shadow: 0 1px 3px rgba(0,0,0,0.22); }
 .garment-stat-meta .low-stock-tag { color: #fca5a5; font-weight: 700; }
 
 /* ========================================================================== */
@@ -1813,10 +1821,101 @@ h1, h2, h3, h4 {
   background: linear-gradient(135deg, #0f766e 0%, #14b8a6 100%);
 }
 .insumos-section-banner--bandejas {
-  background: linear-gradient(135deg, #9f1239 0%, #e11d48 100%);
+  background: linear-gradient(135deg, #9f1239 0%, #be123c 100%) !important;
+  color: #ffffff !important;
 }
 .insumos-section-banner--toallones {
   background: linear-gradient(135deg, #5b21b6 0%, #7c3aed 100%);
+}
+.insumos-section-card {
+  scroll-margin-top: 74px;
+}
+
+/* Barra de accesos rápidos de Insumos (2 filas proporcionales: 2 arriba + 3 abajo) */
+.insumos-quick-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.insumos-quick-row {
+  display: grid;
+  gap: 8px;
+}
+.insumos-quick-row--2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.insumos-quick-row--3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.insumos-quick-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 8px;
+  border-radius: 10px;
+  border: none;
+  color: #ffffff !important;
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 3px 8px rgba(15, 23, 42, 0.14);
+  transition: transform 0.12s ease, opacity 0.12s ease;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.insumos-quick-btn:active { transform: scale(0.97); }
+.insumos-quick-btn--frio { background: linear-gradient(135deg, #0369a1 0%, #0284c7 100%); }
+.insumos-quick-btn--general { background: linear-gradient(135deg, #1d285c 0%, #273576 100%); }
+.insumos-quick-btn--limpieza { background: linear-gradient(135deg, #0f766e 0%, #14b8a6 100%); }
+.insumos-quick-btn--bandejas { background: linear-gradient(135deg, #9f1239 0%, #be123c 100%); }
+.insumos-quick-btn--toallones { background: linear-gradient(135deg, #5b21b6 0%, #7c3aed 100%); }
+
+/* Colores distintivos de prendas en el modal Registrar (idénticos al Resumen de Ropería) */
+.garment-tile[data-garment-key="remeras"] { background: #eff5ff; border-color: #93c5fd; }
+.garment-tile[data-garment-key="pantalones"] { background: #eef2ff; border-color: #a5b4fc; }
+.garment-tile[data-garment-key="abrigo"] { background: #fef2f2; border-color: #fca5a5; }
+.garment-tile[data-garment-key="medias"] { background: #ecfdf5; border-color: #6ee7b7; }
+.garment-tile[data-garment-key="ropa_interior"] { background: #f5f3ff; border-color: #c4b5fd; }
+.garment-tile[data-garment-key="zapatillas"] { background: #fff7ed; border-color: #fdba74; }
+.garment-tile[data-garment-key="remeras"].selected { border-color: #2563eb; box-shadow: 0 0 0 2px rgba(37,99,235,0.28); }
+.garment-tile[data-garment-key="pantalones"].selected { border-color: #4f46e5; box-shadow: 0 0 0 2px rgba(79,70,229,0.28); }
+.garment-tile[data-garment-key="abrigo"].selected { border-color: #dc2626; box-shadow: 0 0 0 2px rgba(220,38,38,0.28); }
+.garment-tile[data-garment-key="medias"].selected { border-color: #059669; box-shadow: 0 0 0 2px rgba(5,150,105,0.28); }
+.garment-tile[data-garment-key="ropa_interior"].selected { border-color: #7c3aed; box-shadow: 0 0 0 2px rgba(124,58,237,0.28); }
+.garment-tile[data-garment-key="zapatillas"].selected { border-color: #ea580c; box-shadow: 0 0 0 2px rgba(234,88,12,0.28); }
+[data-theme="dark"] .garment-tile[data-garment-key="remeras"] { background: #1e2d4d; border-color: #3b82f6; }
+[data-theme="dark"] .garment-tile[data-garment-key="pantalones"] { background: #26254d; border-color: #6366f1; }
+[data-theme="dark"] .garment-tile[data-garment-key="abrigo"] { background: #452124; border-color: #ef4444; }
+[data-theme="dark"] .garment-tile[data-garment-key="medias"] { background: #17382d; border-color: #10b981; }
+[data-theme="dark"] .garment-tile[data-garment-key="ropa_interior"] { background: #2f234c; border-color: #8b5cf6; }
+[data-theme="dark"] .garment-tile[data-garment-key="zapatillas"] { background: #452917; border-color: #f97316; }
+
+/* Tarjeta compacta clickable Fichas completas dentro de los 4 cuadros superiores */
+.ficha-stat-pill--complete {
+  border-top: 3px solid #16804d;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background 0.15s ease, transform 0.12s ease, border-color 0.15s ease;
+}
+.ficha-stat-pill--complete strong { color: #16804d; }
+.ficha-stat-pill--complete:hover { background: #edf9f3; border-color: #16804d; }
+.ficha-stat-pill--complete.is-active {
+  background: #16804d !important;
+  border-color: #16804d !important;
+}
+.ficha-stat-pill--complete.is-active strong,
+.ficha-stat-pill--complete.is-active span {
+  color: #ffffff !important;
+}
+[data-theme="dark"] .ficha-stat-pill--complete:hover { background: #193629; }
+@media (max-width: 520px) {
+  .ficha-stats-strip { gap: 6px; }
+  .ficha-stat-pill { padding: 8px 4px; }
+  .ficha-stat-pill strong { font-size: 1.25rem; }
+  .ficha-stat-pill span { font-size: 0.7rem; }
 }
 .insumos-banner-actions {
   display: flex;
@@ -1858,14 +1957,14 @@ h1, h2, h3, h4 {
 .ult-mod-btn {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  padding: 4px 9px;
+  gap: 5px;
+  padding: 6px 12px;
   border-radius: 999px;
-  border: 1px solid var(--ma-border);
+  border: 1.5px solid var(--ma-border);
   background: var(--ma-surface-soft);
   color: var(--ma-heading);
-  font-size: 0.74rem;
-  font-weight: 600;
+  font-size: 0.85rem;
+  font-weight: 700;
   cursor: pointer;
   white-space: nowrap;
   max-width: 100%;
@@ -2417,10 +2516,10 @@ h1, h2, h3, h4 {
             </div>
 
             <div class="ficha-stats-strip">
-              <div class="ficha-stat-pill ficha-stat-pill--total">
-                <strong id="ficha-stat-total">0</strong>
-                <span>Total de fichas</span>
-              </div>
+              <button type="button" id="btn-filter-fichas-complete" class="ficha-stat-pill ficha-stat-pill--complete" aria-pressed="false" title="Tocar para ver solo las fichas marcadas manualmente como completas">
+                <strong id="ficha-stat-complete">0</strong>
+                <span>✅ Completas</span>
+              </button>
               <div class="ficha-stat-pill ficha-stat-pill--h">
                 <strong id="ficha-stat-h">0</strong>
                 <span>Hombres</span>
@@ -2434,11 +2533,6 @@ h1, h2, h3, h4 {
                 <span>Otros</span>
               </div>
             </div>
-
-            <button type="button" id="btn-filter-fichas-complete" class="ficha-complete-bar ficha-complete-bar--btn" aria-pressed="false" title="Tocar para ver solo las fichas marcadas manualmente como completas">
-              <span class="ficha-complete-bar-label">✅ Fichas completas <small id="ficha-complete-filter-hint" class="muted-text" style="font-weight:400;">(marcadas manualmente · tocar para filtrar)</small></span>
-              <strong id="ficha-stat-complete" class="ficha-complete-bar-val">0</strong>
-            </button>
 
             <div id="ficha-form-card" class="card" hidden>
               <div class="card-header-row">
@@ -2655,12 +2749,24 @@ h1, h2, h3, h4 {
             <span id="almacen-new-banner-text">🔔 Hay movimientos nuevos en Insumos.</span>
           </div>
 
+          <!-- Accesos rápidos de Insumos (2 botones más largos arriba + 3 más cortos abajo) -->
+          <div class="insumos-quick-nav" aria-label="Accesos rápidos de Insumos">
+            <div class="insumos-quick-row insumos-quick-row--2">
+              <button type="button" class="insumos-quick-btn insumos-quick-btn--frio" data-jump-sec="sec-insumos-frio">❄️ Free. y Hel.</button>
+              <button type="button" class="insumos-quick-btn insumos-quick-btn--general" data-jump-sec="sec-insumos-general">🥫 Alm. Gral.</button>
+            </div>
+            <div class="insumos-quick-row insumos-quick-row--3">
+              <button type="button" class="insumos-quick-btn insumos-quick-btn--limpieza" data-jump-sec="sec-insumos-limpieza">🧴 Limpieza</button>
+              <button type="button" class="insumos-quick-btn insumos-quick-btn--bandejas" data-jump-sec="sec-insumos-bandejas">🍱 Bandejas</button>
+              <button type="button" class="insumos-quick-btn insumos-quick-btn--toallones" data-jump-sec="sec-insumos-toallones">🧺 Toallas</button>
+            </div>
+          </div>
+
           <!-- 1. MERIENDA -->
-          <div class="card insumos-section-card">
+          <div id="sec-insumos-merienda" class="card insumos-section-card">
             <div class="insumos-section-banner insumos-section-banner--merienda">
               <div>
                 <h3>☕ MERIENDA</h3>
-                <div id="merienda-today-date" class="insumos-section-banner-sub">Retiros de nuestra área · reinicio diario a cero</div>
               </div>
               <div class="insumos-banner-actions">
                 <div class="date-mini-bar" aria-label="Fecha de Merienda">
@@ -2683,11 +2789,10 @@ h1, h2, h3, h4 {
           </div>
 
           <!-- 2. FREEZER Y HELADERA -->
-          <div class="card insumos-section-card">
+          <div id="sec-insumos-frio" class="card insumos-section-card">
             <div class="insumos-section-banner insumos-section-banner--frio">
               <div>
                 <h3>❄️ FREEZER Y HELADERA</h3>
-                <div class="insumos-section-banner-sub">Control continuo de stock en Freezer Cocina, Freezer Oficina y Heladera</div>
               </div>
               <div class="insumos-banner-actions">
                 <button type="button" class="btn-banner" data-insumos-pdf="freezer_heladera">📄 PDF</button>
@@ -2699,11 +2804,10 @@ h1, h2, h3, h4 {
           </div>
 
           <!-- 3. ALMACÉN GENERAL -->
-          <div class="card insumos-section-card">
+          <div id="sec-insumos-general" class="card insumos-section-card">
             <div class="insumos-section-banner insumos-section-banner--general">
               <div>
                 <h3>🥫 ALMACÉN GENERAL <span id="almacen-count-badge" class="count-badge" style="background:rgba(255,255,255,0.2);color:#fff;border:none;font-size:0.74rem;">0 insumos</span></h3>
-                <div class="insumos-section-banner-sub">Stock continuo con alertas automáticas de vencimiento</div>
               </div>
               <div class="insumos-banner-actions">
                 <button type="button" class="btn-banner" data-insumos-pdf="general">📄 PDF</button>
@@ -2739,11 +2843,10 @@ h1, h2, h3, h4 {
           </div>
 
           <!-- 4. LIMPIEZA Y PERFUMERÍA -->
-          <div class="card insumos-section-card">
+          <div id="sec-insumos-limpieza" class="card insumos-section-card">
             <div class="insumos-section-banner insumos-section-banner--limpieza">
               <div>
                 <h3>🧴 LIMPIEZA Y PERFUMERÍA</h3>
-                <div id="limpieza-date-label" class="insumos-section-banner-sub">Stock continuo de artículos de Limpieza y Perfumería</div>
               </div>
               <div class="insumos-banner-actions">
                 <div class="date-mini-bar" aria-label="Fecha de Limpieza y Perfumería">
@@ -2760,17 +2863,16 @@ h1, h2, h3, h4 {
             </div>
           </div>
 
-          <!-- 5. BANDEJAS DE COMIDA -->
-          <div class="card insumos-section-card">
+          <!-- 5. BANDEJA DE COMIDA (BUSCADORES) -->
+          <div id="sec-insumos-bandejas" class="card insumos-section-card">
             <div class="insumos-section-banner insumos-section-banner--bandejas">
               <div>
-                <h3>🍱 BANDEJAS DE COMIDA</h3>
-                <div id="bandejas-date-label" class="insumos-section-banner-sub">Registro diario de bandejas preparadas y entregadas</div>
+                <h3>🍱 BANDEJA DE COMIDA (BUSCADORES)</h3>
               </div>
               <div class="insumos-banner-actions">
-                <div class="date-mini-bar" aria-label="Fecha de Bandejas de comida">
+                <div class="date-mini-bar" aria-label="Fecha de Bandeja de comida (Buscadores)">
                   <button type="button" id="btn-bandejas-prev-day" class="date-nav-btn" aria-label="Día anterior">‹</button>
-                  <input type="date" id="bandejas-date" class="date-input-dark" aria-label="Fecha de Bandejas de comida" />
+                  <input type="date" id="bandejas-date" class="date-input-dark" aria-label="Fecha de Bandeja de comida (Buscadores)" />
                   <button type="button" id="btn-bandejas-next-day" class="date-nav-btn" aria-label="Día siguiente">›</button>
                   <button type="button" id="btn-bandejas-wednesday" class="date-nav-pill">Miércoles</button>
                 </div>
@@ -2783,11 +2885,10 @@ h1, h2, h3, h4 {
           </div>
 
           <!-- 6. LAVADO DE TOALLONES -->
-          <div class="card insumos-section-card">
+          <div id="sec-insumos-toallones" class="card insumos-section-card">
             <div class="insumos-section-banner insumos-section-banner--toallones">
               <div>
                 <h3>🧺 LAVADO DE TOALLONES</h3>
-                <div class="insumos-section-banner-sub">Seguimiento de estados: Sin lavar · En proceso · Lavados</div>
               </div>
               <div class="insumos-banner-actions">
                 <button type="button" class="btn-banner" data-insumos-pdf="toallones">📄 PDF</button>
@@ -2823,7 +2924,7 @@ h1, h2, h3, h4 {
         <!-- ================================================================ -->
         <section id="view-manual" class="view" hidden>
           <div class="view-header">
-            <h2>Manual y Videos</h2>
+            <h2>Manual, fotos y videos</h2>
             <div id="manual-admin-actions" class="view-header-actions" hidden>
               <label class="btn btn-primary btn-sm file-btn">
                 <span data-ui-icon="plus"></span>
@@ -2881,6 +2982,15 @@ h1, h2, h3, h4 {
               <button type="button" id="btn-open-add-anexo" class="btn btn-primary btn-sm" hidden>+ Agregar Anexo PDF</button>
             </div>
             <div id="anexos-list" class="anexos-list"></div>
+          </div>
+
+          <!-- Fotos de la Fundación (Portada opcional + Link de Google Drive) -->
+          <div class="card">
+            <div class="card-header-row" style="margin-bottom:10px;">
+              <h3 class="card-title">📸 Fotos</h3>
+              <button type="button" id="btn-open-add-photo-album" class="btn btn-primary btn-sm" hidden>+ Agregar Fotos</button>
+            </div>
+            <div id="photos-list-grid" class="video-cards-grid"></div>
           </div>
 
           <!-- Videos de la Fundación (Portada horizontal + Link de descarga a Drive) -->
@@ -3019,7 +3129,10 @@ h1, h2, h3, h4 {
                 <h3 class="card-title">☕ Merienda — Consumo del Período</h3>
                 <span id="rep-almacen-total-badge" class="count-badge">0 retiros</span>
               </div>
-              <button type="button" class="btn btn-accent btn-xs" data-stats-pdf="merienda">📄 PDF Merienda</button>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <button type="button" class="btn btn-outline btn-xs" data-reset-stats-sec="merienda" data-reset-stats-label="Merienda" hidden>🔄 Restablecer datos</button>
+                <button type="button" class="btn btn-accent btn-xs" data-stats-pdf="merienda">📄 PDF Merienda</button>
+              </div>
             </div>
             <p class="muted-text" style="margin:0 0 10px;font-size:0.82rem;">Total retirado en las tarjetas de Merienda durante el período seleccionado.</p>
             <div id="chart-almacen-period" class="hbar-chart"></div>
@@ -3031,7 +3144,10 @@ h1, h2, h3, h4 {
                 <h3 class="card-title">❄️ Freezer y Heladera — Cargado vs. Consumido</h3>
                 <span id="rep-freezer-badge" class="count-badge">0 movimientos</span>
               </div>
-              <button type="button" class="btn btn-accent btn-xs" data-stats-pdf="freezer_heladera">📄 PDF Freezer y Heladera</button>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <button type="button" class="btn btn-outline btn-xs" data-reset-stats-sec="freezer_heladera" data-reset-stats-label="Freezer y Heladera" hidden>🔄 Restablecer datos</button>
+                <button type="button" class="btn btn-accent btn-xs" data-stats-pdf="freezer_heladera">📄 PDF Freezer y Heladera</button>
+              </div>
             </div>
             <p class="muted-text" style="margin:0 0 10px;font-size:0.82rem;">Ingresos (+) y consumos (−) de Freezer Cocina, Freezer Oficina y Heladera en el período seleccionado.</p>
             <div id="chart-stats-freezer-period" class="hbar-chart"></div>
@@ -3043,7 +3159,10 @@ h1, h2, h3, h4 {
                 <h3 class="card-title">🥫 Almacén General — Movimientos y Stock Actual</h3>
                 <span id="rep-almacen-gen-badge" class="count-badge">0 insumos</span>
               </div>
-              <button type="button" class="btn btn-accent btn-xs" data-stats-pdf="general">📄 PDF Almacén General</button>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <button type="button" class="btn btn-outline btn-xs" data-reset-stats-sec="general" data-reset-stats-label="Almacén General" hidden>🔄 Restablecer datos</button>
+                <button type="button" class="btn btn-accent btn-xs" data-stats-pdf="general">📄 PDF Almacén General</button>
+              </div>
             </div>
             <p class="muted-text" style="margin:0 0 10px;font-size:0.82rem;">Retiros y reposiciones del período más el stock vigente y alertas de vencimiento del Listado General.</p>
             <div id="rep-almacen-gen-kpis" class="padron-stats-grid" style="margin-bottom:12px;"></div>
@@ -3056,10 +3175,28 @@ h1, h2, h3, h4 {
                 <h3 class="card-title">🧴 Limpieza y Perfumería — Consumo y Stock</h3>
                 <span id="rep-limpieza-badge" class="count-badge">0 movimientos</span>
               </div>
-              <button type="button" class="btn btn-accent btn-xs" data-stats-pdf="limpieza_perfumeria">📄 PDF Limpieza y Perfumería</button>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <button type="button" class="btn btn-outline btn-xs" data-reset-stats-sec="limpieza_perfumeria" data-reset-stats-label="Limpieza y Perfumería" hidden>🔄 Restablecer datos</button>
+                <button type="button" class="btn btn-accent btn-xs" data-stats-pdf="limpieza_perfumeria">📄 PDF Limpieza y Perfumería</button>
+              </div>
             </div>
             <p class="muted-text" style="margin:0 0 10px;font-size:0.82rem;">Entradas y consumos del período para Limpieza y Perfumería.</p>
             <div id="chart-stats-limpieza-period" class="hbar-chart"></div>
+          </div>
+
+          <div class="card chart-card">
+            <div class="stats-sub-header">
+              <div class="stats-sub-header-left">
+                <h3 class="card-title">🍱 Bandeja de comida (Buscadores) — Consumo y Stock</h3>
+                <span id="rep-bandejas-badge" class="count-badge">0 movimientos</span>
+              </div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <button type="button" class="btn btn-outline btn-xs" data-reset-stats-sec="bandejas" data-reset-stats-label="Bandeja de comida (Buscadores)" hidden>🔄 Restablecer datos</button>
+                <button type="button" class="btn btn-accent btn-xs" data-stats-pdf="bandejas">📄 PDF Bandejas</button>
+              </div>
+            </div>
+            <p class="muted-text" style="margin:0 0 10px;font-size:0.82rem;">Bandejas preparadas, entregas y stock vigente en el período seleccionado.</p>
+            <div id="chart-stats-bandejas-period" class="hbar-chart"></div>
           </div>
 
           <div class="card chart-card">
@@ -3293,6 +3430,46 @@ h1, h2, h3, h4 {
         <div class="modal-footer modal-footer--inline">
           <button type="button" class="btn btn-ghost" data-close-modal="modal-add-video">Cancelar</button>
           <button type="submit" class="btn btn-primary">Guardar Video</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ====================================================================== -->
+  <!-- MODAL: AGREGAR FOTOS (LINK DE CARPETA DE GOOGLE DRIVE + PORTADA)       -->
+  <!-- ====================================================================== -->
+  <div id="modal-add-photo-album" class="modal-backdrop" hidden role="dialog" aria-modal="true">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h2>Agregar Fotos (Google Drive)</h2>
+        <button type="button" class="modal-close" data-close-modal="modal-add-photo-album" aria-label="Cerrar">×</button>
+      </div>
+      <form id="add-photo-album-form" class="modal-body stack-form">
+        <input type="hidden" id="photo-thumb-data" />
+        <div class="field">
+          <label for="photo-title-input">Nombre del álbum o carpeta *</label>
+          <input id="photo-title-input" type="text" required placeholder="Ej. Fotos — Jornadas 2026" />
+        </div>
+        <div class="field">
+          <label>Imagen de portada horizontal (opcional)</label>
+          <div id="photo-thumb-preview" class="video-thumb-wrap" style="border-radius:10px;border:1px dashed var(--ma-border);margin-bottom:8px;">
+            <span class="muted-text" style="font-size:0.84rem;">Sin portada cargada (opcional)</span>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+            <label class="btn btn-outline btn-sm file-btn">
+              <span>🖼️ Subir foto de portada</span>
+              <input type="file" id="photo-thumb-file" accept="image/*" hidden />
+            </label>
+            <button type="button" id="btn-remove-photo-thumb" class="btn-link" hidden>Quitar imagen</button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="photo-link-input">Link compartido de Google Drive *</label>
+          <input id="photo-link-input" type="url" required placeholder="https://drive.google.com/drive/folders/..." />
+        </div>
+        <div class="modal-footer modal-footer--inline">
+          <button type="button" class="btn btn-ghost" data-close-modal="modal-add-photo-album">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Guardar Fotos</button>
         </div>
       </form>
     </div>
@@ -6545,7 +6722,7 @@ window.RoperiaDB = (() => {
     { id: 'heladera-principal', label: 'Heladera', has_bread: false, bags: 0, note: '', updated_by: '', updated_at: '' },
     { id: 'stock-limpieza', label: 'Limpieza', has_bread: false, bags: 0, note: '', updated_by: '', updated_at: '' },
     { id: 'stock-perfumeria', label: 'Perfumería', has_bread: false, bags: 0, note: '', updated_by: '', updated_at: '' },
-    { id: 'stock-bandejas', label: 'Bandejas de comida', has_bread: false, bags: 0, note: '', updated_by: '', updated_at: '' },
+    { id: 'stock-bandejas', label: 'Bandeja de comida (Buscadores)', has_bread: false, bags: 0, note: '', updated_by: '', updated_at: '' },
     { id: 'lavado-toallones', label: 'Lavado de toallones', has_bread: false, bags: 0, note: '', updated_by: '', updated_at: '' }
   ];
 
@@ -6674,12 +6851,15 @@ window.RoperiaDB = (() => {
           } else if (existingMer.length > 0 && !alreadySeededMer) {
             localStorage.setItem('roperia_obs_merienda_seeded_v1', '1');
           }
+          mapped.sort((a, b) => String(a.name || '').localeCompare(String(b.name || ''), 'es', { sensitivity: 'base' }));
           writeJSON(KEYS.ALMACEN_ITEMS, mapped);
           return mapped;
         }
       } catch (_) {}
     }
-    return ensureLocalAlmacenSeed().items;
+    const localItems = ensureLocalAlmacenSeed().items;
+    localItems.sort((a, b) => String(a.name || '').localeCompare(String(b.name || ''), 'es', { sensitivity: 'base' }));
+    return localItems;
   }
 
   async function listAlmacenFreezers() {
@@ -6687,9 +6867,13 @@ window.RoperiaDB = (() => {
       try {
         const rows = await supabaseRequest('/rest/v1/almacen_freezers?select=*&order=id.asc');
         if (Array.isArray(rows)) {
-          // Siempre conservar ambas tarjetas base de freezers (Cocina y Oficina) para que nunca desaparezca ninguna
+          // Siempre conservar las tarjetas base y mantener rótulos actualizados
           const byId = new Map(rows.map((r) => [r.id, r]));
-          const merged = DEFAULT_FREEZERS.map((def) => Object.assign({}, def, byId.get(def.id) || {}));
+          const merged = DEFAULT_FREEZERS.map((def) => {
+            const m = Object.assign({}, def, byId.get(def.id) || {});
+            if (def.id === 'stock-bandejas') m.label = def.label;
+            return m;
+          });
           rows.forEach((r) => {
             if (!DEFAULT_FREEZERS.some((d) => d.id === r.id)) merged.push(r);
           });
@@ -6698,7 +6882,9 @@ window.RoperiaDB = (() => {
         }
       } catch (_) {}
     }
-    return ensureLocalAlmacenSeed().freezers;
+    const localFr = ensureLocalAlmacenSeed().freezers;
+    localFr.forEach((f) => { if (f.id === 'stock-bandejas') f.label = 'Bandeja de comida (Buscadores)'; });
+    return localFr;
   }
 
   async function listAlmacenMovements() {
@@ -6731,6 +6917,39 @@ window.RoperiaDB = (() => {
     }
     const moves = readJSON(KEYS.ALMACEN_MOVES, []);
     writeJSON(KEYS.ALMACEN_MOVES, moves.filter((m) => m && (m.action === 'novedad' || m.action === 'almacen_nota')));
+  }
+
+  function matchMovementToSectionKey(m, sectionKey) {
+    if (!m || m.action === 'novedad' || m.action === 'almacen_nota') return false;
+    const loc = String(m.location || '').toLowerCase();
+    if (sectionKey === 'merienda') return loc.includes('merienda');
+    if (sectionKey === 'freezer_heladera') return loc.includes('freezer') || loc.includes('heladera');
+    if (sectionKey === 'limpieza_perfumeria') return loc.includes('limpieza') || loc.includes('perfumer');
+    if (sectionKey === 'bandejas') return loc.includes('bandeja');
+    if (sectionKey === 'toallones') return loc.includes('toall');
+    if (sectionKey === 'general') {
+      return !loc.includes('merienda') && !loc.includes('freezer') && !loc.includes('heladera') && !loc.includes('limpieza') && !loc.includes('perfumer') && !loc.includes('bandeja') && !loc.includes('toall');
+    }
+    return false;
+  }
+
+  async function clearAlmacenMovementsBySection(sectionKey) {
+    if (!canEditAlmacen()) {
+      throw new Error('No tenés autorización para restablecer los datos estadísticos.');
+    }
+    const all = await listAlmacenMovements();
+    const toRemove = all.filter((m) => matchMovementToSectionKey(m, sectionKey));
+    if (isCloudMode() && toRemove.length) {
+      for (const m of toRemove) {
+        try {
+          await supabaseRequest(`/rest/v1/almacen_movements?id=eq.${encodeURIComponent(m.id)}`, { method: 'DELETE' });
+        } catch (_) {}
+      }
+    }
+    const removeIds = new Set(toRemove.map((m) => m.id));
+    const localMoves = readJSON(KEYS.ALMACEN_MOVES, []);
+    writeJSON(KEYS.ALMACEN_MOVES, localMoves.filter((m) => !removeIds.has(m.id) && !matchMovementToSectionKey(m, sectionKey)));
+    return toRemove.length;
   }
 
   // Novedades del día (Ropería) compartidas en la nube usando almacen_movements (action='novedad')
@@ -7435,9 +7654,11 @@ window.RoperiaDB = (() => {
   }
 
   // =========================================================================
-  // VIDEOS DE LA FUNDACIÓN (PORTADA HORIZONTAL + LINK DE DESCARGA A DRIVE)
+  // VIDEOS Y FOTOS DE LA FUNDACIÓN (PORTADA HORIZONTAL + LINK DE DRIVE)
   // =========================================================================
-  async function listFoundationVideos() {
+  const PHOTO_PREFIX = '[FOTO] ';
+
+  async function listRawFoundationMedia() {
     if (isCloudMode()) {
       try {
         const rows = await supabaseRequest('/rest/v1/foundation_videos?select=*&order=created_at.desc');
@@ -7445,6 +7666,18 @@ window.RoperiaDB = (() => {
       } catch (_) {}
     }
     return readJSON(KEYS.VIDEOS, []);
+  }
+
+  async function listFoundationVideos() {
+    const all = await listRawFoundationMedia();
+    return all.filter((v) => !String(v.title || '').startsWith(PHOTO_PREFIX));
+  }
+
+  async function listFoundationPhotos() {
+    const all = await listRawFoundationMedia();
+    return all
+      .filter((v) => String(v.title || '').startsWith(PHOTO_PREFIX))
+      .map((v) => Object.assign({}, v, { title: String(v.title || '').slice(PHOTO_PREFIX.length).trim() }));
   }
 
   async function addFoundationVideo({ title, link_url, thumb_url }) {
@@ -7486,14 +7719,57 @@ window.RoperiaDB = (() => {
     return rec;
   }
 
+  async function addFoundationPhoto({ title, link_url, thumb_url }) {
+    if (!isAdmin()) throw new Error('Solo el Administrador puede agregar álbumes de fotos.');
+    const cleanTitle = String(title || '').trim();
+    let cleanUrl = String(link_url || '').trim();
+    if (!cleanTitle) throw new Error('Escribí un nombre para la carpeta o álbum de fotos.');
+    if (!cleanUrl) throw new Error('Pegá el link de Google Drive con las fotos.');
+    if (!/^https?:\/\//i.test(cleanUrl)) cleanUrl = 'https://' + cleanUrl;
+
+    const u = getCurrentUser();
+    const rec = {
+      id: generateId(),
+      title: `${PHOTO_PREFIX}${cleanTitle}`,
+      link_url: cleanUrl,
+      thumb_url: String(thumb_url || '').trim(),
+      created_by: u ? u.name : 'Administrador',
+      created_at: new Date().toISOString()
+    };
+
+    if (isCloudMode()) {
+      try {
+        const res = await supabaseRequest('/rest/v1/foundation_videos', {
+          method: 'POST',
+          headers: { Prefer: 'return=representation' },
+          body: {
+            title: rec.title,
+            link_url: rec.link_url,
+            thumb_url: rec.thumb_url,
+            created_by: rec.created_by
+          }
+        });
+        if (Array.isArray(res) && res[0]) return Object.assign({}, res[0], { title: cleanTitle });
+      } catch (_) {}
+    }
+    const list = readJSON(KEYS.VIDEOS, []);
+    list.unshift(rec);
+    writeJSON(KEYS.VIDEOS, list);
+    return Object.assign({}, rec, { title: cleanTitle });
+  }
+
   async function deleteFoundationVideo(videoId) {
-    if (!isAdmin()) throw new Error('Solo el Administrador puede eliminar videos.');
+    if (!isAdmin()) throw new Error('Solo el Administrador puede eliminar este elemento.');
     if (isCloudMode()) {
       try {
         await supabaseRequest(`/rest/v1/foundation_videos?id=eq.${encodeURIComponent(videoId)}`, { method: 'DELETE' });
       } catch (_) {}
     }
     writeJSON(KEYS.VIDEOS, readJSON(KEYS.VIDEOS, []).filter((v) => v.id !== videoId));
+  }
+
+  async function deleteFoundationPhoto(photoId) {
+    return deleteFoundationVideo(photoId);
   }
 
   async function importBackupJSON(jsonText) {
@@ -7581,6 +7857,7 @@ window.RoperiaDB = (() => {
     listAlmacenMovements,
     deleteAlmacenMovement,
     clearAlmacenMovements,
+    clearAlmacenMovementsBySection,
     listRoperiaNovedades,
     addRoperiaNovedad,
     updateRoperiaNovedad,
@@ -7603,6 +7880,9 @@ window.RoperiaDB = (() => {
     listFoundationVideos,
     addFoundationVideo,
     deleteFoundationVideo,
+    listFoundationPhotos,
+    addFoundationPhoto,
+    deleteFoundationPhoto,
     exportBackupJSON,
     importBackupJSON
   };
@@ -8346,7 +8626,7 @@ window.RoperiaPDF = (() => {
     freezer_heladera: 'Freezers y Heladera',
     general: 'Almacén General',
     limpieza_perfumeria: 'Limpieza y Perfumería',
-    bandejas: 'Bandejas de comida',
+    bandejas: 'Bandeja de comida (Buscadores)',
     toallones: 'Lavado de Toallones'
   };
 
@@ -9304,7 +9584,20 @@ window.RoperiaPDF = (() => {
 
   function setupPWA() {
     if ('serviceWorker' in navigator && /^https?:$/.test(window.location.protocol)) {
-      navigator.serviceWorker.register('./sw.js').catch(() => {});
+      let swReloading = false;
+      navigator.serviceWorker.addEventListener('controllerchange', () => {
+        if (swReloading) return;
+        swReloading = true;
+        window.location.reload();
+      });
+      navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).then((reg) => {
+        try { reg.update(); } catch (_) {}
+        document.addEventListener('visibilitychange', () => {
+          if (document.visibilityState === 'visible') {
+            try { reg.update(); } catch (_) {}
+          }
+        });
+      }).catch(() => {});
     }
     window.addEventListener('beforeinstallprompt', (e) => {
       e.preventDefault();
@@ -9482,6 +9775,8 @@ window.RoperiaPDF = (() => {
     document.getElementById('manual-admin-actions').hidden = !admin;
     document.getElementById('btn-open-add-anexo').hidden = !admin;
     document.getElementById('btn-open-add-video').hidden = !admin;
+    const addPhotoBtn = document.getElementById('btn-open-add-photo-album');
+    if (addPhotoBtn) addPhotoBtn.hidden = !admin;
 
     const cfgRole = document.getElementById('cfg-role-badge');
     cfgRole.textContent = admin ? 'Administrador' : 'Usuario';
@@ -9823,7 +10118,7 @@ window.RoperiaPDF = (() => {
     document.getElementById('day-garments-count').textContent = stats.totalGarments;
 
     document.getElementById('day-garment-pills').innerHTML = GARMENTS.map((g) => `
-      <div class="garment-stat-pill">
+      <div class="garment-stat-pill" data-garment-key="${g.key}">
         ${g.svg}
         <span class="garment-stat-name">${g.label}</span>
         <span class="garment-stat-meta"><strong>${stats.totals[g.key]}</strong></span>
@@ -10308,7 +10603,8 @@ window.RoperiaPDF = (() => {
     const countO = all.filter((f) => f.gender === 'Otros').length;
     const countComplete = all.filter((f) => Boolean(f.manual_complete)).length;
 
-    document.getElementById('ficha-stat-total').textContent = all.length;
+    const elFStatTot = document.getElementById('ficha-stat-total');
+    if (elFStatTot) elFStatTot.textContent = all.length;
     document.getElementById('ficha-stat-h').textContent = countH;
     document.getElementById('ficha-stat-m').textContent = countM;
     document.getElementById('ficha-stat-o').textContent = countO;
@@ -10808,19 +11104,62 @@ window.RoperiaPDF = (() => {
     });
   }
 
+  function renderPhotosGrid(photos) {
+    const admin = DB.isAdmin();
+    const grid = document.getElementById('photos-list-grid');
+    if (!grid) return;
+    if (!photos || !photos.length) {
+      grid.innerHTML = `<div class="empty-state" style="grid-column:1 / -1;padding:18px;">
+        <p style="margin:0;">Todavía no hay álbumes de fotos cargados.${admin ? ' Tocá "+ Agregar Fotos" para sumar el link de tu carpeta de Google Drive.' : ''}</p>
+      </div>`;
+      return;
+    }
+    grid.innerHTML = photos.map((p) => `
+      <div class="video-card">
+        <a href="${escapeHtml(p.link_url)}" target="_blank" rel="noopener noreferrer" class="video-thumb-wrap" style="text-decoration:none;">
+          ${p.thumb_url
+            ? `<img src="${escapeHtml(p.thumb_url)}" alt="${escapeHtml(p.title)}" />`
+            : `<span style="font-size:2.4rem;">📸</span>`}
+          <span class="video-play-badge">🖼️</span>
+        </a>
+        <div class="video-card-body">
+          <div class="video-card-title">${escapeHtml(p.title)}</div>
+          <div class="video-card-actions">
+            <a href="${escapeHtml(p.link_url)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" style="flex:1;text-decoration:none;">
+              🔗 Ver Fotos (Drive)
+            </a>
+            ${admin ? `<button type="button" class="btn btn-danger-outline btn-xs" data-del-photo="${p.id}">Eliminar</button>` : ''}
+          </div>
+        </div>
+      </div>`).join('');
+
+    grid.querySelectorAll('[data-del-photo]').forEach((btn) => {
+      btn.onclick = async () => {
+        if (!confirm('¿Eliminar este álbum de fotos de la lista?')) return;
+        try {
+          await DB.deleteFoundationPhoto(btn.getAttribute('data-del-photo'));
+          toast('Álbum de fotos eliminado.');
+          await renderManualView();
+        } catch (err) { toast(err.message); }
+      };
+    });
+  }
+
   async function renderManualView() {
     const admin = DB.isAdmin();
     const emptyEl = document.getElementById('manual-empty-state');
     const loadedEl = document.getElementById('manual-loaded-wrap');
     const delBtn = document.getElementById('btn-delete-manual');
 
-    const [rec, anexos, videos] = await Promise.all([
+    const [rec, anexos, videos, photos] = await Promise.all([
       DB.getManualPDF(),
       DB.listManualAnexos(),
-      DB.listFoundationVideos()
+      DB.listFoundationVideos(),
+      typeof DB.listFoundationPhotos === 'function' ? DB.listFoundationPhotos() : Promise.resolve([])
     ]);
     state.manualRecord = rec;
     state.anexosList = anexos;
+    renderPhotosGrid(photos);
     renderVideosGrid(videos);
 
     if (activeManualBlobUrl) {
@@ -11208,6 +11547,12 @@ window.RoperiaPDF = (() => {
     const byFreezer = new Map();
     const byGeneral = new Map();
     const byLimpieza = new Map();
+    const byBandejas = new Map();
+
+    const canResetStats = DB.canEditAlmacen();
+    document.querySelectorAll('[data-reset-stats-sec]').forEach((btn) => {
+      btn.hidden = !canResetStats;
+    });
 
     const addAgg = (mapObj, m) => {
       const key = `${m.item_name}__${m.unit || 'u.'}`;
@@ -11234,6 +11579,8 @@ window.RoperiaPDF = (() => {
         addAgg(byFreezer, m);
       } else if (sec === 'limpieza_perfumeria') {
         addAgg(byLimpieza, m);
+      } else if (sec === 'bandejas') {
+        addAgg(byBandejas, m);
       } else if (sec === 'general') {
         addAgg(byGeneral, m);
       }
@@ -11340,6 +11687,25 @@ window.RoperiaPDF = (() => {
       lpCurrentItems
     );
 
+    // 4b. Bandeja de comida (Buscadores)
+    const bandCard = (state.almacenFreezers || []).find((f) => f.id === 'stock-bandejas');
+    const bandCurrentItems = [];
+    if (bandCard) {
+      const dec = DB.decodeFreezerPayload(bandCard.note, bandCard.bags);
+      (dec.items || []).forEach((it) => bandCurrentItems.push({ name: it.name, qty: it.qty, unit: it.unit || 'bandejas' }));
+    }
+    const bandIn = Array.from(byBandejas.values()).reduce((s, r) => s + r.inQty, 0);
+    const bandOut = Array.from(byBandejas.values()).reduce((s, r) => s + r.out, 0);
+    const bandBadge = document.getElementById('rep-bandejas-badge');
+    if (bandBadge) bandBadge.textContent = (bandIn + bandOut) > 0 ? `+${bandIn} / −${bandOut}` : `${bandCurrentItems.length} en stock`;
+    renderMovementAggBars(
+      document.getElementById('chart-stats-bandejas-period'),
+      byBandejas,
+      ['#be123c', '#e11d48', '#9f1239', '#D97736'],
+      'Todavía no hay movimientos ni bandejas registradas en este período.',
+      bandCurrentItems
+    );
+
     // 5. Lavado de toallones
     const toalRec = (state.almacenFreezers || []).find((f) => f.id === 'lavado-toallones');
     const toal = DB.decodeToallonesPayload ? DB.decodeToallonesPayload(toalRec ? toalRec.note : '') : { sin_lavar: 0, en_proceso: 0, lavados: 0 };
@@ -11374,7 +11740,7 @@ window.RoperiaPDF = (() => {
       freezer_heladera: 'Freezer y Heladera',
       general: 'Almacén General',
       limpieza_perfumeria: 'Limpieza y Perfumería',
-      bandejas: 'Bandejas de comida',
+      bandejas: 'Bandeja de comida (Buscadores)',
       toallones: 'Lavado de Toallones'
     };
     const today = todayISO();
@@ -11492,7 +11858,7 @@ window.RoperiaPDF = (() => {
 
   function renderStockCardHtml(card, { icon = '❄️', showExpiry = true } = {}) {
     const decoded = DB.decodeFreezerPayload ? DB.decodeFreezerPayload(card.note, card.bags) : { items: [], note: '' };
-    const items = decoded.items || [];
+    const items = [...(decoded.items || [])].sort((a, b) => String(a.name || '').localeCompare(String(b.name || ''), 'es', { sensitivity: 'base' }));
     const totalItemsQty = items.reduce((s, it) => s + (Number(it.qty) || 0), 0);
     const hasStock = totalItemsQty > 0;
     const isExpanded = Boolean(state.stockCardExpanded[card.id]);
@@ -11548,13 +11914,14 @@ window.RoperiaPDF = (() => {
   }
 
   function renderAlmacenView() {
-    const meriendaItems = (state.almacenItems || []).filter((x) => x.section === 'merienda');
-    const generalItems = (state.almacenItems || []).filter((x) => x.section !== 'merienda');
+    const sortAlpha = (a, b) => String(a.name || '').localeCompare(String(b.name || ''), 'es', { sensitivity: 'base' });
+    const meriendaItems = (state.almacenItems || []).filter((x) => x.section === 'merienda').sort(sortAlpha);
+    const generalItems = (state.almacenItems || []).filter((x) => x.section !== 'merienda').sort(sortAlpha);
     const freezers = state.almacenFreezers || [];
     const movements = state.almacenMovements || [];
     const today = todayISO();
 
-    // Fecha seleccionada en Merienda, Almacén General y Limpieza y Perfumería
+    // Fecha seleccionada en Merienda, Almacén General, Limpieza y Bandejas
     const merDate = state.meriendaDate || today;
     const almGenDate = state.almacenGenDate || today;
     const limpDate = state.limpiezaDate || today;
@@ -11567,18 +11934,6 @@ window.RoperiaPDF = (() => {
     if (limpInp) limpInp.value = limpDate;
     const bandInp = document.getElementById('bandejas-date');
     if (bandInp) bandInp.value = bandDate;
-    const merDateEl = document.getElementById('merienda-today-date');
-    if (merDateEl) {
-      merDateEl.textContent = `${formatHumanDate(merDate)} · Descuenta stock de Almacén General al coincidir el nombre`;
-    }
-    const limpDateLbl = document.getElementById('limpieza-date-label');
-    if (limpDateLbl) {
-      limpDateLbl.textContent = `${formatHumanDate(limpDate)} · Stock continuo de Limpieza y Perfumería`;
-    }
-    const bandDateLbl = document.getElementById('bandejas-date-label');
-    if (bandDateLbl) {
-      bandDateLbl.textContent = `${formatHumanDate(bandDate)} · Bandejas preparadas y entregadas`;
-    }
 
     // Mostrar aviso de movimientos nuevos al entrar y limpiar burbuja de la solapa
     const seenKey = 'roperia_obs_almacen_seen_at_v1';
@@ -11726,7 +12081,7 @@ window.RoperiaPDF = (() => {
       })).join('');
     }
 
-    // 5. Bandejas de comida
+    // 5. Bandejas de comida (Buscadores)
     const bandGrid = document.getElementById('insumos-bandejas-grid');
     if (bandGrid) {
       const bandCard = freezers.find((f) => f.id === 'stock-bandejas');
@@ -11736,7 +12091,7 @@ window.RoperiaPDF = (() => {
       }) : '';
     }
 
-    // 5. Lavado de toallones (Sin lavar / En proceso / Lavados)
+    // 6. Lavado de toallones (Sin lavar / En proceso / Lavados)
     const toalWrap = document.getElementById('insumos-toallones-wrap');
     if (toalWrap) {
       const toalRec = freezers.find((f) => f.id === 'lavado-toallones') || { id: 'lavado-toallones', label: 'Lavado de toallones', note: '', updated_at: '', updated_by: '' };
@@ -12471,7 +12826,7 @@ window.RoperiaPDF = (() => {
       ).join('');
 
       return `
-        <div class="garment-tile ${selected ? 'selected' : ''}" data-garment-toggle="${g.key}">
+        <div class="garment-tile ${selected ? 'selected' : ''}" data-garment-toggle="${g.key}" data-garment-key="${g.key}">
           <span class="garment-tile-check">${qty > 1 ? qty : '✓'}</span>
           <div class="garment-tile-art" style="background:${g.softBg};">${g.svg}</div>
           <div class="garment-tile-label">${g.label}</div>
@@ -13377,9 +13732,86 @@ window.RoperiaPDF = (() => {
           thumb_url: document.getElementById('video-thumb-data').value
         });
         closeModal('modal-add-video');
-        toast('Video guardado en Manual y Videos.', 'success');
+        toast('Video guardado en Manual, fotos y videos.', 'success');
         await renderManualView();
       } catch (err) { toast(err.message); }
+    });
+
+    // Fotos de la Fundación (álbum Drive + portada opcional)
+    const setPhotoThumbPreview = (dataUrl) => {
+      const hiddenInp = document.getElementById('photo-thumb-data');
+      const box = document.getElementById('photo-thumb-preview');
+      const rmBtn = document.getElementById('btn-remove-photo-thumb');
+      if (hiddenInp) hiddenInp.value = dataUrl || '';
+      if (!box || !rmBtn) return;
+      if (dataUrl) {
+        box.innerHTML = `<img src="${escapeHtml(dataUrl)}" alt="Portada" />`;
+        rmBtn.hidden = false;
+      } else {
+        box.innerHTML = '<span class="muted-text" style="font-size:0.84rem;">Sin portada cargada (opcional)</span>';
+        rmBtn.hidden = true;
+      }
+    };
+    const btnOpenAddPhoto = document.getElementById('btn-open-add-photo-album');
+    if (btnOpenAddPhoto) {
+      btnOpenAddPhoto.onclick = () => {
+        const f = document.getElementById('add-photo-album-form');
+        if (f) f.reset();
+        setPhotoThumbPreview('');
+        openModal('modal-add-photo-album');
+      };
+    }
+    const btnRmPhotoThumb = document.getElementById('btn-remove-photo-thumb');
+    if (btnRmPhotoThumb) btnRmPhotoThumb.onclick = () => setPhotoThumbPreview('');
+    const photoThumbFile = document.getElementById('photo-thumb-file');
+    if (photoThumbFile) {
+      photoThumbFile.addEventListener('change', async (e) => {
+        const f = e.target.files[0];
+        if (!f) return;
+        try {
+          setPhotoThumbPreview(await compressImageToDataURL(f, 820, 0.78));
+          toast('Portada cargada.', 'success');
+        } catch (err) { toast(err.message); }
+        e.target.value = '';
+      });
+    }
+    const addPhotoForm = document.getElementById('add-photo-album-form');
+    if (addPhotoForm) {
+      addPhotoForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        try {
+          await DB.addFoundationPhoto({
+            title: document.getElementById('photo-title-input').value,
+            link_url: document.getElementById('photo-link-input').value,
+            thumb_url: document.getElementById('photo-thumb-data').value
+          });
+          closeModal('modal-add-photo-album');
+          toast('Álbum de fotos guardado.', 'success');
+          await renderManualView();
+        } catch (err) { toast(err.message); }
+      });
+    }
+
+    // Accesos rápidos de secciones en Insumos
+    document.querySelectorAll('[data-jump-sec]').forEach((btn) => {
+      btn.onclick = () => {
+        const target = document.getElementById(btn.getAttribute('data-jump-sec'));
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      };
+    });
+
+    // Restablecer datos estadísticos por sección (para limpiar pruebas)
+    document.querySelectorAll('[data-reset-stats-sec]').forEach((btn) => {
+      btn.onclick = async () => {
+        const sec = btn.getAttribute('data-reset-stats-sec');
+        const label = btn.getAttribute('data-reset-stats-label') || 'esta sección';
+        if (!confirm(`¿Restablecer los movimientos estadísticos de ${label}? El stock actual no se borra, solo se limpian los registros históricos de pruebas.`)) return;
+        try {
+          const removed = await DB.clearAlmacenMovementsBySection(sec);
+          toast(`Datos de ${label} restablecidos (${removed} registro/s limpiados).`, 'success');
+          await loadAllData();
+        } catch (err) { toast(err.message); }
+      };
     });
 
     // Admin
