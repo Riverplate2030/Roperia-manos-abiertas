@@ -11,12 +11,12 @@
 
   <title>Obra Bañadores</title>
 
-  <link rel="manifest" href="/manifest.webmanifest?v=24" />
-  <link rel="shortcut icon" href="/favicon.ico?v=24" />
-  <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png?v=24" />
-  <link rel="icon" type="image/png" sizes="512x512" href="/icons/icon-512.png?v=24" />
-  <link rel="icon" type="image/svg+xml" href="/icons/icon.svg?v=24" />
-  <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png?v=24" />
+  <link rel="manifest" href="/manifest.webmanifest?v=25" />
+  <link rel="shortcut icon" href="/favicon.ico?v=25" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png?v=25" />
+  <link rel="icon" type="image/png" sizes="512x512" href="/icons/icon-512.png?v=25" />
+  <link rel="icon" type="image/svg+xml" href="/icons/icon.svg?v=25" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png?v=25" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -898,13 +898,59 @@ h1, h2, h3, h4 {
   display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
 }
 .ficha-detail-item {
-  background: var(--ma-surface-soft); border: 1px solid var(--ma-border); border-radius: 8px; padding: 9px 11px;
+  background: var(--ma-surface-soft); border: 1px solid var(--ma-border); border-radius: 10px; padding: 10px 13px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
 .ficha-detail-item--full { grid-column: 1 / -1; }
-.ficha-detail-item span { display: block; font-size: 0.75rem; color: #1f2e66; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; }
-.ficha-detail-item strong { display: block; font-size: 0.94rem; color: #1a2233; font-weight: 500; margin-top: 3px; white-space: pre-wrap; word-break: break-word; }
+.ficha-detail-item span {
+  display: block; font-size: 0.84rem; color: #364570; font-weight: 600;
+  text-transform: none; letter-spacing: 0; line-height: 1.25;
+}
+.ficha-detail-item strong {
+  display: block; font-size: 1rem; color: #16224e; font-weight: 500;
+  margin-top: 3px; white-space: pre-wrap; word-break: break-word; line-height: 1.4;
+}
 [data-theme="dark"] .ficha-detail-item span { color: #9db6f5; }
 [data-theme="dark"] .ficha-detail-item strong { color: #eef2fa; }
+
+/* Tipografía moderna y amigable (sans-serif) para formulario y modal de Fichas */
+#view-ficha .ficha-form-grid label,
+#modal-ficha-detail h2,
+#modal-ficha-detail .ficha-detail-grid {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+#view-ficha .ficha-form-grid label {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--ma-heading);
+  letter-spacing: 0;
+  text-transform: none;
+}
+.ficha-card-photo[data-zoom-ficha-photo] {
+  position: relative;
+  cursor: zoom-in;
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+}
+.ficha-card-photo[data-zoom-ficha-photo]:hover {
+  transform: scale(1.06);
+  box-shadow: 0 0 0 3px rgba(39, 53, 118, 0.28);
+}
+.ficha-photo-zoom-dot {
+  position: absolute;
+  right: -2px;
+  bottom: -2px;
+  width: 21px;
+  height: 21px;
+  border-radius: 50%;
+  background: var(--ma-navy);
+  color: #fff;
+  font-size: 0.68rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--ma-surface);
+  pointer-events: none;
+}
 .ficha-complete-bar {
   display: flex; align-items: center; justify-content: space-between; gap: 10px;
   padding: 10px 14px; border-radius: 10px; margin-bottom: 14px;
@@ -1020,9 +1066,33 @@ h1, h2, h3, h4 {
 .photo-zoom-body { display: flex; align-items: center; justify-content: center; padding: 20px; background: var(--ma-surface-soft); }
 .zoom-photo-img { width: 100%; max-width: 320px; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 16px; box-shadow: 0 10px 26px rgba(0,0,0,0.2); }
 
-.history-list { display: flex; flex-direction: column; gap: 10px; }
-.history-item { border: 1px solid var(--ma-border); border-radius: 8px; padding: 12px; background: var(--ma-surface-soft); }
-.history-item-head { display: flex; justify-content: space-between; gap: 8px; font-size: 0.85rem; color: var(--ma-heading); font-weight: 600; margin-bottom: 6px; }
+.history-list { display: flex; flex-direction: column; gap: 12px; }
+.history-item {
+  border: 1.5px solid var(--ma-border); border-radius: 12px; padding: 14px 16px;
+  background: var(--ma-surface-soft); box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+}
+.history-item-head {
+  display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+  font-size: 1.04rem; color: var(--ma-heading); font-weight: 700; margin-bottom: 10px;
+}
+.history-item-total-pill {
+  padding: 4px 11px; border-radius: 999px;
+  background: var(--ma-navy); color: #ffffff;
+  font-size: 0.88rem; font-weight: 700; white-space: nowrap;
+}
+.history-item-chips {
+  display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px;
+}
+.history-garment-pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 6px 12px; border-radius: 9px;
+  background: var(--ma-surface); border: 1.5px solid var(--ma-border);
+  color: var(--ma-heading); font-size: 0.96rem; font-weight: 700;
+}
+.history-garment-pill svg { width: 20px; height: 20px; flex-shrink: 0; }
+.history-item-meta {
+  font-size: 0.9rem; color: var(--ma-muted); font-weight: 500; line-height: 1.4;
+}
 
 .install-guide-steps .guide-block {
   background: var(--ma-surface-soft); border: 1px solid var(--ma-border); border-radius: 8px; padding: 12px 14px; margin-bottom: 10px;
@@ -2326,6 +2396,1048 @@ h1, h2, h3, h4 {
   }
 }
 
+/* ========================================================================== */
+/* MEJORAS v25: NAV 6 PESTAÑAS, INSTITUCIONAL, AGENDA, ORGANIGRAMA, RECORDAT. */
+/* ========================================================================== */
+
+/* 1. Mobile 6-tab bottom nav polish */
+.bottom-nav--admin {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+.bottom-nav--admin .bottom-nav-item {
+  min-width: 0;
+  padding: 4px 2px;
+}
+@media (max-width: 420px) {
+  .bottom-nav--admin .bottom-nav-item {
+    font-size: 0.58rem;
+    letter-spacing: -0.01em;
+    padding: 4px 1px;
+    gap: 2px;
+  }
+  .bottom-nav--admin .bottom-nav-item span:last-child {
+    max-width: 100%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+/* 2. Institucional Header & Quick-Jump Buttons */
+.inst-title-group {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.inst-title-group h2 {
+  font-size: 1.55rem;
+  font-weight: 800;
+  line-height: 1.2;
+  margin: 0;
+  color: var(--ma-heading);
+}
+.inst-subtitle {
+  font-size: 0.8rem;
+  color: var(--ma-muted);
+  margin: 2px 0 0;
+  font-weight: 500;
+}
+
+.inst-quick-nav {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 14px;
+}
+@media (max-width: 640px) {
+  .inst-quick-nav {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .inst-quick-nav > :nth-child(1),
+  .inst-quick-nav > :nth-child(2) {
+    grid-column: span 3;
+  }
+  .inst-quick-nav > :nth-child(3),
+  .inst-quick-nav > :nth-child(4),
+  .inst-quick-nav > :nth-child(5) {
+    grid-column: span 2;
+  }
+}
+.inst-quick-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 8px;
+  border-radius: 10px;
+  border: none;
+  color: #ffffff !important;
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 3px 8px rgba(15, 23, 42, 0.14);
+  transition: transform 0.12s ease, opacity 0.12s ease, filter 0.12s ease;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.inst-quick-btn:hover {
+  filter: brightness(1.06);
+}
+.inst-quick-btn:active {
+  transform: scale(0.97);
+}
+.inst-quick-btn--manual {
+  background: linear-gradient(135deg, #1d285c 0%, #273576 100%);
+}
+.inst-quick-btn--conducta {
+  background: linear-gradient(135deg, #b45309 0%, #d97706 100%);
+}
+.inst-quick-btn--fotos {
+  background: linear-gradient(135deg, #0f766e 0%, #14b8a6 100%);
+}
+.inst-quick-btn--videos {
+  background: linear-gradient(135deg, #b91c1c 0%, #dc2626 100%);
+}
+.inst-quick-btn--organigrama {
+  background: linear-gradient(135deg, #5b21b6 0%, #7c3aed 100%);
+}
+
+.inst-sec-title {
+  font-size: 1.24rem !important;
+  font-weight: 800 !important;
+  color: var(--ma-heading);
+  letter-spacing: -0.015em;
+}
+
+/* 3. Agenda (Monthly Interactive Calendar + Activity Cards) */
+.agenda-card {
+  overflow: hidden;
+  border: 1.5px solid var(--ma-border);
+  border-radius: var(--ma-radius);
+  background: var(--ma-surface);
+  box-shadow: var(--ma-shadow);
+  margin-bottom: 16px;
+  scroll-margin-top: 74px;
+}
+.insumos-section-banner--agenda {
+  background: linear-gradient(135deg, #1d285c 0%, #3b528c 100%);
+}
+
+.agenda-cal-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+.agenda-month-label {
+  flex: 1;
+  text-align: center;
+  font-size: 1.08rem;
+  font-weight: 800;
+  color: var(--ma-heading);
+  text-transform: capitalize;
+  letter-spacing: -0.01em;
+}
+.agenda-cal-nav-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  border: 1.5px solid var(--ma-border);
+  background: var(--ma-surface-soft);
+  color: var(--ma-heading);
+  font-size: 1.2rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.14s ease, border-color 0.14s ease;
+}
+.agenda-cal-nav-btn:hover {
+  background: var(--ma-navy-soft);
+  border-color: var(--ma-navy);
+}
+.agenda-today-btn {
+  padding: 6px 13px;
+  border-radius: 999px;
+  border: 1.5px solid var(--ma-navy);
+  background: var(--ma-navy-soft);
+  color: var(--ma-heading);
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.14s ease, color 0.14s ease;
+}
+.agenda-today-btn:hover {
+  background: var(--ma-navy);
+  color: #ffffff;
+}
+
+.agenda-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 5px;
+  margin-bottom: 6px;
+  text-align: center;
+}
+.agenda-weekdays > * {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ma-muted);
+  padding: 2px 0;
+}
+
+.agenda-days-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 5px;
+}
+.agenda-day-cell {
+  min-height: 52px;
+  border-radius: 10px;
+  border: 1.5px solid var(--ma-border);
+  background: var(--ma-surface);
+  color: var(--ma-text);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 4px;
+  padding: 6px 3px 4px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: border-color 0.14s ease, background-color 0.14s ease, box-shadow 0.14s ease, transform 0.1s ease;
+}
+.agenda-day-cell:hover {
+  border-color: var(--ma-navy);
+  background: var(--ma-row-hover);
+}
+.agenda-day-cell:active {
+  transform: scale(0.97);
+}
+.agenda-day-num {
+  font-size: 0.86rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+.agenda-day-cell--other {
+  opacity: 0.42;
+  background: var(--ma-surface-soft);
+}
+.agenda-day-cell--today {
+  border-color: var(--ma-navy);
+  background: var(--ma-navy-soft);
+  color: var(--ma-heading);
+}
+.agenda-day-cell--selected {
+  border: 2px solid var(--ma-navy);
+  background: #dce6ff;
+  color: #16224e;
+  box-shadow: 0 0 0 3px rgba(39, 53, 118, 0.22);
+}
+[data-theme="dark"] .agenda-day-cell--today {
+  border-color: #6082d8;
+  background: #2f3b5c;
+  color: #eef2fa;
+}
+[data-theme="dark"] .agenda-day-cell--selected {
+  border-color: #82a4f8;
+  background: #2b3c6b;
+  color: #ffffff;
+  box-shadow: 0 0 0 3px rgba(130, 164, 248, 0.3);
+}
+
+.agenda-day-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 3px;
+  max-width: 100%;
+}
+.agenda-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+  flex-shrink: 0;
+  background: var(--ma-navy);
+}
+
+/* Category colors (dots, pills, headers) */
+.agenda-cat--arte {
+  background: #7c3aed;
+  color: #ffffff;
+}
+.agenda-cat--recreativo {
+  background: #ea580c;
+  color: #ffffff;
+}
+.agenda-cat--pedagogico,
+.agenda-cat--ludico {
+  background: #0284c7;
+  color: #ffffff;
+}
+.agenda-cat--otros {
+  background: #059669;
+  color: #ffffff;
+}
+
+.agenda-legend {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-top: 12px;
+  padding: 8px 12px;
+  border-radius: 9px;
+  background: var(--ma-surface-soft);
+  border: 1px solid var(--ma-border);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ma-text);
+}
+.agenda-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.agenda-day-panel {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1.5px solid var(--ma-border);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.agenda-day-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.agenda-day-panel-title {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--ma-heading);
+  margin: 0;
+}
+
+.agenda-cards-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.agenda-activity-card {
+  border-radius: 12px;
+  border: 1.5px solid var(--ma-border);
+  background: var(--ma-surface);
+  overflow: hidden;
+  box-shadow: var(--ma-shadow);
+}
+.agenda-activity-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 10px 14px;
+  color: #ffffff;
+  font-weight: 700;
+  background: linear-gradient(135deg, #1d285c 0%, #273576 100%);
+}
+.agenda-activity-head.agenda-cat--arte,
+.agenda-activity-head--arte {
+  background: linear-gradient(135deg, #6d28d9 0%, #7c3aed 100%);
+}
+.agenda-activity-head.agenda-cat--recreativo,
+.agenda-activity-head--recreativo {
+  background: linear-gradient(135deg, #c2410c 0%, #ea580c 100%);
+}
+.agenda-activity-head.agenda-cat--pedagogico,
+.agenda-activity-head--pedagogico,
+.agenda-activity-head.agenda-cat--ludico,
+.agenda-activity-head--ludico {
+  background: linear-gradient(135deg, #0369a1 0%, #0284c7 100%);
+}
+.agenda-activity-head.agenda-cat--otros,
+.agenda-activity-head--otros {
+  background: linear-gradient(135deg, #047857 0%, #059669 100%);
+}
+.agenda-activity-title {
+  font-size: 0.98rem;
+  font-weight: 800;
+  color: #ffffff;
+  margin: 0;
+}
+.agenda-participants-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.agenda-activity-body {
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.agenda-activity-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--ma-muted);
+}
+.agenda-activity-report {
+  margin: 0;
+  padding: 9px 11px;
+  border-radius: 8px;
+  background: var(--ma-surface-soft);
+  border: 1px solid var(--ma-border);
+  color: var(--ma-text);
+  font-size: 0.92rem;
+  white-space: pre-wrap;
+  line-height: 1.45;
+  word-break: break-word;
+}
+.agenda-activity-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding-top: 2px;
+}
+
+.act-cat-preview-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #ffffff;
+  background: #7c3aed;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.16);
+  transition: background-color 0.15s ease;
+}
+.act-cat-preview-pill.agenda-cat--arte,
+.act-cat-preview-pill--arte { background: #7c3aed; }
+.act-cat-preview-pill.agenda-cat--recreativo,
+.act-cat-preview-pill--recreativo { background: #ea580c; }
+.act-cat-preview-pill.agenda-cat--pedagogico,
+.act-cat-preview-pill--pedagogico,
+.act-cat-preview-pill.agenda-cat--ludico,
+.act-cat-preview-pill--ludico { background: #0284c7; }
+.act-cat-preview-pill.agenda-cat--otros,
+.act-cat-preview-pill--otros { background: #059669; }
+
+@media (max-width: 520px) {
+  .agenda-day-cell {
+    min-height: 46px;
+    padding: 5px 2px 4px;
+  }
+  .agenda-dot {
+    width: 7px;
+    height: 7px;
+  }
+}
+
+/* 4. Organigrama (Piramidal + Extras opcionales) */
+.org-pyramid {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  padding: 8px 4px;
+  width: 100%;
+}
+.org-node {
+  width: 100%;
+  max-width: 260px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1.5px solid var(--ma-navy);
+  background: var(--ma-surface);
+  box-shadow: 0 6px 16px rgba(22, 34, 78, 0.14);
+  text-align: center;
+}
+[data-theme="dark"] .org-node {
+  border-color: #6082d8;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.36);
+}
+.org-node-role-head {
+  background: linear-gradient(135deg, #1d285c 0%, #273576 100%);
+  color: #ffffff;
+  padding: 10px 12px;
+  font-weight: 800;
+  font-size: 0.96rem;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  line-height: 1.2;
+}
+[data-theme="dark"] .org-node-role-head {
+  background: linear-gradient(135deg, #253675 0%, #3850a0 100%);
+}
+.org-node-person-body {
+  padding: 10px 12px;
+  background: var(--ma-surface);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+.org-person-input {
+  width: 100%;
+  text-align: center;
+  font-size: 0.96rem;
+  font-weight: 600;
+  border: 1.5px dashed var(--ma-border);
+  border-radius: 8px;
+  padding: 7px 10px;
+  background: var(--ma-surface-soft);
+  color: var(--ma-heading);
+  transition: border-color 0.14s ease, background-color 0.14s ease, box-shadow 0.14s ease;
+}
+.org-person-input::placeholder {
+  color: var(--ma-muted);
+  font-weight: 500;
+}
+.org-person-input:focus {
+  outline: none;
+  border-style: solid;
+  border-color: var(--ma-navy);
+  background: var(--ma-surface);
+  box-shadow: 0 0 0 3px rgba(39, 53, 118, 0.18);
+}
+[data-theme="dark"] .org-person-input:focus {
+  border-color: #82a4f8;
+  box-shadow: 0 0 0 3px rgba(130, 164, 248, 0.28);
+}
+.org-person-display {
+  width: 100%;
+  text-align: center;
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: var(--ma-heading);
+  padding: 6px 8px;
+  border-radius: 8px;
+  background: var(--ma-surface-soft);
+  min-height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  word-break: break-word;
+}
+.org-person-display--empty {
+  color: var(--ma-muted);
+  font-style: italic;
+  font-weight: 500;
+}
+.org-connector-stem {
+  width: 3px;
+  height: 24px;
+  background: var(--ma-navy);
+  margin: 0 auto;
+  flex-shrink: 0;
+}
+[data-theme="dark"] .org-connector-stem {
+  background: #6082d8;
+}
+.org-connector-branch {
+  position: relative;
+  width: 52%;
+  max-width: 320px;
+  height: 22px;
+  border-top: 3px solid var(--ma-navy);
+  border-left: 3px solid var(--ma-navy);
+  border-right: 3px solid var(--ma-navy);
+  border-radius: 8px 8px 0 0;
+}
+[data-theme="dark"] .org-connector-branch {
+  border-color: #6082d8;
+}
+.org-level-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  width: 100%;
+  max-width: 560px;
+  justify-items: center;
+}
+.org-extras-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 12px;
+  width: 100%;
+  max-width: 560px;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1.5px dashed var(--ma-border);
+  justify-items: center;
+}
+@media (max-width: 480px) {
+  .org-level-row {
+    gap: 8px;
+  }
+  .org-extras-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .org-node-role-head {
+    padding: 8px 6px;
+    font-size: 0.8rem;
+  }
+  .org-node-person-body {
+    padding: 8px 6px;
+  }
+  .org-person-input,
+  .org-person-display {
+    font-size: 0.84rem;
+    padding: 6px 6px;
+  }
+  .org-connector-stem {
+    height: 18px;
+  }
+  .org-connector-branch {
+    width: 54%;
+    height: 18px;
+  }
+}
+
+.org-levels-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.org-level-group {
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--ma-border);
+  background: var(--ma-surface-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.org-level-label {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--ma-navy);
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+[data-theme="dark"] .org-level-label {
+  background: #3d5299;
+  color: #eef2fa;
+}
+.org-nodes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 10px;
+}
+.org-node-card {
+  background: var(--ma-surface);
+  border: 1px solid var(--ma-border);
+  border-left: 4px solid var(--ma-navy);
+  border-radius: 10px;
+  padding: 11px 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+}
+[data-theme="dark"] .org-node-card {
+  border-left-color: #6082d8;
+}
+.org-node-role {
+  font-size: 0.94rem;
+  font-weight: 800;
+  color: var(--ma-heading);
+  line-height: 1.25;
+}
+.org-node-person {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--ma-text);
+}
+.org-node-area {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--ma-muted);
+}
+.org-node-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px solid var(--ma-border);
+}
+.org-diagram-img-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 14px;
+  padding: 10px;
+  border-radius: 12px;
+  background: var(--ma-surface-soft);
+  border: 1px solid var(--ma-border);
+  text-align: center;
+}
+.org-diagram-img-wrap img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 10px;
+  display: block;
+  box-shadow: var(--ma-shadow);
+}
+
+/* 5. Full-Screen Blue Welcome Reminders Overlay (#welcome-reminders-overlay) */
+.reminders-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  background: linear-gradient(155deg, #141d46 0%, #243370 55%, #192454 100%);
+  color: #ffffff;
+  overflow-y: auto;
+  padding: 20px 16px 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.reminders-overlay[hidden] {
+  display: none !important;
+}
+.reminders-inner {
+  width: 100%;
+  max-width: 680px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.reminders-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  width: 100%;
+}
+.reminders-hero-title {
+  font-size: 2rem;
+  font-weight: 900;
+  color: #ffffff;
+  letter-spacing: 0.02em;
+  margin: 0;
+  line-height: 1.15;
+}
+.reminders-hero-sub {
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.84);
+  margin: 4px 0 0;
+}
+.reminders-close-btn {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.65);
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  font-size: 1.9rem;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background 0.15s ease, transform 0.12s ease;
+}
+.reminders-close-btn:hover {
+  background: rgba(255, 255, 255, 0.28);
+}
+.reminders-close-btn:active {
+  transform: scale(0.95);
+}
+
+.reminder-area-card {
+  background: #ffffff;
+  color: #1a2233;
+  border-radius: 16px;
+  padding: 16px 18px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+  border-left: 6px solid var(--ma-navy);
+}
+.reminder-area-card--roperia {
+  border-left-color: #d5352c;
+}
+.reminder-area-card--insumos {
+  border-left-color: #0f766e;
+}
+.reminder-area-card--agenda {
+  border-left-color: #7c3aed;
+}
+
+.reminder-area-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+.reminder-area-head h3,
+.reminder-area-head h4,
+.reminder-area-title {
+  font-size: 1.18rem;
+  font-weight: 800;
+  color: #16224e;
+  margin: 0;
+}
+.reminder-jump-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid #cbd5e1;
+  background: #eef2fb;
+  color: #1d285c;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.14s ease, color 0.14s ease;
+}
+.reminder-jump-btn:hover {
+  background: #1d285c;
+  color: #ffffff;
+  border-color: #1d285c;
+}
+
+.reminder-item-row {
+  font-size: 1.02rem;
+  line-height: 1.38;
+  padding: 10px 0;
+  border-top: 1px solid #e5e9f2;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+.reminder-item-main {
+  flex: 1;
+  min-width: 0;
+}
+.reminder-item-meta {
+  font-size: 0.8rem;
+  color: #5b667a;
+  margin-top: 3px;
+}
+
+.btn-reminder-done {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 7px 12px;
+  border-radius: 9px;
+  border: none;
+  background: #16804d;
+  color: #ffffff;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  box-shadow: 0 2px 6px rgba(22, 128, 77, 0.28);
+  transition: background 0.14s ease, transform 0.1s ease;
+}
+.btn-reminder-done:hover {
+  background: #126a40;
+}
+.btn-reminder-done:active {
+  transform: scale(0.96);
+}
+
+[data-theme="dark"] .reminder-area-card {
+  background: #1e263b;
+  color: #eef2fa;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.48);
+}
+[data-theme="dark"] .reminder-area-head h3,
+[data-theme="dark"] .reminder-area-head h4,
+[data-theme="dark"] .reminder-area-title {
+  color: #e8eefc;
+}
+[data-theme="dark"] .reminder-item-row {
+  border-top-color: #323c57;
+}
+[data-theme="dark"] .reminder-item-meta {
+  color: #9aa7c2;
+}
+[data-theme="dark"] .reminder-jump-btn {
+  background: rgba(125, 160, 245, 0.16);
+  color: #cbd9fc;
+  border-color: rgba(125, 160, 245, 0.35);
+}
+[data-theme="dark"] .reminder-jump-btn:hover {
+  background: #3d5299;
+  color: #ffffff;
+  border-color: #6082d8;
+}
+[data-theme="dark"] .btn-reminder-done {
+  background: #1c965c;
+}
+[data-theme="dark"] .btn-reminder-done:hover {
+  background: #16804d;
+}
+
+@media (max-width: 520px) {
+  .reminders-hero-title {
+    font-size: 1.55rem;
+  }
+  .reminders-close-btn {
+    width: 46px;
+    height: 46px;
+    font-size: 1.65rem;
+  }
+  .reminder-area-card {
+    padding: 14px 14px;
+  }
+}
+
+/* 6. Código de Conducta (Tarjetas visuales con ícono) & Agenda Stats */
+.conducta-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.conducta-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 13px 15px;
+  border-radius: 12px;
+  background: var(--ma-surface-soft);
+  border: 1.5px solid var(--ma-border);
+  border-left: 5px solid #d97706;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+}
+[data-theme="dark"] .conducta-card {
+  border-left-color: #f59e0b;
+}
+.conducta-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: rgba(217, 119, 6, 0.14);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  flex-shrink: 0;
+}
+.conducta-body {
+  flex: 1;
+  min-width: 0;
+}
+.conducta-title {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--ma-heading);
+  line-height: 1.25;
+  margin-bottom: 4px;
+}
+.conducta-text {
+  font-size: 0.92rem;
+  color: var(--ma-text);
+  line-height: 1.48;
+  white-space: pre-wrap;
+  word-break: break-word;
+  margin: 0;
+}
+.conducta-card-actions {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+  align-items: center;
+}
+.stats-section-bar--agenda {
+  background: linear-gradient(135deg, #5b21b6 0%, #7c3aed 100%);
+}
+.stats-card--accent-agenda {
+  border-top: 4px solid #7c3aed !important;
+}
+.stats-card--accent-agenda .stats-sub-header {
+  border-bottom: 2px solid rgba(124, 58, 237, 0.32);
+  padding-bottom: 8px;
+}
+.agenda-stats-month-block {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--ma-border);
+}
+.agenda-stats-month-title {
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: var(--ma-heading);
+  margin: 0 0 8px;
+  text-transform: capitalize;
+}
+.agenda-stats-summary-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: var(--ma-surface-soft);
+  border: 1px solid var(--ma-border);
+  margin-bottom: 7px;
+  font-size: 0.9rem;
+}
+.agenda-stats-cat-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
 </style>
 </head>
 <body>
@@ -2434,7 +3546,7 @@ h1, h2, h3, h4 {
         </button>
         <button type="button" class="nav-item" data-view="manual">
           <span class="nav-icon" data-ui-icon="pdf"></span>
-          <span>Manual</span>
+          <span>Institucional</span>
         </button>
         <button type="button" class="nav-item" data-view="estadisticas">
           <span class="nav-icon" data-ui-icon="stats"></span>
@@ -2495,6 +3607,10 @@ h1, h2, h3, h4 {
                 <span>🛡️</span>
                 <span>Administrador</span>
                 <span id="admin-badge-menu" class="notif-badge" hidden>0</span>
+              </button>
+              <button type="button" id="menu-item-reminders" class="top-dropdown-item">
+                <span>🔔</span>
+                <span>Recordatorios</span>
               </button>
               <button type="button" id="menu-item-config" class="top-dropdown-item">
                 <span>⚙️</span>
@@ -3164,11 +4280,14 @@ h1, h2, h3, h4 {
         </section>
 
         <!-- ================================================================ -->
-        <!-- VISTA 5: MANUAL (BUSCADOR DE INSTRUCCIONES + PORTADA + ANEXOS)   -->
+        <!-- VISTA 5: INSTITUCIONAL (AGENDA, MANUAL, FOTOS, VIDEOS, ORGANIGR.)-->
         <!-- ================================================================ -->
         <section id="view-manual" class="view" hidden>
           <div class="view-header">
-            <h2>Manual, fotos y videos</h2>
+            <div class="inst-title-group">
+              <h2>Institucional</h2>
+              <p class="inst-subtitle">(Agenda, manual, código de conducta, fotos, videos y organigrama)</p>
+            </div>
             <div id="manual-admin-actions" class="view-header-actions" hidden>
               <label class="btn btn-primary btn-sm file-btn">
                 <span data-ui-icon="plus"></span>
@@ -3179,8 +4298,55 @@ h1, h2, h3, h4 {
             </div>
           </div>
 
-          <!-- Buscador de instrucciones por palabras clave dentro del Manual y Anexos -->
-          <div class="card">
+          <!-- Accesos rápidos de Institucional -->
+          <div class="inst-quick-nav" aria-label="Accesos rápidos de Institucional">
+            <button type="button" class="inst-quick-btn inst-quick-btn--manual" data-jump-sec="sec-inst-manual">📖 Manual</button>
+            <button type="button" class="inst-quick-btn inst-quick-btn--conducta" data-jump-sec="sec-inst-conducta">📜 Conducta</button>
+            <button type="button" class="inst-quick-btn inst-quick-btn--fotos" data-jump-sec="sec-inst-fotos">📸 Fotos</button>
+            <button type="button" class="inst-quick-btn inst-quick-btn--videos" data-jump-sec="sec-inst-videos">🎬 Videos</button>
+            <button type="button" class="inst-quick-btn inst-quick-btn--organigrama" data-jump-sec="sec-inst-organigrama">🏛️ Organigrama</button>
+          </div>
+
+          <!-- 1. AGENDA (LO PRIMERO QUE SE VE EN INSTITUCIONAL) -->
+          <div id="sec-inst-agenda" class="card insumos-section-card agenda-card">
+            <div class="insumos-section-banner insumos-section-banner--agenda">
+              <div>
+                <h3>📅 AGENDA</h3>
+              </div>
+              <div class="insumos-banner-actions">
+                <button type="button" id="btn-agenda-pdf" class="btn-banner">📄 PDF Agenda</button>
+                <button type="button" id="btn-agenda-add-top" class="btn-banner btn-banner--solid">+ Cargar actividad</button>
+              </div>
+            </div>
+            <div class="insumos-section-body">
+              <div class="agenda-cal-bar">
+                <button type="button" id="btn-agenda-prev-month" class="agenda-cal-nav-btn" aria-label="Mes anterior">‹</button>
+                <strong id="agenda-month-label" class="agenda-month-label">Diciembre 2026</strong>
+                <button type="button" id="btn-agenda-next-month" class="agenda-cal-nav-btn" aria-label="Mes siguiente">›</button>
+                <button type="button" id="btn-agenda-today" class="agenda-today-btn">Hoy</button>
+              </div>
+              <div class="agenda-weekdays" aria-hidden="true">
+                <span>Lun</span><span>Mar</span><span>Mié</span><span>Jue</span><span>Vie</span><span>Sáb</span><span>Dom</span>
+              </div>
+              <div id="agenda-days-grid" class="agenda-days-grid"></div>
+              <div class="agenda-legend">
+                <span class="agenda-legend-item"><i class="agenda-dot agenda-cat--arte"></i> Arte</span>
+                <span class="agenda-legend-item"><i class="agenda-dot agenda-cat--recreativo"></i> Recreativo</span>
+                <span class="agenda-legend-item"><i class="agenda-dot agenda-cat--ludico"></i> Lúdico / Cognitivo</span>
+                <span class="agenda-legend-item"><i class="agenda-dot agenda-cat--otros"></i> Otros</span>
+              </div>
+              <div id="agenda-day-panel" class="agenda-day-panel">
+                <div class="agenda-day-panel-head">
+                  <strong id="agenda-selected-day-title" class="agenda-day-panel-title">Actividades del día</strong>
+                  <button type="button" id="btn-agenda-add-day" class="btn btn-primary btn-xs">+ Cargar actividad</button>
+                </div>
+                <div id="agenda-cards-list" class="agenda-cards-list"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. MANUAL (BUSCADOR + MANUAL PRINCIPAL) -->
+          <div id="sec-inst-manual" class="card" style="scroll-margin-top:74px;">
             <h3 class="card-title" style="margin-bottom:8px;">🔍 Buscador de instrucciones</h3>
             <div class="search-box">
               <span class="search-icon" data-ui-icon="search"></span>
@@ -3222,28 +4388,49 @@ h1, h2, h3, h4 {
           <!-- Anexos individuales debajo como tarjetas / renglones -->
           <div class="card">
             <div class="card-header-row">
-              <h3 class="card-title">Anexos del Manual</h3>
+              <h3 class="card-title inst-sec-title">Anexos del Manual</h3>
               <button type="button" id="btn-open-add-anexo" class="btn btn-primary btn-sm" hidden>+ Agregar Anexo PDF</button>
             </div>
             <div id="anexos-list" class="anexos-list"></div>
           </div>
 
-          <!-- Fotos de la Fundación (Portada opcional + Link de Google Drive) -->
-          <div class="card">
+          <!-- Código de Conducta (justo después de Anexos del Manual) -->
+          <div id="sec-inst-conducta" class="card" style="scroll-margin-top:74px;">
             <div class="card-header-row" style="margin-bottom:10px;">
-              <h3 class="card-title">📸 Fotos</h3>
+              <h3 class="card-title inst-sec-title">📜 Código de Conducta</h3>
+              <button type="button" id="btn-add-conducta-item" class="btn btn-primary btn-sm" hidden>+ Agregar norma</button>
+            </div>
+            <div id="conducta-list-wrap" class="conducta-list"></div>
+          </div>
+
+          <!-- Fotos de la Fundación (Portada opcional + Link de Google Drive) -->
+          <div id="sec-inst-fotos" class="card" style="scroll-margin-top:74px;">
+            <div class="card-header-row" style="margin-bottom:10px;">
+              <h3 class="card-title inst-sec-title">📸 Fotos</h3>
               <button type="button" id="btn-open-add-photo-album" class="btn btn-primary btn-sm" hidden>+ Agregar Fotos</button>
             </div>
             <div id="photos-list-grid" class="video-cards-grid"></div>
           </div>
 
           <!-- Videos de la Fundación (Portada horizontal + Link de descarga a Drive) -->
-          <div class="card">
+          <div id="sec-inst-videos" class="card" style="scroll-margin-top:74px;">
             <div class="card-header-row" style="margin-bottom:10px;">
-              <h3 class="card-title">🎬 Videos de la Fundación</h3>
+              <h3 class="card-title inst-sec-title">🎬 Videos de la Fundación</h3>
               <button type="button" id="btn-open-add-video" class="btn btn-primary btn-sm" hidden>+ Agregar Video</button>
             </div>
             <div id="videos-list-grid" class="video-cards-grid"></div>
+          </div>
+
+          <!-- Organigrama Piramidal (Cargos fijos en azul + nombres editables) -->
+          <div id="sec-inst-organigrama" class="card" style="scroll-margin-top:74px;">
+            <div class="card-header-row" style="margin-bottom:12px;">
+              <h3 class="card-title inst-sec-title">🏛️ Organigrama</h3>
+              <div id="organigrama-admin-actions" style="display:flex;gap:8px;flex-wrap:wrap;" hidden>
+                <button type="button" id="btn-add-org-extra" class="btn btn-outline btn-sm">+ Agregar cargo</button>
+                <button type="button" id="btn-save-organigrama" class="btn btn-primary btn-sm">Guardar nombres</button>
+              </div>
+            </div>
+            <div id="organigrama-pyramid-wrap"></div>
           </div>
         </section>
 
@@ -3485,6 +4672,28 @@ h1, h2, h3, h4 {
             <div id="chart-stats-toallones-period" class="padron-stats-grid"></div>
             <div id="chart-stats-toallones-moves" class="hbar-chart" style="margin-top:10px;"></div>
           </div>
+
+          <div class="stats-section-bar stats-section-bar--agenda" style="justify-content:space-between;flex-wrap:wrap;">
+            <div style="display:flex;align-items:center;gap:8px;">
+              <span>📅</span>
+              <span>AGENDA — Estadísticas de Actividades y Participación</span>
+            </div>
+            <button type="button" id="btn-stats-pdf-agenda" class="btn-banner" style="font-size:0.76rem;">📄 PDF Agenda</button>
+          </div>
+
+          <div class="card chart-card stats-card--accent-agenda">
+            <div class="stats-sub-header">
+              <div class="stats-sub-header-left">
+                <h3 class="card-title">📅 Actividades realizadas y participantes</h3>
+                <span id="rep-agenda-badge" class="count-badge">0 actividades</span>
+              </div>
+              <button type="button" class="btn btn-accent btn-xs" data-stats-pdf="agenda">📄 PDF Agenda</button>
+            </div>
+            <p class="muted-text" style="margin:0 0 10px;font-size:0.82rem;">Cantidad de veces que se realizó cada actividad y total de participantes en el período seleccionado (con desglose mensual).</p>
+            <div id="rep-agenda-kpis" class="padron-stats-grid" style="margin-bottom:12px;"></div>
+            <div id="chart-stats-agenda-period" class="hbar-chart"></div>
+            <div id="agenda-stats-monthly-wrap"></div>
+          </div>
         </section>
 
         <!-- ================================================================ -->
@@ -3636,7 +4845,7 @@ h1, h2, h3, h4 {
         </button>
         <button type="button" class="bottom-nav-item" data-view="manual">
           <span class="nav-icon" data-ui-icon="pdf"></span>
-          <span>Manual</span>
+          <span>Institucional</span>
         </button>
         <button type="button" class="bottom-nav-item" data-view="estadisticas">
           <span class="nav-icon" data-ui-icon="stats"></span>
@@ -4214,6 +5423,7 @@ h1, h2, h3, h4 {
           <label for="insumos-pdf-mode">Tipo de período</label>
           <select id="insumos-pdf-mode" class="select-input">
             <option value="day">Día elegido</option>
+            <option value="week">Semana completa (Lun–Dom)</option>
             <option value="month" selected>Mes completo</option>
             <option value="year">Año completo</option>
             <option value="all">Todo el historial</option>
@@ -4222,6 +5432,10 @@ h1, h2, h3, h4 {
         <div class="field" id="insumos-pdf-day-wrap" hidden>
           <label for="insumos-pdf-day">Elegir fecha</label>
           <input id="insumos-pdf-day" type="date" class="date-input" />
+        </div>
+        <div class="field" id="insumos-pdf-week-wrap" hidden>
+          <label for="insumos-pdf-week">Elegir cualquier día de la semana (Lun–Dom)</label>
+          <input id="insumos-pdf-week" type="date" class="date-input" />
         </div>
         <div class="field" id="insumos-pdf-month-wrap">
           <label for="insumos-pdf-month">Elegir mes</label>
@@ -4236,6 +5450,113 @@ h1, h2, h3, h4 {
           <button type="submit" class="btn btn-accent">Descargar PDF</button>
         </div>
       </form>
+    </div>
+  </div>
+
+  <!-- MODAL: CARGAR / EDITAR ACTIVIDAD EN AGENDA -->
+  <div id="modal-actividad" class="modal-backdrop" hidden role="dialog" aria-modal="true">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div>
+          <h2 id="modal-actividad-title">📅 Cargar Actividad</h2>
+          <p id="modal-actividad-date-label" class="muted-text" style="margin:2px 0 0;font-size:0.84rem;color:rgba(255,255,255,0.86);"></p>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="modal-actividad" aria-label="Cerrar">×</button>
+      </div>
+      <form id="actividad-form" class="modal-body stack-form">
+        <input type="hidden" id="act-id" />
+        <div class="field">
+          <label for="act-date">Fecha de la actividad</label>
+          <input id="act-date" type="date" class="date-input" required />
+        </div>
+        <div class="field">
+          <label for="act-category">Nombre de la actividad</label>
+          <select id="act-category" class="select-input" required>
+            <option value="Arte">Arte</option>
+            <option value="Recreativo">Recreativo</option>
+            <option value="Lúdico / Cognitivo">Lúdico / Cognitivo</option>
+            <option value="Otros">Otros (escribir nombre)</option>
+          </select>
+          <div style="margin-top:6px;">
+            <span id="act-cat-preview-pill" class="act-cat-preview-pill agenda-cat--arte">🎨 Arte</span>
+          </div>
+        </div>
+        <div class="field" id="act-custom-title-wrap" hidden>
+          <label for="act-custom-title">Nombre personalizado de la actividad *</label>
+          <input id="act-custom-title" type="text" maxlength="100" placeholder="Ej: Reunión con el grupo, Taller de música..." />
+        </div>
+        <div class="field">
+          <label for="act-participants">Cantidad de personas que participaron</label>
+          <input id="act-participants" type="number" inputmode="numeric" pattern="[0-9]*" min="0" max="9999" value="0" required />
+        </div>
+        <div class="field">
+          <label for="act-report">Breve informe / nota de la actividad (3 a 5 líneas)</label>
+          <textarea id="act-report" rows="5" class="textarea-input" placeholder="Contá brevemente cómo se desarrolló la actividad, observaciones o temas tratados..."></textarea>
+        </div>
+        <p id="act-responsible-preview" class="muted-text" style="margin:0;font-size:0.82rem;"></p>
+        <div class="modal-footer modal-footer--inline">
+          <button type="button" class="btn btn-ghost" data-close-modal="modal-actividad">Cancelar</button>
+          <button type="submit" class="btn btn-accent">Guardar actividad</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: AGREGAR / EDITAR NORMA DEL CÓDIGO DE CONDUCTA (SOLO ADMIN) -->
+  <div id="modal-conducta" class="modal-backdrop" hidden role="dialog" aria-modal="true">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div>
+          <h2 id="modal-conducta-title">📜 Norma de Conducta</h2>
+          <p class="muted-text" style="margin:2px 0 0;font-size:0.82rem;color:rgba(255,255,255,0.86);">Editable en cualquier momento por el Administrador</p>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="modal-conducta" aria-label="Cerrar">×</button>
+      </div>
+      <form id="conducta-form" class="modal-body stack-form">
+        <input type="hidden" id="conducta-item-id" />
+        <div class="field">
+          <label for="conducta-item-icon">Ícono</label>
+          <select id="conducta-item-icon" class="select-input">
+            <option value="🤝">🤝 Respeto y trato digno</option>
+            <option value="🔒">🔒 Confidencialidad</option>
+            <option value="💛">💛 Trabajo en equipo</option>
+            <option value="🛡️">🛡️ Cuidado y seguridad</option>
+            <option value="📢">📢 Comunicación</option>
+            <option value="⏰">⏰ Puntualidad y compromiso</option>
+            <option value="📜">📜 Norma general</option>
+            <option value="✨">✨ Valores</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="conducta-item-title">Título de la norma *</label>
+          <input id="conducta-item-title" type="text" maxlength="100" required placeholder="Ej: Respeto, escucha y trato digno" />
+        </div>
+        <div class="field">
+          <label for="conducta-item-body">Descripción *</label>
+          <textarea id="conducta-item-body" rows="4" class="textarea-input" required placeholder="Escribí la pauta o norma de convivencia de manera clara y concisa..."></textarea>
+        </div>
+        <div class="modal-footer modal-footer--inline">
+          <button type="button" class="btn btn-ghost" data-close-modal="modal-conducta">Cancelar</button>
+          <button type="submit" class="btn btn-accent">Guardar norma</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- PANTALLA AZUL DE RECORDATORIOS AL INGRESAR -->
+  <div id="welcome-reminders-overlay" class="reminders-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="reminders-hero-heading">
+    <div class="reminders-inner">
+      <div class="reminders-topbar">
+        <div>
+          <h1 id="reminders-hero-heading" class="reminders-hero-title">Recordatorios</h1>
+          <p id="reminders-hero-sub" class="reminders-hero-sub">Pendientes y notas activas de la Obra</p>
+        </div>
+        <button type="button" id="btn-close-reminders-overlay" class="reminders-close-btn" aria-label="Cerrar recordatorios">✕</button>
+      </div>
+      <div id="reminders-cards-wrap" class="stack-form" style="gap:14px;"></div>
+      <div style="display:flex;justify-content:center;padding-top:6px;">
+        <button type="button" id="btn-enter-from-reminders" class="btn btn-accent btn-lg" style="min-width:220px;">Entrar a la aplicación →</button>
+      </div>
     </div>
   </div>
 
@@ -4598,8 +5919,39 @@ window.RoperiaDB = (() => {
     ALMACEN_MOVES: 'roperia_obs_almacen_moves_v1',
     ALMACEN_FREEZERS: 'roperia_obs_almacen_freezers_v1',
     VIDEOS: 'roperia_obs_videos_v1',
-    CACHE_SNAP: 'roperia_obs_cache_snap_v19'
+    CACHE_SNAP: 'roperia_obs_cache_snap_v19',
+    FAST_LOGIN_CACHE: 'roperia_fast_login_v1'
   };
+
+  const FAST_LOGIN_MAX_AGE_MS = 30 * 24 * 60 * 60 * 1000; // 30 días
+  const RESERVED_MOVEMENT_ACTIONS = ['novedad', 'almacen_nota', 'actividad', 'organigrama', 'codigo_conducta'];
+  const ALLOWED_AGENDA_CATEGORIES = ['Arte', 'Recreativo', 'Lúdico / Cognitivo', 'Otros'];
+  const DEFAULT_ORGANIGRAMA = {
+    presidente: { role: 'Presidente de Obra', person: '' },
+    referente: { role: 'Referente de Voluntarios', person: '' },
+    coordinador: { role: 'Coordinador', person: '' },
+    extras: []
+  };
+  const DEFAULT_CODIGO_CONDUCTA = [
+    {
+      id: 'cc-1',
+      icon: '🤝',
+      title: 'Respeto, escucha y trato digno',
+      body: 'Acompañamos a cada persona con calidez, paciencia y sin prejuicios, cuidando siempre su dignidad y su privacidad.'
+    },
+    {
+      id: 'cc-2',
+      icon: '🔒',
+      title: 'Confidencialidad de datos e historias',
+      body: 'La información personal, fotos y fichas confidenciales son de uso exclusivo de la Obra y no se comparten fuera del equipo.'
+    },
+    {
+      id: 'cc-3',
+      icon: '💛',
+      title: 'Trabajo en equipo y cuidado de los espacios',
+      body: 'Cuidamos los insumos, la ropa y las instalaciones, registrando con claridad cada entrega y dejando todo ordenado para el próximo turno.'
+    }
+  ];
 
   const GARMENT_KEYS = ['remeras', 'pantalones', 'abrigo', 'medias', 'ropa_interior', 'zapatillas'];
 
@@ -4755,27 +6107,128 @@ window.RoperiaDB = (() => {
     localStorage.setItem(key, JSON.stringify(value));
   }
 
+  function normalizeOrganigramaData(raw) {
+    const src = (raw && typeof raw === 'object') ? raw : {};
+    const extrasSrc = Array.isArray(src.extras) ? src.extras : [];
+    const extras = extrasSrc
+      .filter((item) => item && typeof item === 'object')
+      .map((item) => ({
+        id: String(item.id || generateId()).trim(),
+        role: String(item.role || '').trim(),
+        person: String(item.person || '').trim()
+      }))
+      .filter((item) => item.role || item.person);
+    return {
+      presidente: {
+        role: DEFAULT_ORGANIGRAMA.presidente.role,
+        person: String((src.presidente && src.presidente.person) || '').trim()
+      },
+      referente: {
+        role: DEFAULT_ORGANIGRAMA.referente.role,
+        person: String((src.referente && src.referente.person) || '').trim()
+      },
+      coordinador: {
+        role: DEFAULT_ORGANIGRAMA.coordinador.role,
+        person: String((src.coordinador && src.coordinador.person) || '').trim()
+      },
+      extras
+    };
+  }
+
+  // Caché rápida de credenciales verificadas por correo (ingreso instantáneo <20ms)
+  function readFastLoginCache() {
+    const raw = readJSON(KEYS.FAST_LOGIN_CACHE, {});
+    return (raw && typeof raw === 'object' && !Array.isArray(raw)) ? raw : {};
+  }
+
+  function saveFastLoginEntry(email, entry) {
+    try {
+      const cleanEmail = String(email || '').trim().toLowerCase();
+      if (!cleanEmail || !entry) return;
+      const map = readFastLoginCache();
+      map[cleanEmail] = entry;
+      writeJSON(KEYS.FAST_LOGIN_CACHE, map);
+    } catch (_) {}
+  }
+
+  function clearFastLoginEntry(email) {
+    try {
+      const cleanEmail = String(email || '').trim().toLowerCase();
+      if (!cleanEmail) return;
+      const map = readFastLoginCache();
+      if (Object.prototype.hasOwnProperty.call(map, cleanEmail)) {
+        delete map[cleanEmail];
+        writeJSON(KEYS.FAST_LOGIN_CACHE, map);
+      }
+    } catch (_) {}
+  }
+
+  function clearFastLoginByUserId(userId) {
+    try {
+      const targetId = String(userId || '').trim();
+      if (!targetId) return;
+      const map = readFastLoginCache();
+      let changed = false;
+      Object.keys(map).forEach((k) => {
+        if (map[k] && map[k].user && String(map[k].user.id || '') === targetId) {
+          delete map[k];
+          changed = true;
+        }
+      });
+      if (changed) writeJSON(KEYS.FAST_LOGIN_CACHE, map);
+    } catch (_) {}
+  }
+
   // Caché rápida local (stale-while-revalidate) para eliminar la demora inicial de ~4s
   function getCachedSnapshot() {
     try {
       const raw = localStorage.getItem(KEYS.CACHE_SNAP);
       if (!raw) return null;
       const snap = JSON.parse(raw);
-      return snap && typeof snap === 'object' ? snap : null;
+      if (!snap || typeof snap !== 'object') return null;
+      if (!Array.isArray(snap.agendaActivities)) snap.agendaActivities = [];
+      if (!Array.isArray(snap.codigoConducta)) snap.codigoConducta = null;
+      if (snap.organigrama && typeof snap.organigrama === 'object') {
+        const orgRaw = snap.organigrama.data ? snap.organigrama.data : snap.organigrama;
+        snap.organigrama = {
+          recordId: snap.organigrama.recordId || null,
+          data: normalizeOrganigramaData(orgRaw),
+          updated_by: snap.organigrama.updated_by || '',
+          updated_at: snap.organigrama.updated_at || ''
+        };
+      } else {
+        snap.organigrama = null;
+      }
+      return snap;
     } catch (_) {
       return null;
     }
   }
 
   function saveCachedSnapshot(snap) {
+    if (!snap || typeof snap !== 'object') return;
+    const prev = getCachedSnapshot() || {};
+    const normalizedSnap = Object.assign({}, snap, {
+      agendaActivities: Array.isArray(snap.agendaActivities)
+        ? snap.agendaActivities
+        : (Array.isArray(prev.agendaActivities) ? prev.agendaActivities : []),
+      organigrama: snap.organigrama !== undefined
+        ? snap.organigrama
+        : (prev.organigrama !== undefined ? prev.organigrama : null),
+      codigoConducta: Array.isArray(snap.codigoConducta)
+        ? snap.codigoConducta
+        : (Array.isArray(prev.codigoConducta) ? prev.codigoConducta : null)
+    });
     try {
-      localStorage.setItem(KEYS.CACHE_SNAP, JSON.stringify(snap));
+      localStorage.setItem(KEYS.CACHE_SNAP, JSON.stringify(normalizedSnap));
     } catch (_) {
       // Si las fotos base64 superan la cuota de localStorage, guardar una versión liviana sin fotos pesadas
       try {
-        const light = Object.assign({}, snap, {
-          beneficiaries: (snap.beneficiaries || []).map((b) => Object.assign({}, b, { photo_url: '' })),
-          fichas: (snap.fichas || []).map((f) => Object.assign({}, f, { photo_url: '', attachments: [] }))
+        const light = Object.assign({}, normalizedSnap, {
+          beneficiaries: (normalizedSnap.beneficiaries || []).map((b) => Object.assign({}, b, { photo_url: '' })),
+          fichas: (normalizedSnap.fichas || []).map((f) => Object.assign({}, f, { photo_url: '', attachments: [] })),
+          agendaActivities: normalizedSnap.agendaActivities,
+          organigrama: normalizedSnap.organigrama
         });
         localStorage.setItem(KEYS.CACHE_SNAP, JSON.stringify(light));
       } catch (__) {}
@@ -4843,7 +6296,10 @@ window.RoperiaDB = (() => {
 
     if (!res.ok) {
       const msg = (data && (data.msg || data.error_description || data.message || data.hint)) || `Error de nube (${res.status})`;
-      throw new Error(msg);
+      const err = new Error(msg);
+      err.status = res.status;
+      err.errorCode = (data && (data.error || data.error_code)) || '';
+      throw err;
     }
     return data;
   }
@@ -4987,17 +6443,26 @@ window.RoperiaDB = (() => {
       const rows = await supabaseRequest(`/rest/v1/user_profiles?id=eq.${encodeURIComponent(s.user.id)}&select=account_status,active,can_edit_roperia,can_edit_almacen,ficha_access_status`);
       const prof = Array.isArray(rows) && rows[0] ? rows[0] : null;
       if (!prof || prof.account_status === 'expelled' || prof.account_status === 'pending' || prof.active === false) {
+        clearFastLoginEntry(s.user.email);
         logout();
         throw new Error('__ACCOUNT_REVOKED__');
       }
       s.user.can_edit_roperia = Boolean(prof.can_edit_roperia);
       s.user.can_edit_almacen = Boolean(prof.can_edit_almacen);
       writeJSON(KEYS.SESSION, s);
+      const cachedMap = readFastLoginCache();
+      const emailKey = String(s.user.email || '').trim().toLowerCase();
+      if (emailKey && cachedMap[emailKey] && cachedMap[emailKey].user) {
+        cachedMap[emailKey].user.can_edit_roperia = s.user.can_edit_roperia;
+        cachedMap[emailKey].user.can_edit_almacen = s.user.can_edit_almacen;
+        writeJSON(KEYS.FAST_LOGIN_CACHE, cachedMap);
+      }
       return;
     }
     const users = readJSON(KEYS.USERS, []);
     const rec = users.find((x) => x.email === s.user.email);
     if (!rec || rec.account_status === 'expelled' || rec.account_status === 'pending' || rec.active === false) {
+      clearFastLoginEntry(s.user.email);
       logout();
       throw new Error('__ACCOUNT_REVOKED__');
     }
@@ -5169,6 +6634,107 @@ window.RoperiaDB = (() => {
 
     if (isCloudMode()) {
       const cloudPass = pass.length < 6 ? `${pass}__obs` : pass;
+      const fastHash = await hashPassword(pass, cleanEmail);
+      const fastMap = readFastLoginCache();
+      const cached = fastMap[cleanEmail];
+      const isCacheValid = Boolean(
+        cached &&
+        cached.passHash === fastHash &&
+        cached.access_token &&
+        cached.user &&
+        cached.user.id &&
+        (Date.now() - Number(cached.savedAt || 0)) < FAST_LOGIN_MAX_AGE_MS
+      );
+
+      if (isCacheValid) {
+        const cachedUser = Object.assign({}, cached.user, { role });
+        if (role === 'admin') {
+          cachedUser.can_edit_roperia = true;
+          cachedUser.can_edit_almacen = true;
+        }
+        writeJSON(KEYS.SESSION, {
+          mode: 'cloud',
+          access_token: cached.access_token,
+          refresh_token: cached.refresh_token || '',
+          user: cachedUser,
+          loginCheckHash: cached.loginCheckHash || '',
+          fichaUnlocked: false,
+          lastActivityAt: Date.now()
+        });
+
+        // Refresco silencioso en segundo plano (sin bloquear el ingreso instantáneo)
+        (async () => {
+          try {
+            const freshData = await supabaseRequest('/auth/v1/token?grant_type=password', {
+              method: 'POST',
+              noAuth: true,
+              body: { email: cleanEmail, password: cloudPass }
+            });
+            const fu = freshData.user || {};
+            const freshUser = Object.assign({}, cachedUser, {
+              id: fu.id || cachedUser.id,
+              email: fu.email || cachedUser.email,
+              name: (fu.user_metadata && fu.user_metadata.full_name) || cachedUser.name || fu.email,
+              role
+            });
+            const freshLoginHash = cached.loginCheckHash || await hashPassword(pass, freshUser.id);
+            const curSess = readJSON(KEYS.SESSION, null);
+            if (curSess && curSess.mode === 'cloud' && curSess.user && String(curSess.user.email || '').toLowerCase() === cleanEmail) {
+              curSess.access_token = freshData.access_token;
+              curSess.refresh_token = freshData.refresh_token;
+              curSess.user = Object.assign({}, curSess.user, freshUser);
+              curSess.loginCheckHash = freshLoginHash;
+              writeJSON(KEYS.SESSION, curSess);
+            }
+            if (role !== 'admin') {
+              try {
+                const rows = await supabaseRequest(`/rest/v1/user_profiles?id=eq.${encodeURIComponent(freshUser.id)}&select=account_status,active,can_edit_roperia,can_edit_almacen`);
+                const prof = Array.isArray(rows) && rows[0] ? rows[0] : null;
+                if (!prof || prof.account_status === 'pending' || prof.account_status === 'expelled' || prof.active === false) {
+                  clearFastLoginEntry(cleanEmail);
+                  const activeSess = readJSON(KEYS.SESSION, null);
+                  if (activeSess && activeSess.user && String(activeSess.user.email || '').toLowerCase() === cleanEmail) {
+                    localStorage.removeItem(KEYS.SESSION);
+                  }
+                  return;
+                }
+                freshUser.can_edit_roperia = Boolean(prof.can_edit_roperia);
+                freshUser.can_edit_almacen = Boolean(prof.can_edit_almacen);
+                const s2 = readJSON(KEYS.SESSION, null);
+                if (s2 && s2.user && String(s2.user.email || '').toLowerCase() === cleanEmail) {
+                  s2.user.can_edit_roperia = freshUser.can_edit_roperia;
+                  s2.user.can_edit_almacen = freshUser.can_edit_almacen;
+                  writeJSON(KEYS.SESSION, s2);
+                }
+              } catch (_) {}
+            }
+            saveFastLoginEntry(cleanEmail, {
+              email: cleanEmail,
+              passHash: fastHash,
+              access_token: freshData.access_token,
+              refresh_token: freshData.refresh_token,
+              user: freshUser,
+              loginCheckHash: freshLoginHash,
+              savedAt: Date.now()
+            });
+            syncCloudProfile(freshUser, false).catch(() => {});
+          } catch (err) {
+            const st = err && Number(err.status);
+            const code = String((err && err.errorCode) || '').toLowerCase();
+            const msg = String((err && err.message) || '').toLowerCase();
+            if (st === 400 || code.includes('invalid_grant') || code.includes('invalid_credentials') || msg.includes('invalid_grant') || msg.includes('invalid login credentials')) {
+              clearFastLoginEntry(cleanEmail);
+              const activeSess = readJSON(KEYS.SESSION, null);
+              if (activeSess && activeSess.user && String(activeSess.user.email || '').toLowerCase() === cleanEmail) {
+                localStorage.removeItem(KEYS.SESSION);
+              }
+            }
+          }
+        })();
+
+        return cachedUser;
+      }
+
       const data = await supabaseRequest('/auth/v1/token?grant_type=password', {
         method: 'POST',
         noAuth: true,
@@ -5181,6 +6747,10 @@ window.RoperiaDB = (() => {
         name: (u.user_metadata && u.user_metadata.full_name) || u.email,
         role
       };
+      if (role === 'admin') {
+        user.can_edit_roperia = true;
+        user.can_edit_almacen = true;
+      }
       const loginHash = await hashPassword(pass, user.id);
       writeJSON(KEYS.SESSION, {
         mode: 'cloud',
@@ -5193,22 +6763,48 @@ window.RoperiaDB = (() => {
       });
 
       if (role !== 'admin') {
-        const rows = await supabaseRequest(`/rest/v1/user_profiles?id=eq.${encodeURIComponent(user.id)}&select=account_status,active`);
+        const rows = await supabaseRequest(`/rest/v1/user_profiles?id=eq.${encodeURIComponent(user.id)}&select=account_status,active,can_edit_roperia,can_edit_almacen`);
         const prof = Array.isArray(rows) && rows[0] ? rows[0] : null;
         if (!prof) {
           localStorage.removeItem(KEYS.SESSION);
+          clearFastLoginEntry(cleanEmail);
           throw new Error('Tu acceso fue eliminado por el Administrador.');
         }
         if (prof.account_status === 'pending') {
           localStorage.removeItem(KEYS.SESSION);
+          clearFastLoginEntry(cleanEmail);
           throw new Error('Tu cuenta está pendiente de autorización del Administrador.');
         }
         if (prof.account_status === 'expelled' || prof.active === false) {
           localStorage.removeItem(KEYS.SESSION);
+          clearFastLoginEntry(cleanEmail);
           throw new Error('Tu acceso fue eliminado o restringido por el Administrador.');
         }
+        user.can_edit_roperia = Boolean(prof.can_edit_roperia);
+        user.can_edit_almacen = Boolean(prof.can_edit_almacen);
+        writeJSON(KEYS.SESSION, {
+          mode: 'cloud',
+          access_token: data.access_token,
+          refresh_token: data.refresh_token,
+          user,
+          loginCheckHash: loginHash,
+          fichaUnlocked: false,
+          lastActivityAt: Date.now()
+        });
       }
-      await syncCloudProfile(user, false);
+
+      saveFastLoginEntry(cleanEmail, {
+        email: cleanEmail,
+        passHash: fastHash,
+        access_token: data.access_token,
+        refresh_token: data.refresh_token,
+        user,
+        loginCheckHash: loginHash,
+        savedAt: Date.now()
+      });
+
+      // Sincronizar perfil en segundo plano para ahorrar una vuelta completa de red
+      syncCloudProfile(user, false).catch(() => {});
       return user;
     }
 
@@ -5611,6 +7207,7 @@ window.RoperiaDB = (() => {
     if (!isAdmin()) throw new Error('Solo el Administrador puede habilitar o expulsar usuarios.');
     const clean = status === 'approved' ? 'approved' : 'expelled';
     const isActive = clean === 'approved';
+    if (clean === 'expelled') clearFastLoginByUserId(userId);
     if (isCloudMode()) {
       await supabaseRequest(`/rest/v1/user_profiles?id=eq.${encodeURIComponent(userId)}`, {
         method: 'PATCH',
@@ -5621,6 +7218,7 @@ window.RoperiaDB = (() => {
     const users = readJSON(KEYS.USERS, []);
     const target = users.find((u) => u.id === userId);
     if (!target || target.role === 'admin') throw new Error('No se puede modificar al Administrador.');
+    if (clean === 'expelled') clearFastLoginEntry(target.email);
     target.account_status = clean;
     target.active = isActive;
     target.admin_seen = true;
@@ -5671,6 +7269,7 @@ window.RoperiaDB = (() => {
 
   async function deleteUserAccount(userId) {
     if (!isAdmin()) throw new Error('Solo el Administrador puede eliminar usuarios.');
+    clearFastLoginByUserId(userId);
     if (isCloudMode()) {
       await supabaseRequest(`/rest/v1/user_profiles?id=eq.${encodeURIComponent(userId)}`, {
         method: 'PATCH',
@@ -5688,6 +7287,7 @@ window.RoperiaDB = (() => {
     const users = readJSON(KEYS.USERS, []);
     const target = users.find((u) => u.id === userId);
     if (!target || target.role === 'admin') throw new Error('No se puede eliminar al Administrador.');
+    clearFastLoginEntry(target.email);
     writeJSON(KEYS.USERS, users.filter((u) => u.id !== userId));
     return true;
   }
@@ -7141,11 +8741,11 @@ window.RoperiaDB = (() => {
   async function listAlmacenMovements() {
     if (isCloudMode()) {
       try {
-        const rows = await supabaseRequest('/rest/v1/almacen_movements?action=not.in.(novedad,almacen_nota)&select=*&order=created_at.desc&limit=500');
+        const rows = await supabaseRequest('/rest/v1/almacen_movements?action=not.in.(novedad,almacen_nota,actividad,organigrama,codigo_conducta)&select=*&order=created_at.desc&limit=500');
         if (Array.isArray(rows)) return rows;
       } catch (_) {}
     }
-    return readJSON(KEYS.ALMACEN_MOVES, []).filter((m) => m && m.action !== 'novedad' && m.action !== 'almacen_nota');
+    return readJSON(KEYS.ALMACEN_MOVES, []).filter((m) => m && !RESERVED_MOVEMENT_ACTIONS.includes(m.action));
   }
 
   async function deleteAlmacenMovement(moveId) {
@@ -7164,14 +8764,14 @@ window.RoperiaDB = (() => {
       throw new Error('No tenés autorización para limpiar el historial del Almacén.');
     }
     if (isCloudMode()) {
-      await supabaseRequest('/rest/v1/almacen_movements?action=not.in.(novedad,almacen_nota)', { method: 'DELETE' });
+      await supabaseRequest('/rest/v1/almacen_movements?action=not.in.(novedad,almacen_nota,actividad,organigrama,codigo_conducta)', { method: 'DELETE' });
     }
     const moves = readJSON(KEYS.ALMACEN_MOVES, []);
-    writeJSON(KEYS.ALMACEN_MOVES, moves.filter((m) => m && (m.action === 'novedad' || m.action === 'almacen_nota')));
+    writeJSON(KEYS.ALMACEN_MOVES, moves.filter((m) => m && RESERVED_MOVEMENT_ACTIONS.includes(m.action)));
   }
 
   function matchMovementToSectionKey(m, sectionKey) {
-    if (!m || m.action === 'novedad' || m.action === 'almacen_nota') return false;
+    if (!m || RESERVED_MOVEMENT_ACTIONS.includes(m.action)) return false;
     const loc = String(m.location || '').toLowerCase();
     if (sectionKey === 'merienda') return loc.includes('merienda');
     if (sectionKey === 'freezer_heladera') return loc.includes('freezer') || loc.includes('heladera');
@@ -7395,6 +8995,390 @@ window.RoperiaDB = (() => {
     writeJSON(KEYS.ALMACEN_MOVES, moves.filter((m) => m.id !== id));
   }
 
+  // =========================================================================
+  // AGENDA DE ACTIVIDADES (almacen_movements con action = 'actividad')
+  // =========================================================================
+  function decodeAgendaActivityRow(r) {
+    let parsed = {};
+    try {
+      const raw = r && r.note ? JSON.parse(r.note) : null;
+      if (raw && typeof raw === 'object') parsed = raw;
+    } catch (_) {}
+    const rawQty = (parsed.participants !== undefined && parsed.participants !== null) ? parsed.participants : r.qty;
+    let rawCat = String(parsed.category || r.location || 'Arte').trim() || 'Arte';
+    if (rawCat === 'Pedagógico' || rawCat === 'Pedagogico') rawCat = 'Lúdico / Cognitivo';
+    return {
+      id: r.id,
+      date: String(r.item_name || String(r.created_at || '').slice(0, 10)).trim(),
+      category: rawCat,
+      custom_title: String(parsed.custom_title || '').trim(),
+      participants: Math.max(0, Number(rawQty) || 0),
+      report: String(parsed.report || '').trim(),
+      responsible_name: String(parsed.responsible_name || r.volunteer_name || 'Voluntario').trim() || 'Voluntario',
+      created_at: r.created_at || ''
+    };
+  }
+
+  async function listAgendaActivities() {
+    if (isCloudMode()) {
+      try {
+        const rows = await supabaseRequest('/rest/v1/almacen_movements?action=eq.actividad&select=*&order=created_at.asc&limit=500');
+        if (Array.isArray(rows)) {
+          const localMoves = readJSON(KEYS.ALMACEN_MOVES, []).filter((m) => m && m.action !== 'actividad');
+          writeJSON(KEYS.ALMACEN_MOVES, localMoves.concat(rows));
+          return rows.map(decodeAgendaActivityRow);
+        }
+      } catch (_) {}
+    }
+    return readJSON(KEYS.ALMACEN_MOVES, [])
+      .filter((m) => m && m.action === 'actividad')
+      .sort((a, b) => String(a.created_at || '').localeCompare(String(b.created_at || '')))
+      .map(decodeAgendaActivityRow);
+  }
+
+  async function saveAgendaActivity({ id, date, category, custom_title, participants, report } = {}) {
+    const cleanDate = String(date || '').trim();
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(cleanDate)) {
+      throw new Error('Ingresá una fecha válida (AAAA-MM-DD).');
+    }
+    let cleanCategory = String(category || '').trim();
+    if (cleanCategory === 'Pedagógico' || cleanCategory === 'Pedagogico') cleanCategory = 'Lúdico / Cognitivo';
+    if (!ALLOWED_AGENDA_CATEGORIES.includes(cleanCategory)) {
+      throw new Error('Seleccioná una categoría válida (Arte, Recreativo, Lúdico / Cognitivo u Otros).');
+    }
+    const cleanCustomTitle = String(custom_title || '').trim();
+    if (cleanCategory === 'Otros' && !cleanCustomTitle) {
+      throw new Error('Indicá el título de la actividad para la categoría "Otros".');
+    }
+    const cleanParticipants = Math.max(0, Math.round(Number(participants) || 0));
+    const cleanReport = String(report || '').trim();
+
+    const u = getCurrentUser();
+    let responsibleName = (u && u.name) ? u.name : 'Voluntario';
+    let existingCreatedAt = '';
+    const cleanId = id ? String(id).trim() : '';
+    const isUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(cleanId);
+
+    const localMoves = readJSON(KEYS.ALMACEN_MOVES, []);
+    if (cleanId) {
+      const localExisting = localMoves.find((m) => m && m.id === cleanId);
+      if (localExisting) {
+        const decoded = decodeAgendaActivityRow(localExisting);
+        if (decoded.responsible_name) responsibleName = decoded.responsible_name;
+        existingCreatedAt = localExisting.created_at || '';
+      } else if (isCloudMode() && isUuid) {
+        try {
+          const found = await supabaseRequest(`/rest/v1/almacen_movements?id=eq.${encodeURIComponent(cleanId)}&select=*`);
+          if (Array.isArray(found) && found[0]) {
+            const decoded = decodeAgendaActivityRow(found[0]);
+            if (decoded.responsible_name) responsibleName = decoded.responsible_name;
+            existingCreatedAt = found[0].created_at || '';
+          }
+        } catch (_) {}
+      }
+    }
+
+    const payload = {
+      __v: 1,
+      category: cleanCategory,
+      custom_title: cleanCustomTitle,
+      participants: cleanParticipants,
+      report: cleanReport,
+      responsible_name: responsibleName
+    };
+    const rowBody = {
+      item_name: cleanDate,
+      location: cleanCategory,
+      unit: 'participantes',
+      qty: cleanParticipants,
+      action: 'actividad',
+      note: JSON.stringify(payload),
+      volunteer_name: responsibleName
+    };
+    const now = new Date().toISOString();
+
+    let savedRow = null;
+    if (isCloudMode()) {
+      if (cleanId && isUuid) {
+        const patched = await supabaseRequest(`/rest/v1/almacen_movements?id=eq.${encodeURIComponent(cleanId)}`, {
+          method: 'PATCH',
+          headers: { Prefer: 'return=representation' },
+          body: rowBody
+        });
+        if (Array.isArray(patched) && patched[0]) savedRow = patched[0];
+      }
+      if (!savedRow) {
+        const inserted = await supabaseRequest('/rest/v1/almacen_movements', {
+          method: 'POST',
+          headers: { Prefer: 'return=representation' },
+          body: rowBody
+        });
+        savedRow = (Array.isArray(inserted) && inserted[0]) ? inserted[0] : Object.assign({ id: cleanId || generateId(), created_at: existingCreatedAt || now }, rowBody);
+      }
+    } else {
+      savedRow = Object.assign({
+        id: cleanId || generateId(),
+        created_at: existingCreatedAt || now
+      }, rowBody);
+    }
+
+    const nextMoves = readJSON(KEYS.ALMACEN_MOVES, []);
+    const idx = nextMoves.findIndex((m) => m && m.id === savedRow.id);
+    if (idx >= 0) nextMoves[idx] = savedRow;
+    else nextMoves.push(savedRow);
+    writeJSON(KEYS.ALMACEN_MOVES, nextMoves);
+
+    return decodeAgendaActivityRow(savedRow);
+  }
+
+  async function deleteAgendaActivity(id) {
+    const cleanId = String(id || '').trim();
+    if (!cleanId) return;
+    if (isCloudMode()) {
+      await supabaseRequest(`/rest/v1/almacen_movements?id=eq.${encodeURIComponent(cleanId)}`, { method: 'DELETE' });
+    }
+    const moves = readJSON(KEYS.ALMACEN_MOVES, []);
+    writeJSON(KEYS.ALMACEN_MOVES, moves.filter((m) => !m || m.id !== cleanId));
+  }
+
+  // =========================================================================
+  // ORGANIGRAMA PIRAMIDAL (almacen_movements con action = 'organigrama')
+  // =========================================================================
+  function decodeOrganigramaRow(r) {
+    if (!r) {
+      return {
+        recordId: null,
+        data: normalizeOrganigramaData(null),
+        updated_by: '',
+        updated_at: ''
+      };
+    }
+    let parsed = null;
+    try {
+      parsed = r.note ? JSON.parse(r.note) : null;
+    } catch (_) {
+      parsed = null;
+    }
+    return {
+      recordId: r.id || null,
+      data: normalizeOrganigramaData(parsed),
+      updated_by: String(r.volunteer_name || '').trim(),
+      updated_at: r.created_at || ''
+    };
+  }
+
+  async function getOrganigrama() {
+    if (isCloudMode()) {
+      try {
+        const rows = await supabaseRequest('/rest/v1/almacen_movements?action=eq.organigrama&select=*&order=created_at.desc&limit=1');
+        if (Array.isArray(rows)) {
+          const r = rows[0] || null;
+          const localMoves = readJSON(KEYS.ALMACEN_MOVES, []).filter((m) => m && m.action !== 'organigrama');
+          if (r) localMoves.push(r);
+          writeJSON(KEYS.ALMACEN_MOVES, localMoves);
+          return decodeOrganigramaRow(r);
+        }
+      } catch (_) {}
+    }
+    const localRows = readJSON(KEYS.ALMACEN_MOVES, [])
+      .filter((m) => m && m.action === 'organigrama')
+      .sort((a, b) => String(b.created_at || '').localeCompare(String(a.created_at || '')));
+    return decodeOrganigramaRow(localRows[0] || null);
+  }
+
+  async function saveOrganigrama(orgData) {
+    if (!isAdmin()) {
+      throw new Error('Solo el Administrador puede editar el Organigrama.');
+    }
+    const rawInput = (orgData && typeof orgData === 'object' && orgData.data && !orgData.presidente && !orgData.referente && !orgData.coordinador)
+      ? orgData.data
+      : orgData;
+    const normalized = normalizeOrganigramaData(rawInput);
+    const u = getCurrentUser();
+    const updatedBy = (u && u.name) ? u.name : 'Administrador';
+    const now = new Date().toISOString();
+    const rowBody = {
+      item_name: 'org_v1',
+      unit: 'org',
+      action: 'organigrama',
+      qty: 1,
+      location: 'Institucional',
+      note: JSON.stringify(normalized),
+      volunteer_name: updatedBy,
+      created_at: now
+    };
+
+    let existingRecordId = (orgData && typeof orgData === 'object' && orgData.recordId) ? String(orgData.recordId).trim() : '';
+    let savedRow = null;
+
+    if (isCloudMode()) {
+      if (!existingRecordId) {
+        try {
+          const existing = await supabaseRequest('/rest/v1/almacen_movements?action=eq.organigrama&select=id&order=created_at.desc&limit=1');
+          if (Array.isArray(existing) && existing[0] && existing[0].id) {
+            existingRecordId = String(existing[0].id);
+          }
+        } catch (_) {}
+      }
+      const isUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(existingRecordId);
+      if (existingRecordId && isUuid) {
+        const patched = await supabaseRequest(`/rest/v1/almacen_movements?id=eq.${encodeURIComponent(existingRecordId)}`, {
+          method: 'PATCH',
+          headers: { Prefer: 'return=representation' },
+          body: rowBody
+        });
+        if (Array.isArray(patched) && patched[0]) savedRow = patched[0];
+      }
+      if (!savedRow) {
+        const inserted = await supabaseRequest('/rest/v1/almacen_movements', {
+          method: 'POST',
+          headers: { Prefer: 'return=representation' },
+          body: rowBody
+        });
+        savedRow = (Array.isArray(inserted) && inserted[0]) ? inserted[0] : Object.assign({ id: existingRecordId || generateId() }, rowBody);
+      }
+    } else {
+      const localExisting = readJSON(KEYS.ALMACEN_MOVES, []).find((m) => m && m.action === 'organigrama');
+      const localId = existingRecordId || (localExisting && localExisting.id) || generateId();
+      savedRow = Object.assign({ id: localId }, rowBody);
+    }
+
+    const nextMoves = readJSON(KEYS.ALMACEN_MOVES, []).filter((m) => m && m.action !== 'organigrama');
+    nextMoves.push(savedRow);
+    writeJSON(KEYS.ALMACEN_MOVES, nextMoves);
+
+    return {
+      recordId: savedRow.id,
+      data: normalized,
+      updated_by: updatedBy,
+      updated_at: savedRow.created_at || now
+    };
+  }
+
+  // =========================================================================
+  // CÓDIGO DE CONDUCTA (almacen_movements con action = 'codigo_conducta')
+  // =========================================================================
+  function normalizeConductaItems(raw) {
+    if (!Array.isArray(raw)) return DEFAULT_CODIGO_CONDUCTA.map((x) => Object.assign({}, x));
+    return raw
+      .filter((x) => x && (String(x.title || '').trim() || String(x.body || '').trim()))
+      .map((x, i) => ({
+        id: String(x.id || `cc-${Date.now()}-${i}`),
+        icon: String(x.icon || '📜').trim() || '📜',
+        title: String(x.title || 'Norma institucional').trim(),
+        body: String(x.body || '').trim()
+      }));
+  }
+
+  function decodeConductaRow(r) {
+    if (!r) {
+      return {
+        recordId: null,
+        items: normalizeConductaItems(null),
+        updated_by: '',
+        updated_at: ''
+      };
+    }
+    let parsed = null;
+    try {
+      parsed = r.note ? JSON.parse(r.note) : null;
+    } catch (_) {
+      parsed = null;
+    }
+    const rawItems = Array.isArray(parsed) ? parsed : (parsed && Array.isArray(parsed.items) ? parsed.items : null);
+    return {
+      recordId: r.id || null,
+      items: normalizeConductaItems(rawItems),
+      updated_by: String(r.volunteer_name || '').trim(),
+      updated_at: r.created_at || ''
+    };
+  }
+
+  async function getCodigoConducta() {
+    if (isCloudMode()) {
+      try {
+        const rows = await supabaseRequest('/rest/v1/almacen_movements?action=eq.codigo_conducta&select=*&order=created_at.desc&limit=1');
+        if (Array.isArray(rows)) {
+          const r = rows[0] || null;
+          const localMoves = readJSON(KEYS.ALMACEN_MOVES, []).filter((m) => m && m.action !== 'codigo_conducta');
+          if (r) localMoves.push(r);
+          writeJSON(KEYS.ALMACEN_MOVES, localMoves);
+          return decodeConductaRow(r);
+        }
+      } catch (_) {}
+    }
+    const localRows = readJSON(KEYS.ALMACEN_MOVES, [])
+      .filter((m) => m && m.action === 'codigo_conducta')
+      .sort((a, b) => String(b.created_at || '').localeCompare(String(a.created_at || '')));
+    return decodeConductaRow(localRows[0] || null);
+  }
+
+  async function saveCodigoConducta(itemsInput, existingIdInput = '') {
+    if (!isAdmin()) {
+      throw new Error('Solo el Administrador puede editar el Código de Conducta.');
+    }
+    const cleanItems = normalizeConductaItems(Array.isArray(itemsInput) ? itemsInput : []);
+    const u = getCurrentUser();
+    const updatedBy = (u && u.name) ? u.name : 'Administrador';
+    const now = new Date().toISOString();
+    const rowBody = {
+      item_name: 'conducta_v1',
+      unit: 'conducta',
+      action: 'codigo_conducta',
+      qty: cleanItems.length,
+      location: 'Institucional',
+      note: JSON.stringify({ __v: 1, items: cleanItems }),
+      volunteer_name: updatedBy,
+      created_at: now
+    };
+
+    let existingRecordId = String(existingIdInput || '').trim();
+    let savedRow = null;
+
+    if (isCloudMode()) {
+      if (!existingRecordId) {
+        try {
+          const existing = await supabaseRequest('/rest/v1/almacen_movements?action=eq.codigo_conducta&select=id&order=created_at.desc&limit=1');
+          if (Array.isArray(existing) && existing[0] && existing[0].id) {
+            existingRecordId = String(existing[0].id);
+          }
+        } catch (_) {}
+      }
+      const isUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(existingRecordId);
+      if (existingRecordId && isUuid) {
+        const patched = await supabaseRequest(`/rest/v1/almacen_movements?id=eq.${encodeURIComponent(existingRecordId)}`, {
+          method: 'PATCH',
+          headers: { Prefer: 'return=representation' },
+          body: rowBody
+        });
+        if (Array.isArray(patched) && patched[0]) savedRow = patched[0];
+      }
+      if (!savedRow) {
+        const inserted = await supabaseRequest('/rest/v1/almacen_movements', {
+          method: 'POST',
+          headers: { Prefer: 'return=representation' },
+          body: rowBody
+        });
+        savedRow = (Array.isArray(inserted) && inserted[0]) ? inserted[0] : Object.assign({ id: existingRecordId || generateId() }, rowBody);
+      }
+    } else {
+      const localExisting = readJSON(KEYS.ALMACEN_MOVES, []).find((m) => m && m.action === 'codigo_conducta');
+      const localId = existingRecordId || (localExisting && localExisting.id) || generateId();
+      savedRow = Object.assign({ id: localId }, rowBody);
+    }
+
+    const nextMoves = readJSON(KEYS.ALMACEN_MOVES, []).filter((m) => m && m.action !== 'codigo_conducta');
+    nextMoves.push(savedRow);
+    writeJSON(KEYS.ALMACEN_MOVES, nextMoves);
+
+    return {
+      recordId: savedRow.id,
+      items: cleanItems,
+      updated_by: updatedBy,
+      updated_at: savedRow.created_at || now
+    };
+  }
+
   async function recordAlmacenMovement({ item_id, item_name, unit, action, qty, location, note, created_at }) {
     const u = getCurrentUser();
     const move = {
@@ -7429,8 +9413,13 @@ window.RoperiaDB = (() => {
     }
     const moves = readJSON(KEYS.ALMACEN_MOVES, []);
     moves.unshift(move);
-    if (moves.length > 500) moves.length = 500;
-    writeJSON(KEYS.ALMACEN_MOVES, moves);
+    if (moves.length > 500) {
+      const reserved = moves.filter((m) => m && RESERVED_MOVEMENT_ACTIONS.includes(m.action));
+      const normal = moves.filter((m) => !m || !RESERVED_MOVEMENT_ACTIONS.includes(m.action)).slice(0, 500);
+      writeJSON(KEYS.ALMACEN_MOVES, normal.concat(reserved));
+    } else {
+      writeJSON(KEYS.ALMACEN_MOVES, moves);
+    }
     return move;
   }
 
@@ -8146,6 +10135,15 @@ window.RoperiaDB = (() => {
     addAlmacenNota,
     updateAlmacenNota,
     deleteAlmacenNota,
+    listAgendaActivities,
+    saveAgendaActivity,
+    deleteAgendaActivity,
+    DEFAULT_ORGANIGRAMA,
+    getOrganigrama,
+    saveOrganigrama,
+    DEFAULT_CODIGO_CONDUCTA,
+    getCodigoConducta,
+    saveCodigoConducta,
     saveAlmacenItem,
     adjustAlmacenItemQty,
     deleteAlmacenItem,
@@ -9663,6 +11661,169 @@ window.RoperiaPDF = (() => {
     return { mode: 'jspdf', filename };
   }
 
+  function downloadAgendaPDF({ periodLabel, fileSlug, activities, generatedBy }) {
+    const list = Array.isArray(activities) ? activities.slice() : [];
+    list.sort((a, b) => String(a.date || '').localeCompare(String(b.date || '')));
+
+    const catOrder = ['Arte', 'Recreativo', 'Lúdico / Cognitivo', 'Otros'];
+    const summaryMap = new Map();
+    catOrder.forEach((c) => summaryMap.set(c, { count: 0, participants: 0 }));
+    let totalParticipants = 0;
+    list.forEach((act) => {
+      const cat = summaryMap.has(act.category) ? act.category : 'Otros';
+      const entry = summaryMap.get(cat);
+      entry.count += 1;
+      const p = Math.max(0, Number(act.participants) || 0);
+      entry.participants += p;
+      totalParticipants += p;
+    });
+
+    if (!window.jspdf || !window.jspdf.jsPDF) {
+      const root = document.getElementById('print-report-root');
+      if (root) {
+        const rows = list.map((a) => `<tr>
+          <td>${formatDateAR(a.date)}</td>
+          <td class="left"><strong>${escapeHtml(a.category === 'Otros' && a.custom_title ? `${a.custom_title} (Otros)` : a.category)}</strong></td>
+          <td>${Number(a.participants) || 0}</td>
+          <td class="left">${escapeHtml(a.responsible_name || '—')}</td>
+          <td class="left">${escapeHtml(a.report || '—')}</td>
+        </tr>`).join('');
+        root.innerHTML = `
+          <div class="pr-header">
+            <div><div class="pr-title">Obra Bañadores</div><div class="pr-sub">— Salta — · Reporte de Agenda y Actividades</div><div>${escapeHtml(periodLabel || '')}</div></div>
+            <div style="text-align:right;font-size:11px;">Actividades: ${list.length} · Participantes: ${totalParticipants}</div>
+          </div>
+          <table class="pr-table">
+            <thead><tr><th>Fecha</th><th class="left">Actividad</th><th>Part.</th><th class="left">Responsable</th><th class="left">Informe / Nota</th></tr></thead>
+            <tbody>${rows || '<tr><td colspan="5">Sin actividades registradas en este período.</td></tr>'}</tbody>
+          </table>`;
+        window.print();
+      }
+      return { mode: 'print' };
+    }
+
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+    const pageW = doc.internal.pageSize.getWidth();
+    const AGENDA_PURPLE = [109, 40, 217];
+
+    // Encabezado
+    doc.setFillColor(...NAVY);
+    doc.rect(0, 0, pageW, 27, 'F');
+    doc.setFillColor(...AGENDA_PURPLE);
+    doc.rect(0, 27, pageW, 2, 'F');
+
+    doc.setTextColor(255, 255, 255);
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(17);
+    doc.text('OBRA BAÑADORES', 14, 12);
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(9.8);
+    doc.text('— Salta —  ·  Reporte de Agenda de Actividades', 14, 19);
+    doc.setFontSize(8.5);
+    doc.text(`Emitido: ${new Date().toLocaleString('es-AR')}`, pageW - 14, 12, { align: 'right' });
+    doc.text(`Responsable: ${generatedBy || '—'}`, pageW - 14, 19, { align: 'right' });
+
+    // Título y período
+    doc.setTextColor(...NAVY);
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(13);
+    doc.text('Actividades Realizadas y Participación', 14, 37);
+    doc.setTextColor(...AGENDA_PURPLE);
+    doc.setFontSize(9.5);
+    doc.text(periodLabel || 'Período seleccionado', 14, 42.8);
+
+    // KPIs
+    const kpiY = 47;
+    const kpis = [
+      ['Total Actividades', String(list.length), AGENDA_PURPLE],
+      ['Total Participantes', String(totalParticipants), NAVY],
+      ['Promedio por Act.', list.length ? String(Math.round((totalParticipants / list.length) * 10) / 10) : '0', [5, 150, 105]]
+    ];
+    const kpiGap = 4;
+    const kpiW = (pageW - 28 - kpiGap * (kpis.length - 1)) / kpis.length;
+    kpis.forEach(([lbl, val, col], idx) => {
+      const x = 14 + idx * (kpiW + kpiGap);
+      doc.setFillColor(...LIGHT);
+      doc.roundedRect(x, kpiY, kpiW, 15, 2, 2, 'F');
+      doc.setFillColor(...col);
+      doc.rect(x, kpiY, kpiW, 1.6, 'F');
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(7.8);
+      doc.setTextColor(95, 105, 120);
+      doc.text(lbl, x + kpiW / 2, kpiY + 6.2, { align: 'center' });
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(11.5);
+      doc.setTextColor(...col);
+      doc.text(val, x + kpiW / 2, kpiY + 12.2, { align: 'center' });
+    });
+
+    let curY = 69;
+    if (typeof doc.autoTable === 'function') {
+      // Tabla resumen por categoría
+      const sumRows = catOrder.map((c) => {
+        const entry = summaryMap.get(c);
+        return [c, `${entry.count} ${entry.count === 1 ? 'vez' : 'veces'}`, `${entry.participants} personas`];
+      });
+      doc.autoTable({
+        startY: curY,
+        margin: { left: 14, right: 14, bottom: 16 },
+        head: [['Tipo de Actividad', 'Cantidad realizada', 'Total Participantes']],
+        body: sumRows,
+        foot: [['TOTAL PERÍODO', `${list.length} actividades`, `${totalParticipants} personas`]],
+        theme: 'grid',
+        styles: { fontSize: 8.6, cellPadding: 2.6, textColor: TEXT, valign: 'middle' },
+        headStyles: { fillColor: AGENDA_PURPLE, textColor: [255, 255, 255], fontStyle: 'bold' },
+        footStyles: { fillColor: LIGHT, textColor: NAVY, fontStyle: 'bold' },
+        columnStyles: {
+          1: { halign: 'center', cellWidth: 42 },
+          2: { halign: 'center', cellWidth: 46 }
+        }
+      });
+      curY = (doc.lastAutoTable ? doc.lastAutoTable.finalY : curY + 34) + 8;
+
+      // Detalle cronológico
+      const detailRows = list.map((a) => [
+        formatDateAR(a.date),
+        a.category === 'Otros' && a.custom_title ? `${a.custom_title}\n(Otros)` : a.category,
+        String(Number(a.participants) || 0),
+        a.responsible_name || '—',
+        a.report || '—'
+      ]);
+      doc.autoTable({
+        startY: curY,
+        margin: { left: 14, right: 14, bottom: 16 },
+        head: [['Fecha', 'Actividad', 'Part.', 'Responsable', 'Informe / Nota']],
+        body: detailRows.length ? detailRows : [['—', 'Sin actividades registradas en este período', '0', '—', '—']],
+        theme: 'grid',
+        styles: { fontSize: 8, cellPadding: 2.4, textColor: TEXT, valign: 'top', overflow: 'linebreak' },
+        headStyles: { fillColor: NAVY, textColor: [255, 255, 255], fontStyle: 'bold' },
+        columnStyles: {
+          0: { halign: 'center', cellWidth: 21 },
+          1: { cellWidth: 36, fontStyle: 'bold' },
+          2: { halign: 'center', cellWidth: 14, fontStyle: 'bold' },
+          3: { cellWidth: 30 }
+        },
+        didDrawPage: (data) => {
+          const pageCount = doc.internal.getNumberOfPages();
+          doc.setFontSize(8);
+          doc.setTextColor(130, 130, 130);
+          doc.text(
+            `Obra Bañadores — Salta · Reporte de Agenda · Página ${data.pageNumber} de ${pageCount}`,
+            pageW / 2,
+            doc.internal.pageSize.getHeight() - 8,
+            { align: 'center' }
+          );
+        }
+      });
+    }
+
+    const today = new Date().toISOString().slice(0, 10);
+    const filename = `Agenda_ObraBanadores_${fileSlug || today}.pdf`;
+    doc.save(filename);
+    return { mode: 'jspdf', filename };
+  }
+
   return {
     computeSummary,
     getAgeBucket,
@@ -9672,6 +11833,7 @@ window.RoperiaPDF = (() => {
     downloadAllFichasPDF,
     downloadAlmacenPDF,
     downloadInsumosSectionPDF,
+    downloadAgendaPDF,
     openPrintPDF
   };
 })();
@@ -9726,6 +11888,13 @@ window.RoperiaPDF = (() => {
     almacenMovements: [],
     novedades: [],
     almacenNotas: [],
+    agendaActivities: [],
+    organigrama: null,
+    codigoConducta: null,
+    agendaYear: new Date().getFullYear(),
+    agendaMonth: new Date().getMonth(),
+    agendaSelectedDate: todayISO(),
+    remindersShownThisSession: false,
     almacenGeneralExpanded: false,
     stockCardExpanded: {},
     statsListExpanded: {},
@@ -9910,6 +12079,11 @@ window.RoperiaPDF = (() => {
   function setupMobileBackNavigation() {
     try { history.replaceState({ view: 'entregas' }, ''); } catch (_) {}
     window.addEventListener('popstate', () => {
+      const remOv = document.getElementById('welcome-reminders-overlay');
+      if (remOv && !remOv.hidden) {
+        remOv.hidden = true;
+        return;
+      }
       const openModals = getOpenModals();
       if (openModals.length) {
         openModals[openModals.length - 1].hidden = true;
@@ -10032,6 +12206,9 @@ window.RoperiaPDF = (() => {
     if (!user) {
       authScreen.hidden = false;
       appShell.hidden = true;
+      state.remindersShownThisSession = false;
+      const remOv = document.getElementById('welcome-reminders-overlay');
+      if (remOv) remOv.hidden = true;
       document.getElementById('auth-timeout-notice').hidden = !(timedOut || expiredBeforeCheck);
       const lastEmail = DB.getLastLoginEmail();
       if (lastEmail && !document.getElementById('login-email').value) {
@@ -10060,6 +12237,10 @@ window.RoperiaPDF = (() => {
     document.getElementById('btn-open-add-video').hidden = !admin;
     const addPhotoBtn = document.getElementById('btn-open-add-photo-album');
     if (addPhotoBtn) addPhotoBtn.hidden = !admin;
+    const orgAdminAct = document.getElementById('organigrama-admin-actions');
+    if (orgAdminAct) orgAdminAct.hidden = !admin;
+    const addCondBtn = document.getElementById('btn-add-conducta-item');
+    if (addCondBtn) addCondBtn.hidden = !admin;
 
     const cfgRole = document.getElementById('cfg-role-badge');
     cfgRole.textContent = admin ? 'Administrador' : 'Usuario';
@@ -10071,7 +12252,7 @@ window.RoperiaPDF = (() => {
     loadAllData();
   }
 
-  function applyLoadedDataToState({ beneficiaries, allDeliveries, fichas, almacenItems, almacenFreezers, almacenMovements, novedades, almacenNotas }) {
+  function applyLoadedDataToState({ beneficiaries, allDeliveries, fichas, almacenItems, almacenFreezers, almacenMovements, novedades, almacenNotas, agendaActivities, organigrama, codigoConducta }) {
     state.beneficiaries = Array.isArray(beneficiaries) ? beneficiaries : [];
     state.allDeliveries = Array.isArray(allDeliveries) ? allDeliveries : [];
     state.dayDeliveries = state.allDeliveries.filter((d) => d.delivery_date === state.selectedDate);
@@ -10081,6 +12262,9 @@ window.RoperiaPDF = (() => {
     state.almacenMovements = Array.isArray(almacenMovements) ? almacenMovements : [];
     state.novedades = Array.isArray(novedades) ? novedades : [];
     state.almacenNotas = Array.isArray(almacenNotas) ? almacenNotas : [];
+    if (Array.isArray(agendaActivities)) state.agendaActivities = agendaActivities;
+    if (organigrama !== undefined && organigrama !== null) state.organigrama = organigrama;
+    if (codigoConducta !== undefined && codigoConducta !== null) state.codigoConducta = codigoConducta;
     refreshAlmacenBadge();
     refreshNovedadesBadge();
     renderCurrentView();
@@ -10099,7 +12283,20 @@ window.RoperiaPDF = (() => {
 
     // 2. Verificar permisos y traer todas las tablas EN PARALELO
     try {
-      const [permResult, beneficiariesRaw, allDeliveries, almacenItems, almacenFreezers, almacenMovements, novedades, almacenNotas, fichas] = await Promise.all([
+      const [
+        permResult,
+        beneficiariesRaw,
+        allDeliveries,
+        almacenItems,
+        almacenFreezers,
+        almacenMovements,
+        novedades,
+        almacenNotas,
+        fichas,
+        agendaActivities,
+        organigrama,
+        codigoConducta
+      ] = await Promise.all([
         DB.refreshCurrentUserPermissions().catch((err) => ({ __err: err })),
         DB.listBeneficiaries().catch(() => []),
         DB.listDeliveries().catch(() => []),
@@ -10108,7 +12305,10 @@ window.RoperiaPDF = (() => {
         DB.listAlmacenMovements().catch(() => []),
         DB.listRoperiaNovedades().catch(() => []),
         DB.listAlmacenNotas().catch(() => []),
-        DB.listFichas().catch(() => [])
+        DB.listFichas().catch(() => []),
+        typeof DB.listAgendaActivities === 'function' ? DB.listAgendaActivities().catch(() => []) : Promise.resolve([]),
+        typeof DB.getOrganigrama === 'function' ? DB.getOrganigrama().catch(() => null) : Promise.resolve(null),
+        typeof DB.getCodigoConducta === 'function' ? DB.getCodigoConducta().catch(() => null) : Promise.resolve(null)
       ]);
 
       if (permResult && permResult.__err) {
@@ -10128,10 +12328,23 @@ window.RoperiaPDF = (() => {
         } catch (_) {}
       }
 
-      const freshSnap = { beneficiaries, allDeliveries, fichas, almacenItems, almacenFreezers, almacenMovements, novedades, almacenNotas };
-      applyLoadedDataToState(freshSnap);
+      const freshSnap = {
+        beneficiaries,
+        allDeliveries,
+        fichas,
+        almacenItems,
+        almacenFreezers,
+        almacenMovements,
+        novedades,
+        almacenNotas,
+        agendaActivities,
+        organigrama,
+        codigoConducta: codigoConducta && Array.isArray(codigoConducta.items) ? codigoConducta.items : null
+      };
+      applyLoadedDataToState(Object.assign({}, freshSnap, { codigoConducta }));
       if (typeof DB.saveCachedSnapshot === 'function') DB.saveCachedSnapshot(freshSnap);
       if (DB.isAdmin()) refreshAdminNotificationsBadge();
+      maybeShowWelcomeRemindersOverlay();
 
       // 3. Tareas únicas de mantenimiento en segundo plano (sin bloquear la carga inicial)
       if (!_bgMaintenanceRan) {
@@ -11099,10 +13312,10 @@ window.RoperiaPDF = (() => {
       const photoInner = hasPhoto
         ? `<img src="${escapeHtml(ficha.photo_url)}" alt="${escapeHtml(ficha.full_name)}" />`
         : `<span>${escapeHtml(getInitials(ficha.full_name))}</span>`;
-      const zoomBadge = hasPhoto ? `<span class="avatar-zoom-badge" title="Foto cargada">🔍</span>` : '';
+      const zoomBadge = hasPhoto ? `<span class="avatar-zoom-badge" title="Tocar para ver la foto">🔍</span>` : '';
       return `
         <div class="ficha-card ${isComplete ? 'ficha-card--complete' : ''}" data-open-ficha="${ficha.id}" role="button" tabindex="0">
-          <div class="ficha-card-photo" style="position:relative;overflow:visible;">
+          <div class="ficha-card-photo" ${hasPhoto ? `data-zoom-ficha-photo="${ficha.id}" title="Tocar para ampliar foto"` : ''} style="position:relative;overflow:visible;">
             <div style="width:100%;height:100%;border-radius:50%;overflow:hidden;display:flex;align-items:center;justify-content:center;">${photoInner}</div>
             ${zoomBadge}
           </div>
@@ -11114,6 +13327,20 @@ window.RoperiaPDF = (() => {
         </div>`;
     }).join('');
 
+    grid.querySelectorAll('[data-zoom-ficha-photo]').forEach((photoEl) => {
+      photoEl.onclick = (e) => {
+        e.stopPropagation();
+        const fid = photoEl.getAttribute('data-zoom-ficha-photo');
+        const target = state.fichas.find((x) => x.id === fid);
+        if (!target || !target.photo_url) return;
+        const nameEl = document.getElementById('zoom-person-name');
+        const metaEl = document.getElementById('zoom-person-meta');
+        if (nameEl) nameEl.textContent = target.full_name;
+        if (metaEl) metaEl.textContent = `DNI: ${target.dni || 'Sin cargar'} · ${target.gender || ''}${target.age !== '' ? ` · ${target.age} años` : ''}`;
+        document.getElementById('zoom-photo-img').src = target.photo_url;
+        openModal('modal-photo-zoom');
+      };
+    });
     grid.querySelectorAll('[data-open-ficha]').forEach((card) => {
       card.onclick = () => openFichaDetailModal(card.getAttribute('data-open-ficha'));
     });
@@ -11221,6 +13448,17 @@ window.RoperiaPDF = (() => {
 
     const av = document.getElementById('ficha-detail-avatar');
     av.innerHTML = f.photo_url ? `<img src="${escapeHtml(f.photo_url)}" alt="" />` : escapeHtml(getInitials(f.full_name));
+    av.style.cursor = f.photo_url ? 'zoom-in' : 'default';
+    av.title = f.photo_url ? 'Tocar para ampliar foto' : '';
+    av.onclick = () => {
+      if (!f.photo_url) return;
+      const nameEl = document.getElementById('zoom-person-name');
+      const metaEl = document.getElementById('zoom-person-meta');
+      if (nameEl) nameEl.textContent = f.full_name;
+      if (metaEl) metaEl.textContent = `DNI: ${f.dni || 'Sin cargar'} · ${f.gender || ''}${f.age !== '' ? ` · ${f.age} años` : ''}`;
+      document.getElementById('zoom-photo-img').src = f.photo_url;
+      openModal('modal-photo-zoom');
+    };
     document.getElementById('ficha-detail-num').textContent = 'Ficha Personal Confidencial';
     document.getElementById('ficha-detail-name').textContent = f.full_name;
     document.getElementById('ficha-detail-dni').textContent = `DNI: ${f.dni || 'Sin cargar'} · ${f.gender}${f.age !== '' ? ` · ${f.age} años` : ''}`;
@@ -11560,8 +13798,621 @@ window.RoperiaPDF = (() => {
     });
   }
 
+  // =========================================================================
+  // INSTITUCIONAL: AGENDA, CÓDIGO DE CONDUCTA, ORGANIGRAMA Y RECORDATORIOS
+  // =========================================================================
+  const AGENDA_CAT_META = {
+    'Arte': { cls: 'arte', icon: '🎨', color: '#7c3aed' },
+    'Recreativo': { cls: 'recreativo', icon: '🎲', color: '#ea580c' },
+    'Lúdico / Cognitivo': { cls: 'ludico', icon: '🧩', color: '#0284c7' },
+    'Otros': { cls: 'otros', icon: '✨', color: '#059669' }
+  };
+
+  function getAgendaCatMeta(cat) {
+    if (cat === 'Pedagógico' || cat === 'Pedagogico') return AGENDA_CAT_META['Lúdico / Cognitivo'];
+    return AGENDA_CAT_META[cat] || AGENDA_CAT_META['Otros'];
+  }
+
+  function updateActividadCategoryPreview() {
+    const sel = document.getElementById('act-category');
+    const pill = document.getElementById('act-cat-preview-pill');
+    const customWrap = document.getElementById('act-custom-title-wrap');
+    const customInp = document.getElementById('act-custom-title');
+    if (!sel) return;
+    const cat = sel.value || 'Arte';
+    const meta = getAgendaCatMeta(cat);
+    if (pill) {
+      pill.className = `act-cat-preview-pill agenda-cat--${meta.cls}`;
+      pill.textContent = `${meta.icon} ${cat}`;
+    }
+    if (customWrap) {
+      const isOtros = cat === 'Otros';
+      customWrap.hidden = !isOtros;
+      if (customInp) customInp.required = isOtros;
+    }
+  }
+
+  function openActividadModal(dateIso = null, activity = null) {
+    const targetDate = (activity && activity.date) || dateIso || state.agendaSelectedDate || todayISO();
+    const u = DB.getCurrentUser();
+    document.getElementById('modal-actividad-title').textContent = activity ? '✏️ Editar Actividad' : '📅 Cargar Actividad';
+    document.getElementById('modal-actividad-date-label').textContent = formatHumanDate(targetDate);
+    document.getElementById('act-id').value = activity ? activity.id : '';
+    document.getElementById('act-date').value = targetDate;
+    const normCat = activity
+      ? (activity.category === 'Pedagógico' ? 'Lúdico / Cognitivo' : (AGENDA_CAT_META[activity.category] ? activity.category : 'Otros'))
+      : 'Arte';
+    document.getElementById('act-category').value = normCat;
+    document.getElementById('act-custom-title').value = activity ? (activity.custom_title || '') : '';
+    document.getElementById('act-participants').value = activity ? (Number(activity.participants) || 0) : 0;
+    document.getElementById('act-report').value = activity ? (activity.report || '') : '';
+    const respPreview = document.getElementById('act-responsible-preview');
+    if (respPreview) {
+      const respName = (activity && activity.responsible_name) || (u && u.name) || 'Voluntario';
+      respPreview.textContent = `✍️ Quedará registrada a nombre de: ${respName}`;
+    }
+    updateActividadCategoryPreview();
+    openModal('modal-actividad');
+  }
+
+  function renderAgendaView() {
+    const grid = document.getElementById('agenda-days-grid');
+    const monthLbl = document.getElementById('agenda-month-label');
+    if (!grid || !monthLbl) return;
+
+    const year = state.agendaYear || new Date().getFullYear();
+    const month = typeof state.agendaMonth === 'number' ? state.agendaMonth : new Date().getMonth();
+    const today = todayISO();
+    const selected = state.agendaSelectedDate || today;
+
+    const monthDate = new Date(year, month, 1);
+    const labelStr = monthDate.toLocaleDateString('es-AR', { month: 'long', year: 'numeric' });
+    monthLbl.textContent = labelStr.charAt(0).toUpperCase() + labelStr.slice(1);
+
+    // Agrupar actividades por fecha ISO
+    const byDate = new Map();
+    (state.agendaActivities || []).forEach((act) => {
+      if (!act || !act.date) return;
+      if (!byDate.has(act.date)) byDate.set(act.date, []);
+      byDate.get(act.date).push(act);
+    });
+
+    // Construir cuadrícula Lun–Dom (6 filas o las necesarias)
+    const firstDayOfWeek = (monthDate.getDay() + 6) % 7; // 0=Lun .. 6=Dom
+    const daysInMonth = new Date(year, month + 1, 0).getDate();
+    const prevMonthLastDay = new Date(year, month, 0).getDate();
+    const totalCells = Math.ceil((firstDayOfWeek + daysInMonth) / 7) * 7;
+
+    let cellsHtml = '';
+    for (let i = 0; i < totalCells; i++) {
+      let cellDateObj;
+      let isOther = false;
+      if (i < firstDayOfWeek) {
+        cellDateObj = new Date(year, month - 1, prevMonthLastDay - firstDayOfWeek + 1 + i);
+        isOther = true;
+      } else if (i >= firstDayOfWeek + daysInMonth) {
+        cellDateObj = new Date(year, month + 1, i - (firstDayOfWeek + daysInMonth) + 1);
+        isOther = true;
+      } else {
+        cellDateObj = new Date(year, month, i - firstDayOfWeek + 1);
+      }
+      const iso = toISO(cellDateObj);
+      const dayActs = byDate.get(iso) || [];
+      const dotsHtml = dayActs.length
+        ? `<div class="agenda-day-dots">${dayActs.slice(0, 6).map((a) => {
+            const meta = getAgendaCatMeta(a.category);
+            return `<span class="agenda-dot agenda-cat--${meta.cls}" title="${escapeHtml(a.category === 'Otros' && a.custom_title ? a.custom_title : a.category)}"></span>`;
+          }).join('')}</div>`
+        : '';
+      const cls = [
+        'agenda-day-cell',
+        isOther ? 'agenda-day-cell--other' : '',
+        iso === today ? 'agenda-day-cell--today' : '',
+        iso === selected ? 'agenda-day-cell--selected' : ''
+      ].filter(Boolean).join(' ');
+      cellsHtml += `
+        <button type="button" class="${cls}" data-agenda-date="${iso}" aria-pressed="${iso === selected}">
+          <span class="agenda-day-num">${cellDateObj.getDate()}</span>
+          ${dotsHtml}
+        </button>`;
+    }
+    grid.innerHTML = cellsHtml;
+
+    grid.querySelectorAll('[data-agenda-date]').forEach((btn) => {
+      btn.onclick = () => {
+        const clickedDate = btn.getAttribute('data-agenda-date');
+        const wasSelected = state.agendaSelectedDate === clickedDate;
+        state.agendaSelectedDate = clickedDate;
+        const dObj = parseISO(clickedDate);
+        state.agendaYear = dObj.getFullYear();
+        state.agendaMonth = dObj.getMonth();
+        renderAgendaView();
+        // Si toca el mismo día ya seleccionado o un día sin actividades, ofrecer carga directa si vuelve a tocar
+        if (wasSelected) {
+          openActividadModal(clickedDate, null);
+        }
+      };
+    });
+
+    // Panel inferior con tarjetas del día seleccionado
+    const dayTitle = document.getElementById('agenda-selected-day-title');
+    const cardsList = document.getElementById('agenda-cards-list');
+    if (dayTitle) dayTitle.textContent = `📌 ${formatHumanDate(selected)}`;
+    if (!cardsList) return;
+
+    const selActs = byDate.get(selected) || [];
+    if (!selActs.length) {
+      cardsList.innerHTML = `
+        <div class="empty-state" style="padding:18px 14px;border:1.5px dashed var(--ma-border);border-radius:12px;">
+          <p style="margin:0;font-size:0.92rem;">No hay actividades cargadas para este día. Tocá <strong>+ Cargar actividad</strong> para registrar Arte, Recreativo, Lúdico / Cognitivo u Otros.</p>
+        </div>`;
+      return;
+    }
+
+    cardsList.innerHTML = selActs.map((act) => {
+      const meta = getAgendaCatMeta(act.category);
+      const displayTitle = (act.category === 'Otros' && act.custom_title)
+        ? `${act.custom_title} (Otros)`
+        : act.category;
+      const partNum = Math.max(0, Number(act.participants) || 0);
+      return `
+        <article class="agenda-activity-card">
+          <div class="agenda-activity-head agenda-cat--${meta.cls}">
+            <h4 class="agenda-activity-title">${meta.icon} ${escapeHtml(displayTitle)}</h4>
+            <span class="agenda-participants-badge">👥 ${partNum} ${partNum === 1 ? 'persona' : 'personas'}</span>
+          </div>
+          <div class="agenda-activity-body">
+            <div class="agenda-activity-meta">
+              <span>✍️ Cargó: <strong>${escapeHtml(act.responsible_name || 'Voluntario')}</strong></span>
+              <span>📅 ${formatShortAR(act.date)}</span>
+            </div>
+            ${act.report ? `<p class="agenda-activity-report">${escapeHtml(act.report)}</p>` : '<p class="muted-text" style="margin:0;font-size:0.84rem;">Sin informe adicional cargado.</p>'}
+            <div class="agenda-activity-actions">
+              <button type="button" class="btn btn-outline btn-xs" data-edit-actividad="${act.id}">✏️ Editar</button>
+              <button type="button" class="btn btn-danger-outline btn-xs" data-del-actividad="${act.id}">🗑️ Eliminar</button>
+            </div>
+          </div>
+        </article>`;
+    }).join('');
+
+    cardsList.querySelectorAll('[data-edit-actividad]').forEach((btn) => {
+      btn.onclick = () => {
+        const aid = btn.getAttribute('data-edit-actividad');
+        const target = (state.agendaActivities || []).find((x) => x.id === aid);
+        if (target) openActividadModal(target.date, target);
+      };
+    });
+    cardsList.querySelectorAll('[data-del-actividad]').forEach((btn) => {
+      btn.onclick = async () => {
+        if (!confirm('¿Eliminar esta actividad de la Agenda?')) return;
+        try {
+          await DB.deleteAgendaActivity(btn.getAttribute('data-del-actividad'));
+          toast('Actividad eliminada.', 'success');
+          await loadAllData();
+        } catch (err) { toast(err.message); }
+      };
+    });
+  }
+
+  function getConductaItemsList() {
+    if (state.codigoConducta && Array.isArray(state.codigoConducta.items)) return state.codigoConducta.items;
+    if (Array.isArray(state.codigoConducta)) return state.codigoConducta;
+    return Array.isArray(DB.DEFAULT_CODIGO_CONDUCTA) ? DB.DEFAULT_CODIGO_CONDUCTA : [];
+  }
+
+  function openConductaModal(item = null) {
+    if (!DB.isAdmin()) {
+      toast('Solo el Administrador puede editar el Código de Conducta.');
+      return;
+    }
+    document.getElementById('modal-conducta-title').textContent = item ? '✏️ Editar Norma de Conducta' : '📜 Nueva Norma de Conducta';
+    document.getElementById('conducta-item-id').value = item ? item.id : '';
+    document.getElementById('conducta-item-icon').value = item ? (item.icon || '📜') : '🤝';
+    document.getElementById('conducta-item-title').value = item ? (item.title || '') : '';
+    document.getElementById('conducta-item-body').value = item ? (item.body || '') : '';
+    openModal('modal-conducta');
+    setTimeout(() => document.getElementById('conducta-item-title').focus(), 60);
+  }
+
+  function renderConductaView() {
+    const wrap = document.getElementById('conducta-list-wrap');
+    if (!wrap) return;
+    const admin = DB.isAdmin();
+    const items = getConductaItemsList();
+    if (!items.length) {
+      wrap.innerHTML = `<p class="muted-text" style="margin:0;">${admin ? 'Todavía no hay normas cargadas. Tocá "+ Agregar norma" para redactar el Código de Conducta.' : 'Código de Conducta pendiente de carga.'}</p>`;
+      return;
+    }
+    wrap.innerHTML = items.map((item) => `
+      <div class="conducta-card">
+        <div class="conducta-icon">${escapeHtml(item.icon || '📜')}</div>
+        <div class="conducta-body">
+          <div class="conducta-title">${escapeHtml(item.title)}</div>
+          <p class="conducta-text">${escapeHtml(item.body)}</p>
+        </div>
+        ${admin ? `
+          <div class="conducta-card-actions">
+            <button type="button" class="btn btn-outline btn-xs" data-edit-conducta="${escapeHtml(item.id)}" title="Editar norma">✏️</button>
+            <button type="button" class="btn btn-danger-outline btn-xs" data-del-conducta="${escapeHtml(item.id)}" title="Quitar norma">×</button>
+          </div>` : ''}
+      </div>`).join('');
+
+    if (admin) {
+      wrap.querySelectorAll('[data-edit-conducta]').forEach((btn) => {
+        btn.onclick = () => {
+          const cid = btn.getAttribute('data-edit-conducta');
+          const target = items.find((x) => x.id === cid);
+          if (target) openConductaModal(target);
+        };
+      });
+      wrap.querySelectorAll('[data-del-conducta]').forEach((btn) => {
+        btn.onclick = async () => {
+          if (!confirm('¿Quitar esta norma del Código de Conducta?')) return;
+          try {
+            const next = items.filter((x) => x.id !== btn.getAttribute('data-del-conducta'));
+            const recId = state.codigoConducta && state.codigoConducta.recordId ? state.codigoConducta.recordId : '';
+            state.codigoConducta = await DB.saveCodigoConducta(next, recId);
+            toast('Norma eliminada.', 'success');
+            renderConductaView();
+          } catch (err) { toast(err.message); }
+        };
+      });
+    }
+  }
+
+  function getOrganigramaData() {
+    const base = DB.DEFAULT_ORGANIGRAMA || {
+      presidente: { role: 'Presidente de Obra', person: '' },
+      referente: { role: 'Referente de Voluntarios', person: '' },
+      coordinador: { role: 'Coordinador', person: '' },
+      extras: []
+    };
+    const d = state.organigrama && state.organigrama.data ? state.organigrama.data : base;
+    return {
+      presidente: { role: 'Presidente de Obra', person: (d.presidente && d.presidente.person) || '' },
+      referente: { role: 'Referente de Voluntarios', person: (d.referente && d.referente.person) || '' },
+      coordinador: { role: 'Coordinador', person: (d.coordinador && d.coordinador.person) || '' },
+      extras: Array.isArray(d.extras) ? d.extras : []
+    };
+  }
+
+  function renderOrganigramaView() {
+    const wrap = document.getElementById('organigrama-pyramid-wrap');
+    if (!wrap) return;
+    const admin = DB.isAdmin();
+    const org = getOrganigramaData();
+
+    const buildNodeHtml = (key, roleTitle, personName, isExtra = false, extraId = '') => {
+      const bodyHtml = admin
+        ? `<input type="text" class="org-person-input" data-org-field="${escapeHtml(key)}" ${isExtra ? `data-org-extra-id="${escapeHtml(extraId)}"` : ''} value="${escapeHtml(personName)}" placeholder="Escribir nombre y apellido..." />
+           ${isExtra ? `<button type="button" class="btn btn-danger-outline btn-xs" data-del-org-extra="${escapeHtml(extraId)}" style="margin-top:2px;">Quitar cargo</button>` : ''}`
+        : `<div class="org-person-display ${personName ? '' : 'org-person-display--empty'}">${escapeHtml(personName || 'A designar')}</div>`;
+      return `
+        <div class="org-node">
+          <div class="org-node-role-head">${escapeHtml(roleTitle)}</div>
+          <div class="org-node-person-body">${bodyHtml}</div>
+        </div>`;
+    };
+
+    const extrasHtml = org.extras.length
+      ? `<div class="org-connector-stem"></div>
+         <div class="org-extras-grid">
+           ${org.extras.map((ex) => buildNodeHtml(`extra:${ex.id}`, ex.role || 'Cargo', ex.person || '', true, ex.id)).join('')}
+         </div>`
+      : '';
+
+    const updatedInfo = state.organigrama && state.organigrama.updated_by
+      ? `<p class="muted-text" style="text-align:center;font-size:0.78rem;margin:10px 0 0;">Última actualización: ${escapeHtml(state.organigrama.updated_by)}${state.organigrama.updated_at ? ` · ${new Date(state.organigrama.updated_at).toLocaleDateString('es-AR')}` : ''}</p>`
+      : '';
+
+    wrap.innerHTML = `
+      <div class="org-pyramid">
+        ${buildNodeHtml('presidente', 'Presidente de Obra', org.presidente.person)}
+        <div class="org-connector-stem"></div>
+        <div class="org-connector-branch"></div>
+        <div class="org-level-row">
+          ${buildNodeHtml('referente', 'Referente de Voluntarios', org.referente.person)}
+          ${buildNodeHtml('coordinador', 'Coordinador', org.coordinador.person)}
+        </div>
+        ${extrasHtml}
+      </div>
+      ${updatedInfo}`;
+
+    if (admin) {
+      wrap.querySelectorAll('[data-del-org-extra]').forEach((btn) => {
+        btn.onclick = async () => {
+          if (!confirm('¿Quitar este cargo adicional del Organigrama?')) return;
+          const cur = collectOrganigramaFromInputs();
+          cur.extras = cur.extras.filter((x) => x.id !== btn.getAttribute('data-del-org-extra'));
+          try {
+            state.organigrama = await DB.saveOrganigrama({
+              recordId: state.organigrama && state.organigrama.recordId,
+              data: cur
+            });
+            toast('Cargo eliminado del Organigrama.', 'success');
+            renderOrganigramaView();
+          } catch (err) { toast(err.message); }
+        };
+      });
+    }
+  }
+
+  function collectOrganigramaFromInputs() {
+    const org = getOrganigramaData();
+    const wrap = document.getElementById('organigrama-pyramid-wrap');
+    if (!wrap) return org;
+    const pInp = wrap.querySelector('[data-org-field="presidente"]');
+    const rInp = wrap.querySelector('[data-org-field="referente"]');
+    const cInp = wrap.querySelector('[data-org-field="coordinador"]');
+    if (pInp) org.presidente.person = pInp.value.trim();
+    if (rInp) org.referente.person = rInp.value.trim();
+    if (cInp) org.coordinador.person = cInp.value.trim();
+    org.extras = org.extras.map((ex) => {
+      const exInp = wrap.querySelector(`[data-org-extra-id="${CSS.escape(ex.id)}"]`);
+      return Object.assign({}, ex, { person: exInp ? exInp.value.trim() : (ex.person || '') });
+    });
+    return org;
+  }
+
+  function renderStatsAgendaPeriod(fromDate, toDate) {
+    const kpiWrap = document.getElementById('rep-agenda-kpis');
+    const chartWrap = document.getElementById('chart-stats-agenda-period');
+    const monthlyWrap = document.getElementById('agenda-stats-monthly-wrap');
+    const badge = document.getElementById('rep-agenda-badge');
+    if (!chartWrap) return;
+
+    const acts = (state.agendaActivities || []).filter((a) => a && a.date && a.date >= fromDate && a.date <= toDate);
+    const totalActs = acts.length;
+    const totalPart = acts.reduce((s, a) => s + Math.max(0, Number(a.participants) || 0), 0);
+
+    if (badge) badge.textContent = `${totalActs} ${totalActs === 1 ? 'actividad' : 'actividades'} · ${totalPart} pers.`;
+
+    if (kpiWrap) {
+      kpiWrap.innerHTML = `
+        <div class="padron-stat-box padron-stat-box--total">
+          <strong>${totalActs}</strong>
+          <span>Actividades realizadas</span>
+        </div>
+        <div class="padron-stat-box padron-stat-box--h">
+          <strong>${totalPart}</strong>
+          <span>Participantes totales</span>
+        </div>`;
+    }
+
+    if (!totalActs) {
+      chartWrap.innerHTML = '<p class="muted-text" style="margin:4px 0;">Todavía no hay actividades registradas en la Agenda para este período.</p>';
+      if (monthlyWrap) monthlyWrap.innerHTML = '';
+      return;
+    }
+
+    const catOrder = ['Arte', 'Recreativo', 'Lúdico / Cognitivo', 'Otros'];
+    const catTotals = new Map();
+    catOrder.forEach((c) => catTotals.set(c, { count: 0, participants: 0 }));
+    acts.forEach((a) => {
+      const key = catTotals.has(a.category) ? a.category : 'Otros';
+      const entry = catTotals.get(key);
+      entry.count += 1;
+      entry.participants += Math.max(0, Number(a.participants) || 0);
+    });
+
+    const maxCount = Math.max(1, ...Array.from(catTotals.values()).map((x) => x.count));
+    chartWrap.innerHTML = catOrder.map((cat) => {
+      const entry = catTotals.get(cat);
+      const meta = getAgendaCatMeta(cat);
+      const pct = entry.count > 0 ? Math.max(8, Math.round((entry.count / maxCount) * 100)) : 0;
+      return `
+        <div class="hbar-row hbar-row--almacen">
+          <div class="hbar-label"><span>${meta.icon} ${escapeHtml(cat)}</span></div>
+          <div class="hbar-track"><div class="hbar-fill" style="width:${pct}%;background:${meta.color};"></div></div>
+          <div class="hbar-val">${entry.count} ${entry.count === 1 ? 'vez' : 'veces'} · ${entry.participants} pers.</div>
+        </div>`;
+    }).join('');
+
+    // Desglose por mes (Enero, Febrero, Marzo, etc.)
+    if (monthlyWrap) {
+      const byMonth = new Map();
+      acts.forEach((a) => {
+        const ym = String(a.date || '').slice(0, 7);
+        if (!ym) return;
+        if (!byMonth.has(ym)) byMonth.set(ym, new Map());
+        const mMap = byMonth.get(ym);
+        const cat = catTotals.has(a.category) ? a.category : 'Otros';
+        if (!mMap.has(cat)) mMap.set(cat, { count: 0, participants: 0 });
+        const st = mMap.get(cat);
+        st.count += 1;
+        st.participants += Math.max(0, Number(a.participants) || 0);
+      });
+
+      const sortedMonths = Array.from(byMonth.keys()).sort();
+      monthlyWrap.innerHTML = sortedMonths.map((ym) => {
+        const dObj = parseISO(`${ym}-01`);
+        const mTitle = dObj.toLocaleDateString('es-AR', { month: 'long', year: 'numeric' });
+        const mMap = byMonth.get(ym);
+        const rows = Array.from(mMap.entries()).map(([cat, st]) => {
+          const meta = getAgendaCatMeta(cat);
+          return `
+            <div class="agenda-stats-summary-row">
+              <span class="agenda-stats-cat-badge agenda-cat--${meta.cls}">${meta.icon} ${escapeHtml(cat)}</span>
+              <span>Se realizó <strong>${st.count} ${st.count === 1 ? 'vez' : 'veces'}</strong> · Participaron <strong>${st.participants}</strong> personas</span>
+            </div>`;
+        }).join('');
+        return `
+          <div class="agenda-stats-month-block">
+            <h4 class="agenda-stats-month-title">🗓️ ${escapeHtml(mTitle)}</h4>
+            ${rows}
+          </div>`;
+      }).join('');
+    }
+  }
+
+  function buildActiveRemindersData() {
+    const today = todayISO();
+    const weekAhead = shiftDate(today, 7);
+
+    // 1. Ropería: novedades activas
+    const roperiaItems = (state.novedades || []).map((n) => ({
+      kind: 'novedad',
+      id: n.id,
+      text: n.text,
+      meta: `📅 ${n.date ? formatShortAR(n.date) : ''} · ✍️ ${n.author || 'Voluntario'}`
+    }));
+
+    // 2. Insumos: notas activas + alertas automáticas de toallones sin lavar o productos vencidos
+    const insumosItems = (state.almacenNotas || []).map((n) => ({
+      kind: 'almacen_nota',
+      id: n.id,
+      text: `[${n.section || 'Insumos'}] ${n.text}`,
+      meta: `📅 ${n.date ? formatShortAR(n.date) : ''} · ✍️ ${n.author || 'Voluntario'}`
+    }));
+    const toalRec = (state.almacenFreezers || []).find((f) => f.id === 'lavado-toallones');
+    const toalSt = toalRec && DB.decodeToallonesPayload ? DB.decodeToallonesPayload(toalRec.note) : null;
+    if (toalSt && toalSt.sin_lavar > 0) {
+      insumosItems.push({
+        kind: 'info',
+        id: 'auto-toal',
+        text: `Hay ${toalSt.sin_lavar} ${toalSt.sin_lavar === 1 ? 'toallón' : 'toallones'} pendientes sin lavar.`,
+        meta: '🧺 Lavado de Toallones'
+      });
+    }
+    const expiredCount = (state.almacenItems || []).filter((it) => {
+      if (!it || !it.expiry_date || it.section === 'merienda' || (Number(it.quantity) || 0) <= 0) return false;
+      return it.expiry_date < today;
+    }).length;
+    if (expiredCount > 0) {
+      insumosItems.push({
+        kind: 'info',
+        id: 'auto-exp',
+        text: `Hay ${expiredCount} ${expiredCount === 1 ? 'producto vencido' : 'productos vencidos'} en Almacén General para revisar.`,
+        meta: '⚠️ Control de vencimientos'
+      });
+    }
+
+    // 3. Agenda: actividades de hoy y próximos 7 días
+    const agendaItems = (state.agendaActivities || [])
+      .filter((a) => a && a.date && a.date >= today && a.date <= weekAhead)
+      .sort((a, b) => String(a.date).localeCompare(String(b.date)))
+      .map((a) => {
+        const meta = getAgendaCatMeta(a.category);
+        const title = a.category === 'Otros' && a.custom_title ? `${a.custom_title} (Otros)` : a.category;
+        return {
+          kind: 'agenda',
+          id: a.id,
+          text: `${meta.icon} ${title}${a.report ? ` — ${a.report}` : ''}`,
+          meta: `📅 ${a.date === today ? 'HOY' : formatShortAR(a.date)} · 👥 ${Number(a.participants) || 0} pers. · ✍️ ${a.responsible_name || 'Voluntario'}`
+        };
+      });
+
+    const total = roperiaItems.length + insumosItems.length + agendaItems.length;
+    return { roperiaItems, insumosItems, agendaItems, total };
+  }
+
+  function renderWelcomeRemindersOverlay(forceOpen = false) {
+    const overlay = document.getElementById('welcome-reminders-overlay');
+    const wrap = document.getElementById('reminders-cards-wrap');
+    const sub = document.getElementById('reminders-hero-sub');
+    if (!overlay || !wrap) return;
+
+    const { roperiaItems, insumosItems, agendaItems, total } = buildActiveRemindersData();
+
+    if (total === 0 && !forceOpen) {
+      overlay.hidden = true;
+      return;
+    }
+
+    if (sub) {
+      sub.textContent = total > 0
+        ? `Tenés ${total} ${total === 1 ? 'pendiente activo' : 'pendientes activos'} para revisar`
+        : '¡Todo al día! No hay recordatorios pendientes.';
+    }
+
+    const renderSectionCard = (areaClass, icon, title, viewTarget, items) => {
+      if (!items.length) return '';
+      const rows = items.map((it) => {
+        const doneBtn = (it.kind === 'novedad' || it.kind === 'almacen_nota')
+          ? `<button type="button" class="btn-reminder-done" data-resolve-kind="${it.kind}" data-resolve-id="${escapeHtml(it.id)}">✓ Resuelto</button>`
+          : '';
+        return `
+          <div class="reminder-item-row">
+            <div class="reminder-item-main">
+              <div>${escapeHtml(it.text)}</div>
+              <div class="reminder-item-meta">${escapeHtml(it.meta)}</div>
+            </div>
+            ${doneBtn}
+          </div>`;
+      }).join('');
+      return `
+        <div class="reminder-area-card ${areaClass}">
+          <div class="reminder-area-head">
+            <h3 class="reminder-area-title">${icon} ${title} (${items.length})</h3>
+            <button type="button" class="reminder-jump-btn" data-reminder-jump="${viewTarget}">Ir a ${title} →</button>
+          </div>
+          ${rows}
+        </div>`;
+    };
+
+    const cardsHtml = [
+      renderSectionCard('reminder-area-card--roperia', '👕', 'Ropería', 'entregas', roperiaItems),
+      renderSectionCard('reminder-area-card--insumos', '📦', 'Insumos', 'almacen', insumosItems),
+      renderSectionCard('reminder-area-card--agenda', '📅', 'Agenda', 'manual', agendaItems)
+    ].filter(Boolean).join('');
+
+    wrap.innerHTML = cardsHtml || `
+      <div class="reminder-area-card">
+        <div class="reminder-area-head">
+          <h3 class="reminder-area-title">✅ Sin pendientes activos</h3>
+        </div>
+        <p style="margin:4px 0 0;font-size:0.96rem;">No hay notas ni recordatorios pendientes en Ropería, Insumos o Agenda.</p>
+      </div>`;
+
+    wrap.querySelectorAll('[data-reminder-jump]').forEach((btn) => {
+      btn.onclick = () => {
+        overlay.hidden = true;
+        switchView(btn.getAttribute('data-reminder-jump'));
+      };
+    });
+    wrap.querySelectorAll('[data-resolve-id]').forEach((btn) => {
+      btn.onclick = async () => {
+        const kind = btn.getAttribute('data-resolve-kind');
+        const rid = btn.getAttribute('data-resolve-id');
+        try {
+          if (kind === 'novedad') {
+            await DB.deleteRoperiaNovedad(rid);
+            state.novedades = (state.novedades || []).filter((x) => x.id !== rid);
+          } else if (kind === 'almacen_nota') {
+            await DB.deleteAlmacenNota(rid);
+            state.almacenNotas = (state.almacenNotas || []).filter((x) => x.id !== rid);
+          }
+          refreshNovedadesBadge();
+          refreshAlmacenBadge();
+          toast('Recordatorio completado y eliminado.', 'success');
+          const nextData = buildActiveRemindersData();
+          if (nextData.total === 0) {
+            overlay.hidden = true;
+          } else {
+            renderWelcomeRemindersOverlay(true);
+          }
+        } catch (err) { toast(err.message); }
+      };
+    });
+
+    overlay.hidden = false;
+  }
+
+  function maybeShowWelcomeRemindersOverlay() {
+    if (state.remindersShownThisSession) return;
+    if (!DB.getCurrentUser()) return;
+    const { total } = buildActiveRemindersData();
+    state.remindersShownThisSession = true;
+    if (total > 0) {
+      renderWelcomeRemindersOverlay(false);
+    }
+  }
+
   async function renderManualView() {
     const admin = DB.isAdmin();
+    renderAgendaView();
+    renderConductaView();
+    renderOrganigramaView();
     const emptyEl = document.getElementById('manual-empty-state');
     const loadedEl = document.getElementById('manual-loaded-wrap');
     const delBtn = document.getElementById('btn-delete-manual');
@@ -11776,6 +14627,7 @@ window.RoperiaPDF = (() => {
     renderAgeBarChart(stats);
     renderAnnualBarChart(q.year);
     renderStatsAlmacenPeriod(q.fromDate, q.toDate);
+    renderStatsAgendaPeriod(q.fromDate, q.toDate);
 
     const tbody = document.getElementById('report-table-body');
     if (!deliveries.length) {
@@ -12242,7 +15094,8 @@ window.RoperiaPDF = (() => {
       general: 'Almacén General',
       limpieza_perfumeria: 'Limpieza y Perfumería',
       bandejas: 'Bandeja de comida (Buscadores)',
-      toallones: 'Lavado de Toallones'
+      toallones: 'Lavado de Toallones',
+      agenda: 'Agenda de Actividades'
     };
     const today = todayISO();
     const secDate = sectionKey === 'merienda'
@@ -12255,10 +15108,20 @@ window.RoperiaPDF = (() => {
             ? (state.limpiezaDate || today)
             : (sectionKey === 'bandejas'
               ? (state.bandejasDate || today)
-              : (sectionKey === 'toallones' ? (state.toallonesDate || today) : today)))));
+              : (sectionKey === 'toallones'
+                ? (state.toallonesDate || today)
+                : (sectionKey === 'agenda' ? (state.agendaSelectedDate || today) : today))))));
     document.getElementById('insumos-pdf-section-key').value = sectionKey;
     document.getElementById('modal-insumos-pdf-title').textContent = `📄 Reporte PDF — ${titles[sectionKey] || 'Insumos'}`;
+    const subEl = document.getElementById('modal-insumos-pdf-sub');
+    if (subEl) {
+      subEl.textContent = sectionKey === 'agenda'
+        ? 'Elegí el período de actividades y participación que querés descargar'
+        : 'Elegí el período de consumo que querés descargar';
+    }
     document.getElementById('insumos-pdf-day').value = secDate;
+    const weekEl = document.getElementById('insumos-pdf-week');
+    if (weekEl) weekEl.value = secDate;
     document.getElementById('insumos-pdf-month').value = secDate.slice(0, 7);
     const curY = Number(secDate.slice(0, 4)) || new Date().getFullYear();
     const yearSel = document.getElementById('insumos-pdf-year');
@@ -12271,6 +15134,8 @@ window.RoperiaPDF = (() => {
     if (modeSel) {
       modeSel.value = 'month';
       document.getElementById('insumos-pdf-day-wrap').hidden = true;
+      const weekWrap = document.getElementById('insumos-pdf-week-wrap');
+      if (weekWrap) weekWrap.hidden = true;
       document.getElementById('insumos-pdf-month-wrap').hidden = false;
       document.getElementById('insumos-pdf-year-wrap').hidden = true;
     }
@@ -12280,6 +15145,25 @@ window.RoperiaPDF = (() => {
   function exportInsumosSectionPDF(sectionKey, useStatsPeriod = false, customQuery = null) {
     try {
       const user = DB.getCurrentUser();
+      if (sectionKey === 'agenda') {
+        const q = customQuery || (useStatsPeriod ? getActiveReportQuery() : {
+          fromDate: '2000-01-01',
+          toDate: '2099-12-31',
+          periodLabel: 'Todas las actividades',
+          fileSlug: todayISO()
+        });
+        const filteredActs = (state.agendaActivities || []).filter(
+          (a) => a && a.date && a.date >= q.fromDate && a.date <= q.toDate
+        );
+        const res = PDF.downloadAgendaPDF({
+          periodLabel: q.periodLabel,
+          fileSlug: q.fileSlug,
+          activities: filteredActs,
+          generatedBy: user ? user.name : ''
+        });
+        if (res && res.mode === 'jspdf') toast(`PDF Agenda descargado: ${res.filename}`, 'success');
+        return;
+      }
       const merDateSel = state.meriendaDate || todayISO();
       const q = customQuery || (useStatsPeriod ? getActiveReportQuery() : (sectionKey === 'merienda' ? {
         fromDate: merDateSel,
@@ -13566,25 +16450,29 @@ window.RoperiaPDF = (() => {
     if (!person) return;
     document.getElementById('modal-history-title').textContent = person.full_name;
     const body = document.getElementById('modal-history-body');
-    const deliveries = state.allDeliveries.filter((d) => d.beneficiary_id === beneficiaryId);
+    const deliveries = state.allDeliveries
+      .filter((d) => d.beneficiary_id === beneficiaryId)
+      .slice()
+      .sort((a, b) => String(b.delivery_date || '').localeCompare(String(a.delivery_date || '')));
 
     if (!deliveries.length) {
-      body.innerHTML = '<div class="empty-state"><p>Esta persona todavía no tiene registros cargados.</p></div>';
+      body.innerHTML = '<div class="empty-state"><p style="font-size:1rem;">Esta persona todavía no tiene registros cargados.</p></div>';
     } else {
       body.innerHTML = `<div class="history-list">${deliveries.map((d) => {
+        const totalGarments = GARMENTS.reduce((sum, g) => sum + (Number(d[g.key]) || 0), 0);
         const chips = GARMENTS.filter((g) => (d[g.key] || 0) > 0)
           .map((g) => {
-            const sz = d.sizes_delivered && d.sizes_delivered[g.key] ? ` (${d.sizes_delivered[g.key]})` : '';
-            return `<span class="mini-garment-chip" style="background:${g.softBg};color:${g.color};">${g.svg} ${g.label}${sz}: ${d[g.key]}</span>`;
+            const sz = d.sizes_delivered && d.sizes_delivered[g.key] ? ` · Talle ${d.sizes_delivered[g.key]}` : '';
+            return `<span class="history-garment-pill" style="background:${g.softBg};color:${g.color};border-color:${g.color}33;">${g.svg} ${g.label}${sz}: <strong>${d[g.key]}</strong></span>`;
           }).join('');
         return `
           <div class="history-item">
             <div class="history-item-head">
-              <span>${formatShortAR(d.delivery_date)}</span>
-              <span>Cargó: ${escapeHtml(d.volunteer_name || '—')}</span>
+              <span>📅 ${formatHumanDate(d.delivery_date)}</span>
+              <span class="history-item-total-pill">${totalGarments} ${totalGarments === 1 ? 'prenda' : 'prendas'}</span>
             </div>
-            <div class="person-delivered-mini">${chips || '<span class="mini-garment-chip">Sin entrega de prendas</span>'}</div>
-            ${d.notes ? `<p class="muted-text" style="margin-top:6px;">Observación: ${escapeHtml(d.notes)}</p>` : ''}
+            <div class="history-item-chips">${chips || '<span class="history-garment-pill">Asistencia sin entrega de prendas</span>'}</div>
+            <div class="history-item-meta">✍️ Cargó: <strong>${escapeHtml(d.volunteer_name || '—')}</strong>${d.notes ? `<br/>📝 Observación: ${escapeHtml(d.notes)}` : ''}</div>
           </div>`;
       }).join('')}</div>`;
     }
@@ -13697,6 +16585,13 @@ window.RoperiaPDF = (() => {
       }
     });
     document.getElementById('menu-item-admin').onclick = () => switchView('admin');
+    const menuRem = document.getElementById('menu-item-reminders');
+    if (menuRem) {
+      menuRem.onclick = () => {
+        closeTopDropdown();
+        renderWelcomeRemindersOverlay(true);
+      };
+    }
     document.getElementById('btn-open-admin-from-alert').onclick = () => switchView('admin');
     document.getElementById('menu-item-config').onclick = () => switchView('config');
     document.getElementById('menu-item-dark').onclick = () => {
@@ -14008,6 +16903,8 @@ window.RoperiaPDF = (() => {
       pdfModeSel.addEventListener('change', () => {
         const v = pdfModeSel.value;
         document.getElementById('insumos-pdf-day-wrap').hidden = v !== 'day';
+        const weekWrap = document.getElementById('insumos-pdf-week-wrap');
+        if (weekWrap) weekWrap.hidden = v !== 'week';
         document.getElementById('insumos-pdf-month-wrap').hidden = v !== 'month';
         document.getElementById('insumos-pdf-year-wrap').hidden = v !== 'year';
       });
@@ -14022,6 +16919,10 @@ window.RoperiaPDF = (() => {
         if (mode === 'day') {
           const d = document.getElementById('insumos-pdf-day').value || todayISO();
           customQ = { fromDate: d, toDate: d, periodLabel: `Día: ${formatHumanDate(d)}`, fileSlug: `dia_${d}` };
+        } else if (mode === 'week') {
+          const wd = (document.getElementById('insumos-pdf-week') && document.getElementById('insumos-pdf-week').value) || todayISO();
+          const { from, to } = getWeekBounds(wd);
+          customQ = { fromDate: from, toDate: to, periodLabel: `Semana: ${formatShortAR(from)} al ${formatShortAR(to)}`, fileSlug: `semana_${from}` };
         } else if (mode === 'month') {
           const ym = document.getElementById('insumos-pdf-month').value || todayISO().slice(0, 7);
           const { from, to } = getMonthBounds(ym);
@@ -14075,8 +16976,149 @@ window.RoperiaPDF = (() => {
     document.querySelectorAll('[data-stats-pdf]').forEach((btn) => {
       btn.onclick = () => exportInsumosSectionPDF(btn.getAttribute('data-stats-pdf'), true);
     });
+    const btnStatsAgendaPdf = document.getElementById('btn-stats-pdf-agenda');
+    if (btnStatsAgendaPdf) btnStatsAgendaPdf.onclick = () => exportInsumosSectionPDF('agenda', true);
     const btnStatsRopPdf = document.getElementById('btn-stats-pdf-roperia');
     if (btnStatsRopPdf) btnStatsRopPdf.onclick = exportCurrentReportPDF;
+
+    // Institucional: Agenda, Código de Conducta, Organigrama y Recordatorios
+    const btnAgendaPrev = document.getElementById('btn-agenda-prev-month');
+    if (btnAgendaPrev) {
+      btnAgendaPrev.onclick = () => {
+        if (state.agendaMonth === 0) { state.agendaMonth = 11; state.agendaYear -= 1; }
+        else { state.agendaMonth -= 1; }
+        renderAgendaView();
+      };
+    }
+    const btnAgendaNext = document.getElementById('btn-agenda-next-month');
+    if (btnAgendaNext) {
+      btnAgendaNext.onclick = () => {
+        if (state.agendaMonth === 11) { state.agendaMonth = 0; state.agendaYear += 1; }
+        else { state.agendaMonth += 1; }
+        renderAgendaView();
+      };
+    }
+    const btnAgendaToday = document.getElementById('btn-agenda-today');
+    if (btnAgendaToday) {
+      btnAgendaToday.onclick = () => {
+        const now = new Date();
+        state.agendaYear = now.getFullYear();
+        state.agendaMonth = now.getMonth();
+        state.agendaSelectedDate = todayISO();
+        renderAgendaView();
+      };
+    }
+    const btnAgendaAddTop = document.getElementById('btn-agenda-add-top');
+    if (btnAgendaAddTop) btnAgendaAddTop.onclick = () => openActividadModal(state.agendaSelectedDate, null);
+    const btnAgendaAddDay = document.getElementById('btn-agenda-add-day');
+    if (btnAgendaAddDay) btnAgendaAddDay.onclick = () => openActividadModal(state.agendaSelectedDate, null);
+    const btnAgendaPdf = document.getElementById('btn-agenda-pdf');
+    if (btnAgendaPdf) btnAgendaPdf.onclick = () => openInsumosPdfPeriodModal('agenda');
+
+    const actCatSel = document.getElementById('act-category');
+    if (actCatSel) actCatSel.addEventListener('change', updateActividadCategoryPreview);
+    const actDateInp = document.getElementById('act-date');
+    if (actDateInp) {
+      actDateInp.addEventListener('change', () => {
+        if (actDateInp.value) {
+          document.getElementById('modal-actividad-date-label').textContent = formatHumanDate(actDateInp.value);
+        }
+      });
+    }
+    const actForm = document.getElementById('actividad-form');
+    if (actForm) {
+      actForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        try {
+          const payload = {
+            id: document.getElementById('act-id').value || '',
+            date: document.getElementById('act-date').value,
+            category: document.getElementById('act-category').value,
+            custom_title: document.getElementById('act-custom-title').value,
+            participants: Number(document.getElementById('act-participants').value) || 0,
+            report: document.getElementById('act-report').value
+          };
+          const saved = await DB.saveAgendaActivity(payload);
+          if (saved && saved.date) {
+            state.agendaSelectedDate = saved.date;
+            const dObj = parseISO(saved.date);
+            state.agendaYear = dObj.getFullYear();
+            state.agendaMonth = dObj.getMonth();
+          }
+          closeModal('modal-actividad');
+          toast('Actividad guardada en la Agenda.', 'success');
+          await loadAllData();
+        } catch (err) { toast(err.message); }
+      });
+    }
+
+    const btnAddConducta = document.getElementById('btn-add-conducta-item');
+    if (btnAddConducta) btnAddConducta.onclick = () => openConductaModal(null);
+    const conductaForm = document.getElementById('conducta-form');
+    if (conductaForm) {
+      conductaForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        try {
+          const editId = document.getElementById('conducta-item-id').value.trim();
+          const icon = document.getElementById('conducta-item-icon').value || '📜';
+          const title = document.getElementById('conducta-item-title').value.trim();
+          const body = document.getElementById('conducta-item-body').value.trim();
+          if (!title || !body) { toast('Completá título y descripción.'); return; }
+          const items = getConductaItemsList().slice();
+          if (editId) {
+            const idx = items.findIndex((x) => x.id === editId);
+            if (idx >= 0) items[idx] = { id: editId, icon, title, body };
+            else items.push({ id: editId, icon, title, body });
+          } else {
+            items.push({ id: `cc-${Date.now()}`, icon, title, body });
+          }
+          const recId = state.codigoConducta && state.codigoConducta.recordId ? state.codigoConducta.recordId : '';
+          state.codigoConducta = await DB.saveCodigoConducta(items, recId);
+          closeModal('modal-conducta');
+          toast('Código de Conducta actualizado.', 'success');
+          renderConductaView();
+        } catch (err) { toast(err.message); }
+      });
+    }
+
+    const btnAddOrgExtra = document.getElementById('btn-add-org-extra');
+    if (btnAddOrgExtra) {
+      btnAddOrgExtra.onclick = async () => {
+        if (!DB.isAdmin()) return;
+        const roleName = prompt('Nombre del nuevo cargo a agregar al Organigrama (ej. Tesorero, Secretaria, Referente de Ropería):');
+        if (!roleName || !roleName.trim()) return;
+        const cur = collectOrganigramaFromInputs();
+        cur.extras.push({ id: `org-${Date.now()}`, role: roleName.trim(), person: '' });
+        try {
+          state.organigrama = await DB.saveOrganigrama({
+            recordId: state.organigrama && state.organigrama.recordId,
+            data: cur
+          });
+          toast('Cargo agregado al Organigrama.', 'success');
+          renderOrganigramaView();
+        } catch (err) { toast(err.message); }
+      };
+    }
+    const btnSaveOrg = document.getElementById('btn-save-organigrama');
+    if (btnSaveOrg) {
+      btnSaveOrg.onclick = async () => {
+        if (!DB.isAdmin()) return;
+        try {
+          const cur = collectOrganigramaFromInputs();
+          state.organigrama = await DB.saveOrganigrama({
+            recordId: state.organigrama && state.organigrama.recordId,
+            data: cur
+          });
+          toast('Organigrama guardado correctamente.', 'success');
+          renderOrganigramaView();
+        } catch (err) { toast(err.message); }
+      };
+    }
+
+    const btnCloseRem = document.getElementById('btn-close-reminders-overlay');
+    if (btnCloseRem) btnCloseRem.onclick = () => { document.getElementById('welcome-reminders-overlay').hidden = true; };
+    const btnEnterRem = document.getElementById('btn-enter-from-reminders');
+    if (btnEnterRem) btnEnterRem.onclick = () => { document.getElementById('welcome-reminders-overlay').hidden = true; };
 
     const merDateInput = document.getElementById('merienda-date');
     if (merDateInput) {
