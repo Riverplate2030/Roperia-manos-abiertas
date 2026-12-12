@@ -11,12 +11,12 @@
 
   <title>Obra Bañadores</title>
 
-  <link rel="manifest" href="/manifest.webmanifest?v=26" />
-  <link rel="shortcut icon" href="/favicon.ico?v=26" />
-  <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png?v=26" />
-  <link rel="icon" type="image/png" sizes="512x512" href="/icons/icon-512.png?v=26" />
-  <link rel="icon" type="image/svg+xml" href="/icons/icon.svg?v=26" />
-  <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png?v=26" />
+  <link rel="manifest" href="/manifest.webmanifest?v=27" />
+  <link rel="shortcut icon" href="/favicon.ico?v=27" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png?v=27" />
+  <link rel="icon" type="image/png" sizes="512x512" href="/icons/icon-512.png?v=27" />
+  <link rel="icon" type="image/svg+xml" href="/icons/icon.svg?v=27" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png?v=27" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -300,7 +300,7 @@ h1, h2, h3, h4 {
 
 /* Encabezado 100% azul con texto blanco centrado horizontalmente */
 .topbar {
-  position: sticky; top: 0; z-index: 25;
+  position: sticky; top: 0; z-index: 32;
   background: var(--ma-navy); color: #fff;
   box-shadow: 0 3px 12px rgba(22, 34, 78, 0.18);
 }
@@ -414,47 +414,45 @@ h1, h2, h3, h4 {
 .summary-kicker-lg { font-size: 1.02rem; font-weight: 700; letter-spacing: 0.06em; color: #ffffff; }
 .summary-date-text { font-size: 0.94rem; font-weight: 500; color: rgba(255,255,255,0.9); margin-top: 2px; }
 .summary-stats-strip {
-  display: flex; align-items: center; justify-content: center; gap: 24px; flex-wrap: wrap;
-  background: rgba(255, 255, 255, 0.12); border-radius: 10px; padding: 9px 14px; margin-bottom: 12px;
-}
-.summary-stats-strip {
-  display: flex; align-items: center; gap: 18px; flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 12px;
 }
 .summary-stat-block {
-  display: grid;
-  grid-template-columns: 36px minmax(32px, auto) auto;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 12px;
+  padding: 10px 8px;
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  column-gap: 8px;
+  justify-content: center;
+  text-align: center;
+  gap: 4px;
 }
 .summary-stat-val-row {
-  display: contents;
-}
-.summary-stat-icon {
-  width: 36px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  opacity: 0.92;
+  gap: 8px;
+}
+.summary-stat-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.95;
   color: #ffffff;
   flex-shrink: 0;
 }
-.summary-num-xl { font-size: 2.15rem; font-weight: 700; color: #fff; line-height: 1; text-align: center; }
-.summary-stat-block > span { font-size: 0.95rem; color: rgba(255,255,255,0.94); font-weight: 500; line-height: 1.2; }
-.summary-stat-divider { width: 1px; height: 28px; background: rgba(255,255,255,0.24); }
-@media (max-width: 560px) {
-  .summary-stats-strip {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 10px;
-  }
-  .summary-stat-divider {
-    display: none;
-  }
-  .summary-stat-block {
-    grid-template-columns: 36px 42px 1fr;
-    width: 100%;
-  }
+.summary-num-xl { font-size: 2rem; font-weight: 800; color: #fff; line-height: 1; text-align: center; text-shadow: 0 1px 3px rgba(0,0,0,0.2); }
+.summary-stat-block > span { font-size: 0.84rem; color: rgba(255,255,255,0.95); font-weight: 600; line-height: 1.2; text-transform: capitalize; }
+.summary-stat-divider { display: none; }
+@media (max-width: 420px) {
+  .summary-stats-strip { gap: 8px; }
+  .summary-stat-block { padding: 9px 6px; }
+  .summary-num-xl { font-size: 1.75rem; }
+  .summary-stat-block > span { font-size: 0.78rem; }
 }
 .summary-bottom-action { margin-top: 14px; display: flex; justify-content: center; }
 .btn-pdf-full { width: 100%; max-width: 340px; }
@@ -835,7 +833,15 @@ h1, h2, h3, h4 {
 .ficha-gate-card form { text-align: left; margin-top: 14px; }
 
 .ficha-stats-strip {
-  display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;
+  position: sticky;
+  top: var(--topbar-h, 68px);
+  z-index: 20;
+  background: var(--ma-bg);
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
+  margin: 0 -12px 12px;
+  padding: 6px 12px 8px;
+  border-bottom: 1px solid var(--ma-border);
+  box-shadow: 0 4px 10px rgba(15, 23, 42, 0.06);
 }
 .ficha-stat-pill {
   background: var(--ma-surface); border: 1px solid var(--ma-border); border-radius: 10px;
@@ -1345,19 +1351,39 @@ h1, h2, h3, h4 {
 .people-table tbody tr.row-delivered td:first-child {
   box-shadow: inset 4px 0 0 #2D8F6F;
 }
+.padron-sticky-header {
+  position: sticky;
+  top: var(--topbar-h, 68px);
+  z-index: 20;
+  background: var(--ma-bg);
+  margin: 0 -12px 12px;
+  padding: 6px 12px 8px;
+  border-bottom: 1px solid var(--ma-border);
+  box-shadow: 0 4px 10px rgba(15, 23, 42, 0.06);
+}
+.padron-sticky-header .padron-new-banner {
+  margin-bottom: 8px;
+}
+.padron-sticky-header .padron-stats-grid {
+  margin-bottom: 0;
+}
 .padron-stats-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 10px;
+  gap: 8px;
   margin-bottom: 14px;
 }
 .padron-stat-card {
   background: var(--ma-surface);
-  border: 1px solid var(--ma-border);
+  border: 1.5px solid var(--ma-border);
   border-radius: 12px;
-  padding: 12px 14px;
+  padding: 10px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
   text-align: center;
-  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
 }
 .padron-stat-card--total {
   border-color: var(--ma-navy);
@@ -1365,9 +1391,9 @@ h1, h2, h3, h4 {
 }
 .padron-stat-num {
   display: block;
-  font-size: 1.75rem;
+  font-size: 1.9rem;
   font-weight: 800;
-  line-height: 1.1;
+  line-height: 1.05;
   color: var(--ma-heading);
 }
 .padron-stat-card--total .padron-stat-num { color: var(--ma-navy); }
@@ -1376,14 +1402,17 @@ h1, h2, h3, h4 {
 .padron-stat-card--o .padron-stat-num { color: #2D8F6F; }
 .padron-stat-lbl {
   display: block;
-  font-size: 0.82rem;
-  font-weight: 600;
+  font-size: 0.86rem;
+  font-weight: 700;
   color: var(--ma-muted);
-  margin-top: 4px;
+  margin-top: 3px;
+  line-height: 1.15;
 }
 @media (max-width: 600px) {
-  .padron-stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .padron-stat-num { font-size: 1.5rem; }
+  .padron-stats-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+  .padron-stat-card { padding: 8px 4px; }
+  .padron-stat-num { font-size: 1.55rem; }
+  .padron-stat-lbl { font-size: 0.76rem; }
 }
 
 .ficha-card--complete {
@@ -1777,10 +1806,10 @@ h1, h2, h3, h4 {
     padding: 8px 4px !important;
   }
   .padron-stat-num {
-    font-size: 1.25rem !important;
+    font-size: 1.55rem !important;
   }
   .padron-stat-lbl {
-    font-size: 0.68rem !important;
+    font-size: 0.76rem !important;
   }
 }
 .new-person-badge {
@@ -1930,11 +1959,15 @@ h1, h2, h3, h4 {
   background: linear-gradient(135deg, #5b21b6 0%, #7c3aed 100%);
 }
 .insumos-section-card {
-  scroll-margin-top: 74px;
+  scroll-margin-top: calc(var(--topbar-h, 68px) + 126px);
 }
 
-/* Slider horizontal estilo catálogo (PedidosYa) para accesos rápidos de Insumos */
+/* Slider horizontal estilo catálogo (PedidosYa) FIJO al hacer scroll en Insumos */
 .insumos-quick-nav {
+  position: sticky;
+  top: var(--topbar-h, 68px);
+  z-index: 20;
+  background: var(--ma-bg);
   display: flex;
   flex-direction: row;
   gap: 10px;
@@ -1942,8 +1975,10 @@ h1, h2, h3, h4 {
   overflow-y: visible;
   scroll-snap-type: x mandatory;
   -webkit-overflow-scrolling: touch;
-  padding: 8px 2px 10px;
-  margin-bottom: 12px;
+  margin: 0 -12px 12px;
+  padding: 8px 12px 10px;
+  border-bottom: 1px solid var(--ma-border);
+  box-shadow: 0 4px 10px rgba(15, 23, 42, 0.06);
   scrollbar-width: none;
 }
 .insumos-quick-nav::-webkit-scrollbar {
@@ -2506,10 +2541,20 @@ h1, h2, h3, h4 {
 }
 
 .inst-quick-nav {
+  position: sticky;
+  top: var(--topbar-h, 68px);
+  z-index: 20;
+  background: var(--ma-bg);
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 8px;
-  margin-bottom: 14px;
+  margin: 0 -12px 14px;
+  padding: 8px 12px 10px;
+  border-bottom: 1px solid var(--ma-border);
+  box-shadow: 0 4px 10px rgba(15, 23, 42, 0.06);
+}
+#view-manual [id^="sec-inst-"] {
+  scroll-margin-top: calc(var(--topbar-h, 68px) + 114px) !important;
 }
 @media (max-width: 640px) {
   .inst-quick-nav {
@@ -3328,12 +3373,14 @@ h1, h2, h3, h4 {
   box-shadow: var(--ma-shadow);
 }
 
-/* 5. Full-Screen Blue Welcome Reminders Overlay (#welcome-reminders-overlay) */
+/* 5. Full-Screen Blue Frosted-Glass Welcome Reminders Overlay (#welcome-reminders-overlay) */
 .reminders-overlay {
   position: fixed;
   inset: 0;
   z-index: 120;
-  background: linear-gradient(155deg, #141d46 0%, #243370 55%, #192454 100%);
+  background: linear-gradient(155deg, rgba(20, 29, 70, 0.72) 0%, rgba(36, 51, 112, 0.64) 55%, rgba(25, 36, 84, 0.74) 100%);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   color: #ffffff;
   overflow-y: auto;
   padding: 20px 16px 32px;
@@ -3559,43 +3606,31 @@ h1, h2, h3, h4 {
   margin: 0;
 }
 .conducta-fixed-sheet {
-  border-radius: 12px;
+  border-radius: 10px;
   background: var(--ma-surface-soft);
-  border: 1.5px solid var(--ma-border);
-  border-top: 4px solid var(--ma-navy);
-  padding: 6px 12px;
+  border: 1px solid var(--ma-border);
+  padding: 8px 10px;
   display: flex;
   flex-direction: column;
-}
-[data-theme="dark"] .conducta-fixed-sheet {
-  border-top-color: #6082d8;
+  gap: 2px;
 }
 .conducta-fixed-row {
   display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  padding: 9px 2px;
-  border-bottom: 1px solid var(--ma-border);
-}
-.conducta-fixed-row:last-child {
+  align-items: center;
+  gap: 7px;
+  padding: 2px 2px;
   border-bottom: none;
 }
 .conducta-num {
-  width: 26px;
-  height: 26px;
-  border-radius: 50%;
-  background: var(--ma-navy);
-  color: #ffffff;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 0.8rem;
+  min-width: 22px;
+  color: var(--ma-navy);
+  font-size: 0.88rem;
   font-weight: 800;
+  text-align: right;
   flex-shrink: 0;
-  margin-top: 2px;
 }
 [data-theme="dark"] .conducta-num {
-  background: #3d5299;
+  color: #9db6f5;
 }
 .conducta-body {
   flex: 1;
@@ -3603,30 +3638,32 @@ h1, h2, h3, h4 {
 }
 .conducta-inline-input {
   width: 100%;
-  border: 1px solid var(--ma-border);
-  border-radius: 8px;
-  padding: 7px 10px;
-  background: var(--ma-surface);
+  border: none;
+  border-bottom: 1px dashed transparent;
+  border-radius: 4px;
+  padding: 2px 5px;
+  background: transparent;
   color: var(--ma-heading);
-  font-size: 0.92rem;
+  font-size: 0.88rem;
   font-weight: 500;
-  line-height: 1.38;
-  resize: vertical;
-  min-height: 40px;
+  line-height: 1.22;
+}
+.conducta-inline-input:hover {
+  border-bottom-color: var(--ma-border);
 }
 .conducta-inline-input:focus {
   outline: none;
-  border-color: var(--ma-navy);
-  box-shadow: 0 0 0 2px rgba(39, 53, 118, 0.16);
+  border-bottom-color: var(--ma-navy);
+  background: var(--ma-surface);
 }
 .conducta-text {
-  font-size: 0.94rem;
+  font-size: 0.9rem;
   font-weight: 500;
   color: var(--ma-heading);
-  line-height: 1.42;
+  line-height: 1.28;
   white-space: pre-wrap;
   word-break: break-word;
-  margin: 2px 0 0;
+  margin: 0;
 }
 .stats-section-bar--agenda {
   background: linear-gradient(135deg, #5b21b6 0%, #7c3aed 100%);
@@ -3973,27 +4010,29 @@ h1, h2, h3, h4 {
             </div>
           </div>
 
-          <div class="padron-new-banner" aria-label="Total de personas nuevas">
-            <span class="padron-new-banner-lbl">🆕 Total de personas nuevas</span>
-            <strong id="padron-stat-new" class="padron-new-banner-num">0</strong>
-          </div>
+          <div class="padron-sticky-header">
+            <div class="padron-new-banner" aria-label="Total de personas nuevas">
+              <span class="padron-new-banner-lbl">🆕 Total de personas nuevas</span>
+              <strong id="padron-stat-new" class="padron-new-banner-num">0</strong>
+            </div>
 
-          <div class="padron-stats-grid" aria-label="Resumen del Padrón">
-            <div class="padron-stat-card padron-stat-card--total">
-              <strong id="padron-stat-total" class="padron-stat-num">0</strong>
-              <span class="padron-stat-lbl">Total en Padrón</span>
-            </div>
-            <div class="padron-stat-card padron-stat-card--h">
-              <strong id="padron-stat-h" class="padron-stat-num">0</strong>
-              <span class="padron-stat-lbl">Hombres</span>
-            </div>
-            <div class="padron-stat-card padron-stat-card--m">
-              <strong id="padron-stat-m" class="padron-stat-num">0</strong>
-              <span class="padron-stat-lbl">Mujeres</span>
-            </div>
-            <div class="padron-stat-card padron-stat-card--o">
-              <strong id="padron-stat-o" class="padron-stat-num">0</strong>
-              <span class="padron-stat-lbl">Otros</span>
+            <div class="padron-stats-grid" aria-label="Resumen del Padrón">
+              <div class="padron-stat-card padron-stat-card--total">
+                <strong id="padron-stat-total" class="padron-stat-num">0</strong>
+                <span class="padron-stat-lbl">Total de personas</span>
+              </div>
+              <div class="padron-stat-card padron-stat-card--h">
+                <strong id="padron-stat-h" class="padron-stat-num">0</strong>
+                <span class="padron-stat-lbl">Hombres</span>
+              </div>
+              <div class="padron-stat-card padron-stat-card--m">
+                <strong id="padron-stat-m" class="padron-stat-num">0</strong>
+                <span class="padron-stat-lbl">Mujeres</span>
+              </div>
+              <div class="padron-stat-card padron-stat-card--o">
+                <strong id="padron-stat-o" class="padron-stat-num">0</strong>
+                <span class="padron-stat-lbl">Otros</span>
+              </div>
             </div>
           </div>
 
@@ -4345,21 +4384,21 @@ h1, h2, h3, h4 {
             </button>
             <button type="button" class="insumos-quick-btn insumos-quick-btn--general" data-jump-sec="sec-insumos-general" data-jump-sec-key="general">
               <span class="insumos-card-art" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+                <svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h3"/><path d="M6.5 3v3l-2 2.5V20a1 1 0 0 0 1 1h4a1 1 0 0 0 1-1V8.5l-2-2.5V3"/><line x1="4.5" y1="13" x2="10.5" y2="13"/><rect x="13.5" y="10" width="7" height="11" rx="1.2"/><ellipse cx="17" cy="10" rx="3.5" ry="1.2"/><line x1="13.5" y1="15" x2="20.5" y2="15"/></svg>
               </span>
               <span class="insumos-card-label">Alm. Gral.</span>
               <span id="quick-badge-general" class="quick-notif-dot" hidden>0</span>
             </button>
             <button type="button" class="insumos-quick-btn insumos-quick-btn--limpieza" data-jump-sec="sec-insumos-limpieza" data-jump-sec-key="limpieza_perfumeria">
               <span class="insumos-card-art" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2h4"/><path d="M12 2v4"/><path d="M8 6h8l2 4v10a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V10Z"/><path d="M9 14h6"/><path d="M12 11v6"/></svg>
+                <svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="2.5" x2="7" y2="14"/><path d="M4 14h6l1.2 7H2.8L4 14Z"/><line x1="5.5" y1="18" x2="5.2" y2="21"/><line x1="8.5" y1="18" x2="8.8" y2="21"/><path d="M15 4h3.5"/><path d="M15.5 4v2.5l-2 2.5V20a1 1 0 0 0 1 1h5a1 1 0 0 0 1-1v-9.5a2 2 0 0 0-1-1.7l-1-1.3V4"/><path d="M18 9h2.2v3.5H18"/></svg>
               </span>
               <span class="insumos-card-label">Limpieza</span>
               <span id="quick-badge-limpieza" class="quick-notif-dot" hidden>0</span>
             </button>
             <button type="button" class="insumos-quick-btn insumos-quick-btn--bandejas" data-jump-sec="sec-insumos-bandejas" data-jump-sec-key="bandejas">
               <span class="insumos-card-art" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14h18"/><path d="M5 14a7 7 0 0 1 14 0"/><path d="M2 18h20"/><path d="M12 5v2"/></svg>
+                <svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v7a2.5 2.5 0 0 0 5 0V3"/><line x1="8.5" y1="3" x2="8.5" y2="21"/><path d="M17.5 3v18"/><path d="M17.5 3c2.2 1.2 2.8 4 2.8 7.5a2 2 0 0 1-2 2h-.8"/></svg>
               </span>
               <span class="insumos-card-label">Bandejas</span>
               <span id="quick-badge-bandejas" class="quick-notif-dot" hidden>0</span>
@@ -12523,6 +12562,7 @@ window.RoperiaPDF = (() => {
       authScreen.hidden = false;
       appShell.hidden = true;
       state.remindersShownThisSession = false;
+      try { sessionStorage.removeItem('obra_reminders_shown_v1'); } catch (_) {}
       const remOv = document.getElementById('welcome-reminders-overlay');
       if (remOv) remOv.hidden = true;
       document.getElementById('auth-timeout-notice').hidden = !(timedOut || expiredBeforeCheck);
@@ -14338,23 +14378,23 @@ window.RoperiaPDF = (() => {
         <div class="conducta-fixed-sheet">
           ${items.map((item, idx) => `
             <div class="conducta-fixed-row">
-              <div class="conducta-num">${idx + 1}</div>
+              <span class="conducta-num">${idx + 1}.</span>
               <div class="conducta-body">
-                <textarea class="conducta-inline-input" data-conducta-slot="${idx}" rows="2" placeholder="Escribí la norma ${idx + 1}...">${escapeHtml(item.body)}</textarea>
+                <input type="text" class="conducta-inline-input" data-conducta-slot="${idx}" value="${escapeHtml(item.body)}" placeholder="Escribir norma ${idx + 1}..." />
               </div>
             </div>`).join('')}
         </div>`;
     } else {
       const filled = items.map((item, idx) => ({ num: idx + 1, text: item.body })).filter((x) => x.text);
       if (!filled.length) {
-        wrap.innerHTML = '<div class="conducta-fixed-sheet"><p class="muted-text" style="margin:10px 4px;text-align:center;">Código de Conducta pendiente de carga.</p></div>';
+        wrap.innerHTML = '<div class="conducta-fixed-sheet"><p class="muted-text" style="margin:6px 4px;text-align:center;">Código de Conducta pendiente de carga.</p></div>';
         return;
       }
       wrap.innerHTML = `
         <div class="conducta-fixed-sheet">
           ${filled.map((item) => `
             <div class="conducta-fixed-row">
-              <div class="conducta-num">${item.num}</div>
+              <span class="conducta-num">${item.num}.</span>
               <div class="conducta-body">
                 <p class="conducta-text">${escapeHtml(item.text)}</p>
               </div>
@@ -14764,9 +14804,16 @@ window.RoperiaPDF = (() => {
 
   function maybeShowWelcomeRemindersOverlay() {
     if (state.remindersShownThisSession) return;
+    try {
+      if (sessionStorage.getItem('obra_reminders_shown_v1') === '1') {
+        state.remindersShownThisSession = true;
+        return;
+      }
+    } catch (_) {}
     if (!DB.getCurrentUser()) return;
     const { total } = buildActiveRemindersData();
     state.remindersShownThisSession = true;
+    try { sessionStorage.setItem('obra_reminders_shown_v1', '1'); } catch (_) {}
     if (total > 0) {
       renderWelcomeRemindersOverlay(false);
     }
@@ -17986,6 +18033,13 @@ window.RoperiaPDF = (() => {
     });
   }
 
+  function syncTopbarHeightVar() {
+    const tb = document.querySelector('.topbar');
+    if (tb && tb.offsetHeight > 30) {
+      document.documentElement.style.setProperty('--topbar-h', `${tb.offsetHeight}px`);
+    }
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
     applyThemeUI(DB.getTheme());
     injectIcons();
@@ -17995,6 +18049,8 @@ window.RoperiaPDF = (() => {
     setupMobileBackNavigation();
     startInactivityWatcher();
     renderAuthOrApp();
+    syncTopbarHeightVar();
+    window.addEventListener('resize', syncTopbarHeightVar);
   });
 })();
 
