@@ -11,12 +11,12 @@
 
   <title>Obra Bañadores</title>
 
-  <link rel="manifest" href="/manifest.webmanifest?v=29" />
-  <link rel="shortcut icon" href="/favicon.ico?v=29" />
-  <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png?v=29" />
-  <link rel="icon" type="image/png" sizes="512x512" href="/icons/icon-512.png?v=29" />
-  <link rel="icon" type="image/svg+xml" href="/icons/icon.svg?v=29" />
-  <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png?v=29" />
+  <link rel="manifest" href="/manifest.webmanifest?v=30" />
+  <link rel="shortcut icon" href="/favicon.ico?v=30" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png?v=30" />
+  <link rel="icon" type="image/png" sizes="512x512" href="/icons/icon-512.png?v=30" />
+  <link rel="icon" type="image/svg+xml" href="/icons/icon.svg?v=30" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png?v=30" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -3725,6 +3725,14 @@ h1, h2, h3, h4 {
 .stats-section-bar--agenda {
   background: linear-gradient(135deg, #5b21b6 0%, #7c3aed 100%);
 }
+.agenda-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.agenda-kpi-grid .padron-stat-card {
+  padding: 12px 10px;
+}
 .stats-card--accent-agenda {
   border-top: 4px solid #7c3aed !important;
 }
@@ -3779,27 +3787,33 @@ h1, h2, h3, h4 {
       <div class="auth-brand">
         <h1 class="auth-title">Obra Bañadores</h1>
         <p class="auth-location">— Salta —</p>
-        <div style="display:flex;align-items:flex-end;justify-content:center;gap:4px;margin-top:8px;" aria-hidden="true">
-          <svg width="46" height="48" viewBox="0 0 46 48" fill="none" style="flex-shrink:0;filter:drop-shadow(0 2px 5px rgba(0,0,0,0.16));">
-            <polygon points="23,2 25.1,6.8 30.3,7.2 26.3,10.6 27.5,15.6 23,12.8 18.5,15.6 19.7,10.6 15.7,7.2 20.9,6.8" fill="#fbbf24" stroke="#d97706" stroke-width="0.8" stroke-linejoin="round"/>
-            <path d="M23 11.5L13.5 22.5h19L23 11.5z" fill="#16a34a"/>
-            <path d="M23 18.5L10.5 31h25L23 18.5z" fill="#15803d"/>
-            <path d="M23 26L7.5 40h31L23 26z" fill="#166534"/>
-            <rect x="20" y="40" width="6" height="6.5" rx="1.2" fill="#92400e"/>
-            <circle cx="19.5" cy="21" r="1.8" fill="#ef4444"/>
-            <circle cx="26.5" cy="26" r="1.8" fill="#fbbf24"/>
-            <circle cx="17" cy="32.5" r="2" fill="#38bdf8"/>
-            <circle cx="28" cy="35" r="2" fill="#ef4444"/>
-            <circle cx="22.5" cy="29.5" r="1.6" fill="#ffffff"/>
-            <circle cx="14.5" cy="37.5" r="1.6" fill="#fbbf24"/>
-          </svg>
-          <svg width="24" height="24" viewBox="0 0 28 28" fill="none" style="flex-shrink:0;margin-bottom:1px;filter:drop-shadow(0 2px 4px rgba(0,0,0,0.15));">
-            <rect x="4" y="12" width="20" height="14" rx="2.2" fill="#dc2626"/>
-            <rect x="2.5" y="8.5" width="23" height="4.5" rx="1.5" fill="#ef4444"/>
-            <rect x="12.2" y="8.5" width="3.6" height="17.5" fill="#fbbf24"/>
-            <rect x="4" y="17.2" width="20" height="3.2" fill="#fbbf24"/>
-            <path d="M14 8.5C11.2 8.5 8.5 6.8 9.2 4.8C9.8 3.1 12.2 3.8 14 8.5Z" fill="#fbbf24" stroke="#d97706" stroke-width="0.6"/>
-            <path d="M14 8.5C16.8 8.5 19.5 6.8 18.8 4.8C18.2 3.1 15.8 3.8 14 8.5Z" fill="#fbbf24" stroke="#d97706" stroke-width="0.6"/>
+        <div style="display:flex;align-items:flex-end;justify-content:center;margin-top:8px;" aria-hidden="true">
+          <svg width="70" height="50" viewBox="0 0 70 50" fill="none" style="flex-shrink:0;filter:drop-shadow(0 2px 5px rgba(0,0,0,0.16));">
+            <!-- Árbol de Navidad -->
+            <polygon points="21,2 23.1,6.8 28.3,7.2 24.3,10.6 25.5,15.6 21,12.8 16.5,15.6 17.7,10.6 13.7,7.2 18.9,6.8" fill="#fbbf24" stroke="#d97706" stroke-width="0.8" stroke-linejoin="round"/>
+            <path d="M21 11.5L11.5 22.5h19L21 11.5z" fill="#16a34a"/>
+            <path d="M21 18.5L8.5 31h25L21 18.5z" fill="#15803d"/>
+            <path d="M21 26L5.5 40.5h31L21 26z" fill="#166534"/>
+            <rect x="18" y="40.5" width="6" height="7" rx="1.2" fill="#92400e"/>
+            <circle cx="17.5" cy="21" r="1.8" fill="#ef4444"/>
+            <circle cx="24.5" cy="26" r="1.8" fill="#fbbf24"/>
+            <circle cx="15" cy="32.5" r="2" fill="#38bdf8"/>
+            <circle cx="26" cy="35" r="2" fill="#ef4444"/>
+            <circle cx="20.5" cy="29.5" r="1.6" fill="#ffffff"/>
+            <circle cx="12.5" cy="37.5" r="1.6" fill="#fbbf24"/>
+            <!-- Caja de regalo grande pegada al árbol -->
+            <rect x="30.5" y="34" width="20" height="13.5" rx="2" fill="#dc2626"/>
+            <rect x="29.2" y="31" width="22.6" height="4" rx="1.4" fill="#ef4444"/>
+            <rect x="38.8" y="31" width="3.4" height="16.5" fill="#fbbf24"/>
+            <rect x="30.5" y="39.2" width="20" height="2.8" fill="#fbbf24"/>
+            <path d="M40.5 31C37.8 31 35.4 29.4 36.2 27.6C36.8 26.1 39 26.8 40.5 31Z" fill="#fbbf24" stroke="#d97706" stroke-width="0.6"/>
+            <path d="M40.5 31C43.2 31 45.6 29.4 44.8 27.6C44.2 26.1 42 26.8 40.5 31Z" fill="#fbbf24" stroke="#d97706" stroke-width="0.6"/>
+            <!-- Cajita más chiquita al lado de la caja grande -->
+            <rect x="52" y="38.5" width="13" height="9" rx="1.6" fill="#2563eb"/>
+            <rect x="51" y="36.2" width="15" height="3" rx="1.1" fill="#3b82f6"/>
+            <rect x="57.2" y="36.2" width="2.6" height="11.3" fill="#fbbf24"/>
+            <path d="M58.5 36.2C56.4 36.2 54.6 35 55.2 33.6C55.7 32.5 57.3 33 58.5 36.2Z" fill="#fbbf24" stroke="#d97706" stroke-width="0.55"/>
+            <path d="M58.5 36.2C60.6 36.2 62.4 35 61.8 33.6C61.3 32.5 59.7 33 58.5 36.2Z" fill="#fbbf24" stroke="#d97706" stroke-width="0.55"/>
           </svg>
         </div>
       </div>
@@ -4678,7 +4692,6 @@ h1, h2, h3, h4 {
           <div class="view-header">
             <div class="inst-title-group">
               <h2>Institucional</h2>
-              <p class="inst-subtitle">(Agenda, organigrama, manual, código de conducta, fotos y videos)</p>
             </div>
           </div>
 
@@ -5083,7 +5096,7 @@ h1, h2, h3, h4 {
               <button type="button" class="btn btn-accent btn-xs" data-stats-pdf="agenda">📄 PDF Agenda</button>
             </div>
             <p class="muted-text" style="margin:0 0 10px;font-size:0.82rem;">Cantidad de veces que se realizó cada actividad y total de participantes en el período seleccionado (con desglose mensual).</p>
-            <div id="rep-agenda-kpis" class="padron-stats-grid" style="margin-bottom:12px;"></div>
+            <div id="rep-agenda-kpis" class="agenda-kpi-grid" style="margin-bottom:12px;"></div>
             <div id="chart-stats-agenda-period" class="hbar-chart"></div>
             <div id="agenda-stats-monthly-wrap"></div>
           </div>
@@ -14649,13 +14662,13 @@ window.RoperiaPDF = (() => {
 
     if (kpiWrap) {
       kpiWrap.innerHTML = `
-        <div class="padron-stat-box padron-stat-box--total">
-          <strong>${totalActs}</strong>
-          <span>Actividades realizadas</span>
+        <div class="padron-stat-card padron-stat-card--total">
+          <strong class="padron-stat-num">${totalActs}</strong>
+          <span class="padron-stat-lbl">Actividades realizadas</span>
         </div>
-        <div class="padron-stat-box padron-stat-box--h">
-          <strong>${totalPart}</strong>
-          <span>Participantes totales</span>
+        <div class="padron-stat-card padron-stat-card--h">
+          <strong class="padron-stat-num">${totalPart}</strong>
+          <span class="padron-stat-lbl">Participantes totales</span>
         </div>`;
     }
 
