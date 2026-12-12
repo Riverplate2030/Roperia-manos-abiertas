@@ -3785,6 +3785,7 @@ h1, h2, h3, h4 {
   <section id="auth-screen" class="auth-screen" aria-label="Ingreso">
     <div class="auth-card">
       <div class="auth-brand">
+        <p style="margin:0 0 2px;font-size:0.86rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--ma-muted);">Bienvenido</p>
         <h1 class="auth-title">Obra Bañadores</h1>
         <p class="auth-location">— Salta —</p>
         <div style="display:flex;align-items:flex-end;justify-content:center;margin-top:8px;" aria-hidden="true">
@@ -4846,23 +4847,42 @@ h1, h2, h3, h4 {
         <!-- VISTA 5: ESTADÍSTICAS (ÚLTIMA A LA DERECHA · EXCLUSIVO ROPA)     -->
         <!-- ================================================================ -->
         <section id="view-estadisticas" class="view" hidden>
-          <div class="view-header">
-            <h2>Estadísticas</h2>
+          <div class="stats-sticky-header">
+            <div class="stats-sticky-header-row">
+              <h2>Estadísticas</h2>
+              <details id="stats-jump-dropdown" class="stats-jump-dropdown">
+                <summary class="btn btn-primary btn-sm stats-jump-trigger">📊 Ir a sección ▾</summary>
+                <div class="stats-jump-menu">
+                  <div class="stats-jump-group-title">👕 ROPERÍA</div>
+                  <button type="button" class="stats-jump-item" data-stats-jump="sec-stats-roperia">Resumen general de Ropería</button>
+                  <button type="button" class="stats-jump-item" data-stats-jump="sec-stats-gender">Clasificación por Género</button>
+                  <button type="button" class="stats-jump-item" data-stats-jump="sec-stats-ages">Personas por Rango de Edades</button>
+                  <button type="button" class="stats-jump-item" data-stats-jump="sec-stats-donut">Distribución por Prenda (%)</button>
+                  <button type="button" class="stats-jump-item" data-stats-jump="sec-stats-hbar">Prendas por Tipo</button>
+                  <button type="button" class="stats-jump-item" data-stats-jump="sec-stats-annual">Evolución Mensual y Anual</button>
+                  <div class="stats-jump-group-title">📦 INSUMOS</div>
+                  <button type="button" class="stats-jump-item" data-stats-jump="sec-stats-merienda">☕ Merienda</button>
+                  <button type="button" class="stats-jump-item" data-stats-jump="sec-stats-frio">❄️ Freezer y Heladera</button>
+                  <button type="button" class="stats-jump-item" data-stats-jump="sec-stats-general">🥫 Almacén General</button>
+                  <button type="button" class="stats-jump-item" data-stats-jump="sec-stats-limpieza">🧴 Limpieza y Perfumería</button>
+                  <button type="button" class="stats-jump-item" data-stats-jump="sec-stats-bandejas">🍱 Bandeja de comida</button>
+                  <button type="button" class="stats-jump-item" data-stats-jump="sec-stats-toallones">🧺 Lavado de Toallones</button>
+                  <div class="stats-jump-group-title">📅 AGENDA</div>
+                  <button type="button" class="stats-jump-item" data-stats-jump="sec-stats-agenda">Actividades y Participación</button>
+                </div>
+              </details>
+            </div>
           </div>
 
           <div class="card report-controls-card">
             <div class="report-top-bar">
-              <div class="period-tabs" role="tablist">
-                <button type="button" class="period-tab active" data-period="day">Hoy / Día</button>
-                <button type="button" class="period-tab" data-period="week">Semana</button>
+              <div class="period-tabs period-tabs--oneline" role="tablist">
+                <button type="button" class="period-tab active" data-period="day">Día</button>
+                <button type="button" class="period-tab" data-period="week">Sem.</button>
                 <button type="button" class="period-tab" data-period="month">Mes</button>
                 <button type="button" class="period-tab" data-period="year">Año</button>
                 <button type="button" class="period-tab" data-period="range">Personalizado</button>
               </div>
-              <button type="button" id="btn-export-report-pdf" class="btn btn-accent">
-                <span data-ui-icon="pdf"></span>
-                <span>Exportar a PDF</span>
-              </button>
             </div>
 
             <div class="period-inputs-row">
@@ -4894,9 +4914,15 @@ h1, h2, h3, h4 {
               </div>
               <p id="report-period-summary" class="report-period-label"></p>
             </div>
+            <div style="margin-top:10px;">
+              <button type="button" id="btn-export-report-pdf" class="btn btn-accent btn-block btn-sm">
+                <span data-ui-icon="pdf"></span>
+                <span>Exportar a PDF</span>
+              </button>
+            </div>
           </div>
 
-          <div class="stats-section-bar stats-section-bar--roperia">
+          <div id="sec-stats-roperia" class="stats-section-bar stats-section-bar--roperia">
             <div style="display:flex;align-items:center;gap:8px;">
               <span>👕</span>
               <span>ROPERÍA — Estadísticas de prendas y personas</span>
@@ -4925,28 +4951,28 @@ h1, h2, h3, h4 {
           </div>
 
           <div class="charts-grid">
-            <div class="card chart-card">
+            <div id="sec-stats-gender" class="card chart-card">
               <h3 class="card-title">Clasificación por Género</h3>
               <div id="chart-gender-wrap" class="donut-layout"></div>
             </div>
-            <div class="card chart-card">
+            <div id="sec-stats-ages" class="card chart-card">
               <h3 class="card-title">Personas por Rango de Edades (+18)</h3>
               <div id="chart-age-wrap" class="hbar-chart"></div>
             </div>
           </div>
 
           <div class="charts-grid">
-            <div class="card chart-card">
+            <div id="sec-stats-donut" class="card chart-card">
               <h3 class="card-title">Distribución por Prenda (%)</h3>
               <div id="chart-donut-wrap" class="donut-layout"></div>
             </div>
-            <div class="card chart-card">
+            <div id="sec-stats-hbar" class="card chart-card">
               <h3 class="card-title">Prendas por Tipo</h3>
               <div id="chart-hbar-wrap" class="hbar-chart"></div>
             </div>
           </div>
 
-          <div class="card chart-card">
+          <div id="sec-stats-annual" class="card chart-card">
             <div class="card-header-row">
               <h3 class="card-title" id="annual-chart-title">Evolución Mensual y Anual</h3>
               <div class="chart-legend-inline">
@@ -4957,7 +4983,7 @@ h1, h2, h3, h4 {
             <div id="chart-annual-wrap" class="annual-chart-wrap"></div>
           </div>
 
-          <div class="card">
+          <div class="card" hidden>
             <h3 class="card-title">Detalle del período</h3>
             <div class="table-wrap">
               <table class="data-table">
@@ -4990,7 +5016,7 @@ h1, h2, h3, h4 {
             <button type="button" id="btn-reset-all-insumos-stats" class="btn-banner" style="font-size:0.76rem;" hidden>🔄 Limpiar datos de Insumos</button>
           </div>
 
-          <div class="card chart-card stats-card--accent-merienda">
+          <div id="sec-stats-merienda" class="card chart-card stats-card--accent-merienda">
             <div class="stats-sub-header">
               <div class="stats-sub-header-left">
                 <h3 class="card-title">☕ Merienda — Consumo del Período</h3>
@@ -5005,7 +5031,7 @@ h1, h2, h3, h4 {
             <div id="chart-almacen-period" class="hbar-chart"></div>
           </div>
 
-          <div class="card chart-card stats-card--accent-frio">
+          <div id="sec-stats-frio" class="card chart-card stats-card--accent-frio">
             <div class="stats-sub-header">
               <div class="stats-sub-header-left">
                 <h3 class="card-title">❄️ Freezer y Heladera — Cargado vs. Consumido</h3>
@@ -5020,7 +5046,7 @@ h1, h2, h3, h4 {
             <div id="chart-stats-freezer-period" class="hbar-chart"></div>
           </div>
 
-          <div class="card chart-card stats-card--accent-general">
+          <div id="sec-stats-general" class="card chart-card stats-card--accent-general">
             <div class="stats-sub-header">
               <div class="stats-sub-header-left">
                 <h3 class="card-title">🥫 Almacén General — Movimientos y Stock Actual</h3>
@@ -5036,7 +5062,7 @@ h1, h2, h3, h4 {
             <div id="chart-almacen-general-period" class="hbar-chart"></div>
           </div>
 
-          <div class="card chart-card stats-card--accent-limpieza">
+          <div id="sec-stats-limpieza" class="card chart-card stats-card--accent-limpieza">
             <div class="stats-sub-header">
               <div class="stats-sub-header-left">
                 <h3 class="card-title">🧴 Limpieza y Perfumería — Consumo y Stock</h3>
@@ -5051,7 +5077,7 @@ h1, h2, h3, h4 {
             <div id="chart-stats-limpieza-period" class="hbar-chart"></div>
           </div>
 
-          <div class="card chart-card stats-card--accent-bandejas">
+          <div id="sec-stats-bandejas" class="card chart-card stats-card--accent-bandejas">
             <div class="stats-sub-header">
               <div class="stats-sub-header-left">
                 <h3 class="card-title">🍱 Bandeja de comida (Buscadores) — Consumo y Stock</h3>
@@ -5066,7 +5092,7 @@ h1, h2, h3, h4 {
             <div id="chart-stats-bandejas-period" class="hbar-chart"></div>
           </div>
 
-          <div class="card chart-card stats-card--accent-toallones">
+          <div id="sec-stats-toallones" class="card chart-card stats-card--accent-toallones">
             <div class="stats-sub-header">
               <div class="stats-sub-header-left">
                 <h3 class="card-title">🧺 Lavado de Toallones — Estado y Resumen</h3>
@@ -5081,7 +5107,7 @@ h1, h2, h3, h4 {
             <div id="chart-stats-toallones-moves" class="hbar-chart" style="margin-top:10px;"></div>
           </div>
 
-          <div class="stats-section-bar stats-section-bar--agenda" style="justify-content:space-between;flex-wrap:wrap;">
+          <div id="sec-stats-agenda" class="stats-section-bar stats-section-bar--agenda" style="justify-content:space-between;flex-wrap:wrap;">
             <div style="display:flex;align-items:center;gap:8px;">
               <span>📅</span>
               <span>AGENDA — Estadísticas de Actividades y Participación</span>
