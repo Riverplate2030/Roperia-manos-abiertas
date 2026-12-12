@@ -11,12 +11,12 @@
 
   <title>Obra Bañadores</title>
 
-  <link rel="manifest" href="/manifest.webmanifest?v=30" />
-  <link rel="shortcut icon" href="/favicon.ico?v=30" />
-  <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png?v=30" />
-  <link rel="icon" type="image/png" sizes="512x512" href="/icons/icon-512.png?v=30" />
-  <link rel="icon" type="image/svg+xml" href="/icons/icon.svg?v=30" />
-  <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png?v=30" />
+  <link rel="manifest" href="/manifest.webmanifest?v=31" />
+  <link rel="shortcut icon" href="/favicon.ico?v=31" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png?v=31" />
+  <link rel="icon" type="image/png" sizes="512x512" href="/icons/icon-512.png?v=31" />
+  <link rel="icon" type="image/svg+xml" href="/icons/icon.svg?v=31" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png?v=31" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -3117,9 +3117,9 @@ h1, h2, h3, h4 {
   flex: 1;
   justify-content: center;
 }
-.org-connector-branch--wide {
-  width: 78%;
-  max-width: 560px;
+.org-connector-branch.org-connector-branch--wide {
+  width: 84%;
+  max-width: 600px;
 }
 .org-areas-row {
   display: grid;
@@ -3279,6 +3279,10 @@ h1, h2, h3, h4 {
   }
   .org-connector-branch {
     width: 54%;
+    height: 18px;
+  }
+  .org-connector-branch.org-connector-branch--wide {
+    width: 84%;
     height: 18px;
   }
 }
@@ -3732,6 +3736,203 @@ h1, h2, h3, h4 {
 }
 .agenda-kpi-grid .padron-stat-card {
   padding: 12px 10px;
+}
+.padron-inline-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: nowrap;
+}
+.padron-inline-actions .btn {
+  flex: 1 1 0;
+  white-space: nowrap;
+  padding: 8px 10px;
+  font-size: 0.8rem;
+}
+.stats-sticky-header {
+  position: sticky;
+  top: var(--topbar-h, 68px);
+  z-index: 22;
+  background: var(--ma-bg);
+  margin: 0 -12px 10px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--ma-border);
+  box-shadow: 0 4px 10px rgba(15, 23, 42, 0.06);
+}
+.stats-sticky-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.stats-sticky-header-row h2 {
+  margin: 0;
+}
+.stats-jump-dropdown {
+  position: relative;
+}
+.stats-jump-trigger {
+  list-style: none;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.stats-jump-trigger::-webkit-details-marker {
+  display: none;
+}
+.stats-jump-menu {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 6px);
+  width: min(270px, 84vw);
+  max-height: 68vh;
+  overflow-y: auto;
+  background: var(--ma-surface);
+  border: 1px solid var(--ma-border);
+  border-radius: 12px;
+  box-shadow: 0 14px 34px rgba(15, 23, 42, 0.22);
+  padding: 10px 12px;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.stats-jump-group-title {
+  font-size: 0.84rem;
+  font-weight: 900;
+  letter-spacing: 0.03em;
+  color: var(--ma-heading);
+  padding: 8px 4px 2px;
+  margin-top: 2px;
+  border: none;
+}
+.stats-jump-group-title:first-child {
+  margin-top: 0;
+  padding-top: 2px;
+}
+[data-theme="dark"] .stats-jump-group-title {
+  color: #ffffff;
+}
+.stats-jump-item {
+  width: 100%;
+  text-align: left;
+  border: none;
+  background: transparent;
+  box-shadow: none;
+  color: var(--ma-text);
+  font-size: 0.85rem;
+  font-weight: 500;
+  padding: 6px 4px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-family: inherit;
+  line-height: 1.25;
+}
+.stats-jump-item:hover {
+  background: var(--ma-surface-soft);
+  color: var(--ma-navy);
+}
+/* En Insumos: solo un renglón fino con color para el título; fecha y botones limpios y uniformes abajo */
+#view-almacen .insumos-section-banner {
+  background: var(--ma-surface) !important;
+  color: var(--ma-heading) !important;
+  padding: 0 !important;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+  border-bottom: 1px solid var(--ma-border);
+}
+#view-almacen .insumos-section-banner > div:first-child {
+  padding: 8px 14px;
+  color: #ffffff;
+  width: 100%;
+}
+#view-almacen .insumos-section-banner > div:first-child h3 {
+  font-size: 0.94rem;
+  line-height: 1.2;
+  margin: 0;
+  color: #ffffff;
+}
+#view-almacen .insumos-section-banner > div:first-child .insumos-section-banner-sub {
+  display: none;
+}
+#view-almacen .insumos-section-banner--merienda > div:first-child {
+  background: linear-gradient(135deg, #c2571a 0%, #d97736 100%);
+}
+#view-almacen .insumos-section-banner--frio > div:first-child {
+  background: linear-gradient(135deg, #0369a1 0%, #0284c7 100%);
+}
+#view-almacen .insumos-section-banner--general > div:first-child {
+  background: linear-gradient(135deg, #1d285c 0%, #273576 100%);
+}
+#view-almacen .insumos-section-banner--limpieza > div:first-child {
+  background: linear-gradient(135deg, #0f766e 0%, #14b8a6 100%);
+}
+#view-almacen .insumos-section-banner--bandejas > div:first-child {
+  background: linear-gradient(135deg, #9f1239 0%, #be123c 100%);
+}
+#view-almacen .insumos-section-banner--toallones > div:first-child {
+  background: linear-gradient(135deg, #5b21b6 0%, #7c3aed 100%);
+}
+#view-almacen .insumos-section-banner .insumos-banner-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  width: 100%;
+  padding: 8px 12px;
+  background: var(--ma-surface-soft);
+}
+#view-almacen .insumos-section-banner .insumos-banner-actions .date-mini-bar {
+  flex: 1 0 100%;
+  margin-bottom: 2px;
+  background: var(--ma-surface);
+  border: 1px solid var(--ma-border);
+  justify-content: space-between;
+}
+#view-almacen .insumos-section-banner .date-input-dark,
+#view-almacen .insumos-section-banner .date-nav-btn {
+  color: var(--ma-heading) !important;
+}
+#view-almacen .insumos-section-banner .date-input-dark::-webkit-calendar-picker-indicator {
+  filter: none;
+  opacity: 0.7;
+}
+[data-theme="dark"] #view-almacen .insumos-section-banner .date-input-dark::-webkit-calendar-picker-indicator {
+  filter: invert(1);
+}
+#view-almacen .insumos-section-banner .btn-banner,
+#view-almacen .insumos-section-banner .btn-banner--solid,
+#view-almacen .insumos-section-banner .btn-banner.btn-novedades {
+  flex: 1 1 0;
+  white-space: nowrap;
+  background: var(--ma-surface) !important;
+  color: var(--ma-heading) !important;
+  border: 1px solid var(--ma-border) !important;
+  font-weight: 700;
+}
+#view-almacen .insumos-section-banner .btn-banner:hover,
+#view-almacen .insumos-section-banner .btn-banner--solid:hover,
+#view-almacen .insumos-section-banner .btn-banner.btn-novedades:hover {
+  background: var(--ma-navy-soft) !important;
+  border-color: var(--ma-navy) !important;
+}
+.period-tabs--oneline {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 4px;
+  width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.period-tabs--oneline::-webkit-scrollbar {
+  display: none;
+}
+.period-tabs--oneline .period-tab {
+  flex: 1 1 auto;
+  white-space: nowrap;
+  padding: 7px 8px;
+  font-size: 0.8rem;
+  text-align: center;
 }
 .stats-card--accent-agenda {
   border-top: 4px solid #7c3aed !important;
@@ -6387,7 +6588,7 @@ window.RoperiaDB = (() => {
   };
 
   const FAST_LOGIN_MAX_AGE_MS = 30 * 24 * 60 * 60 * 1000; // 30 días
-  const RESERVED_MOVEMENT_ACTIONS = ['novedad', 'almacen_nota', 'actividad', 'organigrama', 'codigo_conducta'];
+  const RESERVED_MOVEMENT_ACTIONS = ['novedad', 'almacen_nota', 'actividad', 'organigrama', 'codigo_conducta', 'institucional_perms'];
   const ALLOWED_AGENDA_CATEGORIES = ['Arte', 'Recreativo', 'Lúdico / Cognitivo', 'Otros'];
   const DEFAULT_ORGANIGRAMA = {
     presidente: { role: 'Presidente de Obra', person: '' },
@@ -6900,6 +7101,94 @@ window.RoperiaDB = (() => {
     return Boolean(s.user.can_edit_almacen);
   }
 
+  function decodeInstitucionalPermsRow(r) {
+    if (!r || !r.note) return { recordId: null, map: {} };
+    try {
+      const parsed = JSON.parse(String(r.note));
+      const map = (parsed && typeof parsed === 'object' && parsed.map && typeof parsed.map === 'object') ? parsed.map : {};
+      return { recordId: r.id || null, map };
+    } catch (_) {
+      return { recordId: r.id || null, map: {} };
+    }
+  }
+
+  async function getInstitucionalPermsRecord() {
+    if (isCloudMode()) {
+      try {
+        const rows = await supabaseRequest('/rest/v1/almacen_movements?action=eq.institucional_perms&select=*&order=created_at.desc&limit=1');
+        if (Array.isArray(rows)) {
+          const r = rows[0] || null;
+          const localMoves = readJSON(KEYS.ALMACEN_MOVES, []).filter((m) => m && m.action !== 'institucional_perms');
+          if (r) localMoves.push(r);
+          writeJSON(KEYS.ALMACEN_MOVES, localMoves);
+          return decodeInstitucionalPermsRow(r);
+        }
+      } catch (_) {}
+    }
+    const localRows = readJSON(KEYS.ALMACEN_MOVES, [])
+      .filter((m) => m && m.action === 'institucional_perms')
+      .sort((a, b) => String(b.created_at || '').localeCompare(String(a.created_at || '')));
+    return decodeInstitucionalPermsRow(localRows[0] || null);
+  }
+
+  async function saveInstitucionalPermsMap(mapObj, existingIdInput = '') {
+    if (!isAdmin()) throw new Error('Solo el Administrador puede cambiar permisos de Institucional.');
+    const cleanMap = {};
+    Object.keys(mapObj || {}).forEach((k) => {
+      if (k && mapObj[k]) cleanMap[String(k)] = true;
+    });
+    const u = getCurrentUser();
+    const rowBody = {
+      item_name: 'inst_perms_v1',
+      unit: 'perm',
+      action: 'institucional_perms',
+      qty: Object.keys(cleanMap).length,
+      location: 'Institucional',
+      note: JSON.stringify({ __v: 1, map: cleanMap }),
+      volunteer_name: (u && u.name) ? u.name : 'Administrador',
+      created_at: new Date().toISOString()
+    };
+    let existingRecordId = String(existingIdInput || '').trim();
+    let savedRow = null;
+    if (isCloudMode()) {
+      if (!existingRecordId) {
+        try {
+          const existing = await supabaseRequest('/rest/v1/almacen_movements?action=eq.institucional_perms&select=id&order=created_at.desc&limit=1');
+          if (Array.isArray(existing) && existing[0] && existing[0].id) existingRecordId = String(existing[0].id);
+        } catch (_) {}
+      }
+      const isUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(existingRecordId);
+      if (existingRecordId && isUuid) {
+        const patched = await supabaseRequest(`/rest/v1/almacen_movements?id=eq.${encodeURIComponent(existingRecordId)}`, {
+          method: 'PATCH',
+          headers: { Prefer: 'return=representation' },
+          body: rowBody
+        });
+        savedRow = Array.isArray(patched) ? patched[0] : Object.assign({ id: existingRecordId }, rowBody);
+      } else {
+        const created = await supabaseRequest('/rest/v1/almacen_movements', {
+          method: 'POST',
+          headers: { Prefer: 'return=representation' },
+          body: rowBody
+        });
+        savedRow = Array.isArray(created) ? created[0] : created;
+      }
+    } else {
+      savedRow = Object.assign({ id: existingRecordId || uid('ip') }, rowBody);
+    }
+    const localMoves = readJSON(KEYS.ALMACEN_MOVES, []).filter((m) => m && m.action !== 'institucional_perms');
+    if (savedRow) localMoves.push(savedRow);
+    writeJSON(KEYS.ALMACEN_MOVES, localMoves);
+    return decodeInstitucionalPermsRow(savedRow);
+  }
+
+  function canEditInstitucional() {
+    const s = getSession();
+    if (!s || !s.user) return false;
+    if (s.user.role === 'admin') return true;
+    return Boolean(s.user.can_edit_institucional);
+  }
+
   async function refreshCurrentUserPermissions() {
     const s = getSession();
     if (!s || !s.user) return;
@@ -6907,9 +7196,12 @@ window.RoperiaDB = (() => {
       s.user.role = 'admin';
       s.user.can_edit_roperia = true;
       s.user.can_edit_almacen = true;
+      s.user.can_edit_institucional = true;
       writeJSON(KEYS.SESSION, s);
       return;
     }
+    const instRec = await getInstitucionalPermsRecord().catch(() => ({ map: {} }));
+    const canInst = Boolean(instRec && instRec.map && instRec.map[s.user.id]);
     if (isCloudMode()) {
       const rows = await supabaseRequest(`/rest/v1/user_profiles?id=eq.${encodeURIComponent(s.user.id)}&select=account_status,active,can_edit_roperia,can_edit_almacen,ficha_access_status`);
       const prof = Array.isArray(rows) && rows[0] ? rows[0] : null;
@@ -6920,12 +7212,14 @@ window.RoperiaDB = (() => {
       }
       s.user.can_edit_roperia = Boolean(prof.can_edit_roperia);
       s.user.can_edit_almacen = Boolean(prof.can_edit_almacen);
+      s.user.can_edit_institucional = canInst;
       writeJSON(KEYS.SESSION, s);
       const cachedMap = readFastLoginCache();
       const emailKey = String(s.user.email || '').trim().toLowerCase();
       if (emailKey && cachedMap[emailKey] && cachedMap[emailKey].user) {
         cachedMap[emailKey].user.can_edit_roperia = s.user.can_edit_roperia;
         cachedMap[emailKey].user.can_edit_almacen = s.user.can_edit_almacen;
+        cachedMap[emailKey].user.can_edit_institucional = s.user.can_edit_institucional;
         writeJSON(KEYS.FAST_LOGIN_CACHE, cachedMap);
       }
       return;
@@ -6939,6 +7233,7 @@ window.RoperiaDB = (() => {
     }
     s.user.can_edit_roperia = Boolean(rec.can_edit_roperia);
     s.user.can_edit_almacen = Boolean(rec.can_edit_almacen);
+    s.user.can_edit_institucional = Boolean(rec.can_edit_institucional || canInst);
     writeJSON(KEYS.SESSION, s);
   }
 
@@ -7624,6 +7919,8 @@ window.RoperiaDB = (() => {
 
   async function listUsers() {
     if (!isAdmin()) return [];
+    const instRec = await getInstitucionalPermsRecord().catch(() => ({ map: {} }));
+    const instMap = (instRec && instRec.map) ? instRec.map : {};
     if (isCloudMode()) {
       try {
         const rows = await supabaseRequest('/rest/v1/user_profiles?select=*&order=created_at.desc');
@@ -7640,6 +7937,7 @@ window.RoperiaDB = (() => {
               active: isAdm ? true : (r.active !== false && status === 'approved'),
               can_edit_roperia: isAdm ? true : Boolean(r.can_edit_roperia),
               can_edit_almacen: isAdm ? true : Boolean(r.can_edit_almacen),
+              can_edit_institucional: isAdm ? true : Boolean(instMap[r.id]),
               pwa_installed: Boolean(r.pwa_installed),
               admin_seen: Boolean(r.admin_seen),
               ficha_access_status: isAdm ? 'approved' : (r.ficha_access_status || 'none'),
@@ -7664,6 +7962,7 @@ window.RoperiaDB = (() => {
         active: isAdm ? true : (u.active !== false && status === 'approved'),
         can_edit_roperia: isAdm ? true : Boolean(u.can_edit_roperia),
         can_edit_almacen: isAdm ? true : Boolean(u.can_edit_almacen),
+        can_edit_institucional: isAdm ? true : Boolean(u.can_edit_institucional || instMap[u.id]),
         pwa_installed: Boolean(u.pwa_installed),
         admin_seen: Boolean(u.admin_seen),
         ficha_access_status: isAdm ? 'approved' : (u.ficha_access_status || 'none'),
@@ -7723,19 +8022,30 @@ window.RoperiaDB = (() => {
     if (perms.can_edit_roperia !== undefined) patch.can_edit_roperia = Boolean(perms.can_edit_roperia);
     if (perms.can_edit_almacen !== undefined) patch.can_edit_almacen = Boolean(perms.can_edit_almacen);
 
+    if (perms.can_edit_institucional !== undefined) {
+      const rec = await getInstitucionalPermsRecord().catch(() => ({ recordId: '', map: {} }));
+      const nextMap = Object.assign({}, rec.map || {});
+      if (perms.can_edit_institucional) nextMap[String(userId)] = true;
+      else delete nextMap[String(userId)];
+      await saveInstitucionalPermsMap(nextMap, rec.recordId || '');
+    }
+
     if (isCloudMode()) {
-      await supabaseRequest(`/rest/v1/user_profiles?id=eq.${encodeURIComponent(userId)}`, {
-        method: 'PATCH',
-        body: patch
-      });
-      return patch;
+      if (Object.keys(patch).length > 0) {
+        await supabaseRequest(`/rest/v1/user_profiles?id=eq.${encodeURIComponent(userId)}`, {
+          method: 'PATCH',
+          body: patch
+        });
+      }
+      return Object.assign({}, patch, perms.can_edit_institucional !== undefined ? { can_edit_institucional: Boolean(perms.can_edit_institucional) } : {});
     }
     const users = readJSON(KEYS.USERS, []);
     const target = users.find((u) => u.id === userId);
     if (!target || target.role === 'admin') throw new Error('No se puede modificar al Administrador.');
     Object.assign(target, patch);
+    if (perms.can_edit_institucional !== undefined) target.can_edit_institucional = Boolean(perms.can_edit_institucional);
     writeJSON(KEYS.USERS, users);
-    return patch;
+    return Object.assign({}, patch, perms.can_edit_institucional !== undefined ? { can_edit_institucional: Boolean(perms.can_edit_institucional) } : {});
   }
 
   async function deleteUserAccount(userId) {
@@ -9508,6 +9818,9 @@ window.RoperiaDB = (() => {
   }
 
   async function saveAgendaActivity({ id, date, category, custom_title, participants, report } = {}) {
+    if (!canEditInstitucional()) {
+      throw new Error('No tenés autorización para cargar o editar actividades en Institucional.');
+    }
     const cleanDate = String(date || '').trim();
     if (!/^\d{4}-\d{2}-\d{2}$/.test(cleanDate)) {
       throw new Error('Ingresá una fecha válida (AAAA-MM-DD).');
@@ -9603,6 +9916,9 @@ window.RoperiaDB = (() => {
   }
 
   async function deleteAgendaActivity(id) {
+    if (!canEditInstitucional()) {
+      throw new Error('No tenés autorización para eliminar actividades en Institucional.');
+    }
     const cleanId = String(id || '').trim();
     if (!cleanId) return;
     if (isCloudMode()) {
@@ -9658,8 +9974,8 @@ window.RoperiaDB = (() => {
   }
 
   async function saveOrganigrama(orgData) {
-    if (!isAdmin()) {
-      throw new Error('Solo el Administrador puede editar el Organigrama.');
+    if (!canEditInstitucional()) {
+      throw new Error('No tenés autorización para editar el Organigrama.');
     }
     const rawInput = (orgData && typeof orgData === 'object' && orgData.data && !orgData.presidente && !orgData.referente && !orgData.coordinador)
       ? orgData.data
@@ -9789,8 +10105,8 @@ window.RoperiaDB = (() => {
   }
 
   async function saveCodigoConducta(itemsInput, existingIdInput = '') {
-    if (!isAdmin()) {
-      throw new Error('Solo el Administrador puede editar el Código de Conducta.');
+    if (!canEditInstitucional()) {
+      throw new Error('No tenés autorización para editar el Código de Conducta.');
     }
     const cleanItems = normalizeConductaItems(Array.isArray(itemsInput) ? itemsInput : []);
     const u = getCurrentUser();
@@ -10548,6 +10864,7 @@ window.RoperiaDB = (() => {
     isAdmin,
     canEditRoperia,
     canEditAlmacen,
+    canEditInstitucional,
     refreshCurrentUserPermissions,
     touchSessionActivity,
     isSessionExpired,
@@ -12349,7 +12666,7 @@ window.RoperiaPDF = (() => {
     fichasOnlyComplete: false,
     fichaAttachments: [],
     activeFichaDetailId: null,
-    reportPeriod: 'day',
+    reportPeriod: 'range',
     reportDeliveries: [],
     reportMeta: { title: '', periodLabel: '', fileSlug: '' },
     activeDeliveryModal: null,
@@ -12699,6 +13016,7 @@ window.RoperiaPDF = (() => {
     document.getElementById('auth-timeout-notice').hidden = true;
 
     const admin = DB.isAdmin();
+    const canInst = DB.canEditInstitucional();
     const initial = (user.name || user.email || 'U').trim().charAt(0).toUpperCase();
     document.getElementById('sidebar-user-avatar').textContent = initial;
     document.getElementById('sidebar-user-name').textContent = user.name;
@@ -12709,15 +13027,19 @@ window.RoperiaPDF = (() => {
 
     document.getElementById('nav-admin-desktop').hidden = !admin;
     document.getElementById('menu-item-admin').hidden = !admin;
-    document.getElementById('manual-admin-actions').hidden = !admin;
-    document.getElementById('btn-open-add-anexo').hidden = !admin;
-    document.getElementById('btn-open-add-video').hidden = !admin;
+    document.getElementById('manual-admin-actions').hidden = !canInst;
+    document.getElementById('btn-open-add-anexo').hidden = !canInst;
+    document.getElementById('btn-open-add-video').hidden = !canInst;
     const addPhotoBtn = document.getElementById('btn-open-add-photo-album');
-    if (addPhotoBtn) addPhotoBtn.hidden = !admin;
+    if (addPhotoBtn) addPhotoBtn.hidden = !canInst;
     const orgAdminAct = document.getElementById('organigrama-admin-actions');
-    if (orgAdminAct) orgAdminAct.hidden = !admin;
+    if (orgAdminAct) orgAdminAct.hidden = !canInst;
     const saveCondBtn = document.getElementById('btn-save-conducta');
-    if (saveCondBtn) saveCondBtn.hidden = !admin;
+    if (saveCondBtn) saveCondBtn.hidden = !canInst;
+    const agendaAddTopBtn = document.getElementById('btn-agenda-add-top');
+    if (agendaAddTopBtn) agendaAddTopBtn.hidden = !canInst;
+    const agendaAddDayBtn = document.getElementById('btn-agenda-add-day');
+    if (agendaAddDayBtn) agendaAddDayBtn.hidden = !canInst;
 
     const cfgRole = document.getElementById('cfg-role-badge');
     cfgRole.textContent = admin ? 'Administrador' : 'Usuario';
@@ -14492,7 +14814,7 @@ window.RoperiaPDF = (() => {
   function renderConductaView() {
     const wrap = document.getElementById('conducta-list-wrap');
     if (!wrap) return;
-    const admin = DB.isAdmin();
+    const admin = DB.canEditInstitucional();
     const items = getConductaItemsList();
 
     if (admin) {
@@ -14567,7 +14889,7 @@ window.RoperiaPDF = (() => {
     const list = kind === 'extra' ? org.extras : org.areas;
     const target = list.find((x) => x.id === itemId);
     if (!target) return;
-    const admin = DB.isAdmin();
+    const admin = DB.canEditInstitucional();
 
     document.getElementById('modal-org-area-title').textContent = `🏛️ ${target.role || 'Área'}`;
     document.getElementById('modal-org-area-sub').textContent = admin
@@ -14601,7 +14923,7 @@ window.RoperiaPDF = (() => {
   function renderOrganigramaView() {
     const wrap = document.getElementById('organigrama-pyramid-wrap');
     if (!wrap) return;
-    const admin = DB.isAdmin();
+    const admin = DB.canEditInstitucional();
     const org = getOrganigramaData();
 
     const buildNodeHtml = (key, roleTitle, personName) => {
@@ -16344,10 +16666,12 @@ window.RoperiaPDF = (() => {
     document.getElementById('modal-freezer-title').textContent = item
       ? `Editar — ${freezer.label}`
       : (isBandejas ? `Cargar bandejas — ${freezer.label}` : `Cargar producto — ${freezer.label}`);
+    const nameLbl = document.getElementById('freezer-form-name-label');
+    if (nameLbl) nameLbl.textContent = isBandejas ? 'Nombre del menú *' : 'Nombre del producto *';
     const nameInp = document.getElementById('freezer-form-name');
     nameInp.value = item ? item.name : '';
     nameInp.placeholder = isBandejas
-      ? 'Ej. Milanesas, Guiso, Pollo con arroz...'
+      ? 'Ej. Guiso de lentejas, Tallarines, Pollo con arroz...'
       : 'Ej. Carne, Pollo, Pan, Yogur, Lavandina...';
     document.getElementById('freezer-form-bags').value = item ? (item.qty || 0) : 1;
     const qtyLbl = document.getElementById('freezer-form-qty-label');
@@ -16670,6 +16994,10 @@ window.RoperiaPDF = (() => {
                               <input type="checkbox" style="margin-top:3px;" data-perm-ficha="${u.id}" ${u.ficha_access_status === 'approved' ? 'checked' : ''} />
                               <span><strong>Fichas (Confidencial)</strong><br/><small class="muted-text">Autorizar acceso con contraseña propia</small></span>
                             </label>
+                            <label style="display:flex;align-items:flex-start;gap:7px;cursor:pointer;">
+                              <input type="checkbox" style="margin-top:3px;" data-perm-inst="${u.id}" ${u.can_edit_institucional ? 'checked' : ''} />
+                              <span><strong>Institucional</strong><br/><small class="muted-text">Editar Agenda, Organigrama, Manual, Conducta, Fotos y Videos</small></span>
+                            </label>
                           </div>
                         </details>
                         <button type="button" class="btn btn-danger-outline btn-xs" data-acc-delete="${u.id}">Eliminar acceso</button>`}
@@ -16700,6 +17028,14 @@ window.RoperiaPDF = (() => {
           await DB.setUserFichaAccess(cb.getAttribute('data-perm-ficha'), cb.checked ? 'approved' : 'none');
           toast(cb.checked ? 'Acceso a Fichas autorizado.' : 'Acceso a Fichas revocado.', 'success');
           await refreshAdminNotificationsBadge();
+        } catch (err) { toast(err.message); cb.checked = !cb.checked; }
+      };
+    });
+    document.querySelectorAll('[data-perm-inst]').forEach((cb) => {
+      cb.onchange = async () => {
+        try {
+          await DB.setUserModulePermissions(cb.getAttribute('data-perm-inst'), { can_edit_institucional: cb.checked });
+          toast(cb.checked ? 'Permiso otorgado en Institucional.' : 'Permiso quitado en Institucional.', 'success');
         } catch (err) { toast(err.message); cb.checked = !cb.checked; }
       };
     });
@@ -17609,7 +17945,7 @@ window.RoperiaPDF = (() => {
     const btnSaveConducta = document.getElementById('btn-save-conducta');
     if (btnSaveConducta) {
       btnSaveConducta.onclick = async () => {
-        if (!DB.isAdmin()) return;
+        if (!DB.canEditInstitucional()) return;
         try {
           const wrap = document.getElementById('conducta-list-wrap');
           const items = [];
@@ -17628,7 +17964,7 @@ window.RoperiaPDF = (() => {
     const btnAddOrgExtra = document.getElementById('btn-add-org-extra');
     if (btnAddOrgExtra) {
       btnAddOrgExtra.onclick = async () => {
-        if (!DB.isAdmin()) return;
+        if (!DB.canEditInstitucional()) return;
         const roleName = prompt('Nombre del nuevo cargo a agregar al Organigrama (ej. Tesorero, Secretaria, Referente de Ropería):');
         if (!roleName || !roleName.trim()) return;
         const cur = collectOrganigramaFromInputs();
@@ -17646,7 +17982,7 @@ window.RoperiaPDF = (() => {
     const btnSaveOrg = document.getElementById('btn-save-organigrama');
     if (btnSaveOrg) {
       btnSaveOrg.onclick = async () => {
-        if (!DB.isAdmin()) return;
+        if (!DB.canEditInstitucional()) return;
         try {
           const cur = collectOrganigramaFromInputs();
           state.organigrama = await DB.saveOrganigrama({
@@ -17663,7 +17999,7 @@ window.RoperiaPDF = (() => {
     if (orgAreaForm) {
       orgAreaForm.addEventListener('submit', async (e) => {
         e.preventDefault();
-        if (!DB.isAdmin()) return;
+        if (!DB.canEditInstitucional()) return;
         try {
           const cur = collectOrganigramaFromInputs();
           const aid = document.getElementById('org-area-id').value.trim();
@@ -17687,7 +18023,7 @@ window.RoperiaPDF = (() => {
     const btnDelOrgAreaModal = document.getElementById('btn-delete-org-area-modal');
     if (btnDelOrgAreaModal) {
       btnDelOrgAreaModal.onclick = async () => {
-        if (!DB.isAdmin()) return;
+        if (!DB.canEditInstitucional()) return;
         const aid = document.getElementById('org-area-id').value.trim();
         if (!aid || !confirm('¿Quitar este cargo adicional del Organigrama?')) return;
         try {
@@ -17703,6 +18039,20 @@ window.RoperiaPDF = (() => {
         } catch (err) { toast(err.message); }
       };
     }
+
+    // Desplegable rápido de Estadísticas: salto instantáneo a cualquier sección
+    const statsJumpDetails = document.getElementById('stats-jump-dropdown');
+    document.querySelectorAll('[data-stats-jump]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const targetId = btn.getAttribute('data-stats-jump');
+        const el = targetId ? document.getElementById(targetId) : null;
+        if (statsJumpDetails) statsJumpDetails.open = false;
+        if (el) {
+          const y = el.getBoundingClientRect().top + window.scrollY - 135;
+          window.scrollTo({ top: Math.max(0, y), behavior: 'auto' });
+        }
+      });
+    });
 
     const btnCloseRem = document.getElementById('btn-close-reminders-overlay');
     if (btnCloseRem) btnCloseRem.onclick = () => { document.getElementById('welcome-reminders-overlay').hidden = true; };
