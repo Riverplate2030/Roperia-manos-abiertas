@@ -11,12 +11,12 @@
 
   <title>Obra Bañadores</title>
 
-  <link rel="manifest" href="/manifest.webmanifest?v=27" />
-  <link rel="shortcut icon" href="/favicon.ico?v=27" />
-  <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png?v=27" />
-  <link rel="icon" type="image/png" sizes="512x512" href="/icons/icon-512.png?v=27" />
-  <link rel="icon" type="image/svg+xml" href="/icons/icon.svg?v=27" />
-  <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png?v=27" />
+  <link rel="manifest" href="/manifest.webmanifest?v=28" />
+  <link rel="shortcut icon" href="/favicon.ico?v=28" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png?v=28" />
+  <link rel="icon" type="image/png" sizes="512x512" href="/icons/icon-512.png?v=28" />
+  <link rel="icon" type="image/svg+xml" href="/icons/icon.svg?v=28" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png?v=28" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -2712,9 +2712,9 @@ h1, h2, h3, h4 {
   gap: 5px;
 }
 .agenda-day-cell {
-  min-height: 52px;
+  min-height: 50px;
   border-radius: 10px;
-  border: 1.5px solid var(--ma-border);
+  border: 1px solid rgba(39, 53, 118, 0.08);
   background: var(--ma-surface);
   color: var(--ma-text);
   display: flex;
@@ -2726,6 +2726,9 @@ h1, h2, h3, h4 {
   cursor: pointer;
   font-family: inherit;
   transition: border-color 0.14s ease, background-color 0.14s ease, box-shadow 0.14s ease, transform 0.1s ease;
+}
+[data-theme="dark"] .agenda-day-cell {
+  border-color: rgba(255, 255, 255, 0.08);
 }
 .agenda-day-cell:hover {
   border-color: var(--ma-navy);
@@ -3378,12 +3381,12 @@ h1, h2, h3, h4 {
   position: fixed;
   inset: 0;
   z-index: 120;
-  background: linear-gradient(155deg, rgba(20, 29, 70, 0.72) 0%, rgba(36, 51, 112, 0.64) 55%, rgba(25, 36, 84, 0.74) 100%);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  background: linear-gradient(155deg, rgba(22, 34, 78, 0.56) 0%, rgba(36, 54, 118, 0.46) 55%, rgba(22, 34, 78, 0.58) 100%);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   color: #ffffff;
   overflow-y: auto;
-  padding: 20px 16px 32px;
+  padding: 16px 14px 28px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -3393,40 +3396,40 @@ h1, h2, h3, h4 {
 }
 .reminders-inner {
   width: 100%;
-  max-width: 680px;
+  max-width: 440px;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 10px;
 }
 .reminders-topbar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 14px;
+  gap: 10px;
   width: 100%;
 }
 .reminders-hero-title {
-  font-size: 2rem;
+  font-size: 1.45rem;
   font-weight: 900;
   color: #ffffff;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.01em;
   margin: 0;
   line-height: 1.15;
 }
 .reminders-hero-sub {
-  font-size: 0.9rem;
-  color: rgba(255, 255, 255, 0.84);
-  margin: 4px 0 0;
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.88);
+  margin: 2px 0 0;
 }
 .reminders-close-btn {
-  width: 52px;
-  height: 52px;
+  width: 34px;
+  height: 34px;
   border-radius: 50%;
-  border: 2px solid rgba(255, 255, 255, 0.65);
-  background: rgba(255, 255, 255, 0.16);
+  border: 2px solid rgba(255, 255, 255, 0.8);
+  background: rgba(255, 255, 255, 0.18);
   color: #ffffff;
-  font-size: 1.9rem;
-  font-weight: 700;
+  font-size: 1.15rem;
+  font-weight: 900;
   line-height: 1;
   cursor: pointer;
   display: inline-flex;
@@ -3436,7 +3439,7 @@ h1, h2, h3, h4 {
   transition: background 0.15s ease, transform 0.12s ease;
 }
 .reminders-close-btn:hover {
-  background: rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.3);
 }
 .reminders-close-btn:active {
   transform: scale(0.95);
@@ -3445,10 +3448,10 @@ h1, h2, h3, h4 {
 .reminder-area-card {
   background: #ffffff;
   color: #1a2233;
-  border-radius: 16px;
-  padding: 16px 18px;
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
-  border-left: 6px solid var(--ma-navy);
+  border-radius: 12px;
+  padding: 10px 12px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.24);
+  border-left: 5px solid var(--ma-navy);
 }
 .reminder-area-card--roperia {
   border-left-color: #d5352c;
@@ -3464,14 +3467,14 @@ h1, h2, h3, h4 {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 8px;
   flex-wrap: wrap;
-  margin-bottom: 8px;
+  margin-bottom: 5px;
 }
 .reminder-area-head h3,
 .reminder-area-head h4,
 .reminder-area-title {
-  font-size: 1.18rem;
+  font-size: 0.94rem;
   font-weight: 800;
   color: #16224e;
   margin: 0;
@@ -3479,13 +3482,13 @@ h1, h2, h3, h4 {
 .reminder-jump-btn {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  padding: 5px 11px;
+  gap: 4px;
+  padding: 3px 9px;
   border-radius: 999px;
   border: 1px solid #cbd5e1;
   background: #eef2fb;
   color: #1d285c;
-  font-size: 0.8rem;
+  font-size: 0.72rem;
   font-weight: 700;
   cursor: pointer;
   white-space: nowrap;
@@ -3498,41 +3501,41 @@ h1, h2, h3, h4 {
 }
 
 .reminder-item-row {
-  font-size: 1.02rem;
-  line-height: 1.38;
-  padding: 10px 0;
+  font-size: 0.85rem;
+  line-height: 1.32;
+  padding: 6px 0;
   border-top: 1px solid #e5e9f2;
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  gap: 10px;
+  gap: 8px;
 }
 .reminder-item-main {
   flex: 1;
   min-width: 0;
 }
 .reminder-item-meta {
-  font-size: 0.8rem;
+  font-size: 0.72rem;
   color: #5b667a;
-  margin-top: 3px;
+  margin-top: 2px;
 }
 
 .btn-reminder-done {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 5px;
-  padding: 7px 12px;
-  border-radius: 9px;
+  gap: 4px;
+  padding: 5px 9px;
+  border-radius: 8px;
   border: none;
   background: #16804d;
   color: #ffffff;
-  font-size: 0.82rem;
+  font-size: 0.74rem;
   font-weight: 700;
   cursor: pointer;
   white-space: nowrap;
   flex-shrink: 0;
-  box-shadow: 0 2px 6px rgba(22, 128, 77, 0.28);
+  box-shadow: 0 2px 5px rgba(22, 128, 77, 0.25);
   transition: background 0.14s ease, transform 0.1s ease;
 }
 .btn-reminder-done:hover {
@@ -3577,16 +3580,67 @@ h1, h2, h3, h4 {
 
 @media (max-width: 520px) {
   .reminders-hero-title {
-    font-size: 1.55rem;
+    font-size: 1.3rem;
   }
   .reminders-close-btn {
-    width: 46px;
-    height: 46px;
-    font-size: 1.65rem;
+    width: 32px;
+    height: 32px;
+    font-size: 1.05rem;
   }
   .reminder-area-card {
-    padding: 14px 14px;
+    padding: 9px 11px;
   }
+}
+
+/* Botones de Notas unificados en rojo + campanita + input numérico Merienda */
+.btn-banner.btn-novedades,
+.btn-notas-red {
+  position: relative;
+  overflow: visible !important;
+  background: var(--ma-red) !important;
+  color: #ffffff !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.45) !important;
+  font-weight: 700;
+}
+.btn-notas-red:hover,
+.btn-banner.btn-novedades:hover {
+  filter: brightness(1.08);
+}
+.merienda-num-input {
+  width: 78px;
+  text-align: center;
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: var(--ma-heading);
+  background: var(--ma-surface-soft);
+  border: 2px solid var(--ma-border);
+  border-radius: 10px;
+  padding: 5px 6px;
+  -moz-appearance: textfield;
+}
+.merienda-num-input::-webkit-outer-spin-button,
+.merienda-num-input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+.merienda-num-input:focus {
+  outline: none;
+  border-color: var(--ma-navy);
+  background: var(--ma-surface);
+  box-shadow: 0 0 0 3px rgba(39, 53, 118, 0.18);
+}
+.manual-search-heading {
+  margin: -2px 0 4px;
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: var(--ma-heading);
+}
+.festive-hat-icon {
+  display: inline-block;
+  width: 22px;
+  height: 22px;
+  vertical-align: -3px;
+  margin-right: 4px;
 }
 
 /* 6. Código de Conducta (1 tarjeta fija con 10 normas) & Encabezados centrados en Institucional */
@@ -3720,7 +3774,21 @@ h1, h2, h3, h4 {
   <section id="auth-screen" class="auth-screen" aria-label="Ingreso">
     <div class="auth-card">
       <div class="auth-brand">
-        <h1 class="auth-title">Obra Bañadores</h1>
+        <h1 class="auth-title" style="display:inline-flex;align-items:center;justify-content:center;gap:7px;">
+          <span>Obra Bañadores</span>
+          <svg width="28" height="28" viewBox="0 0 36 36" fill="none" aria-hidden="true" style="flex-shrink:0;filter:drop-shadow(0 2px 4px rgba(0,0,0,0.16));">
+            <polygon points="18,2 19.6,5.8 23.7,6.1 20.6,8.8 21.5,12.8 18,10.6 14.5,12.8 15.4,8.8 12.3,6.1 16.4,5.8" fill="#fbbf24" stroke="#d97706" stroke-width="0.7" stroke-linejoin="round"/>
+            <path d="M18 9.5L11 18h14L18 9.5z" fill="#16a34a"/>
+            <path d="M18 14.5L9 24h18l-9-9.5z" fill="#15803d"/>
+            <path d="M18 20L7 30h22L18 20z" fill="#166534"/>
+            <rect x="15.8" y="30" width="4.4" height="4.5" rx="1" fill="#92400e"/>
+            <circle cx="15.5" cy="17.5" r="1.4" fill="#ef4444"/>
+            <circle cx="20.5" cy="21" r="1.4" fill="#fbbf24"/>
+            <circle cx="14" cy="25.5" r="1.5" fill="#38bdf8"/>
+            <circle cx="21.5" cy="27" r="1.5" fill="#ef4444"/>
+            <circle cx="18" cy="23.5" r="1.2" fill="#ffffff"/>
+          </svg>
+        </h1>
         <p class="auth-location">— Salta —</p>
       </div>
 
@@ -3793,7 +3861,7 @@ h1, h2, h3, h4 {
   <div id="app-shell" class="app-shell" hidden>
     <aside class="sidebar" aria-label="Menú principal">
       <div class="sidebar-brand sidebar-brand--text-only">
-        <span class="brand-obra">Obra Bañadores</span>
+        <span class="brand-obra">Obra Bañadores<svg class="festive-hat-icon" viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M5 20C7 11 13 6 20 8c2.2.7 3.8 2.2 4.3 4.2-3.4-1.3-6.6-.7-9 1.6-2 2-3 4.2-3.4 6.2H5z" fill="#ef4444" stroke="#b91c1c" stroke-width="1"/><rect x="3.5" y="19" width="14" height="4" rx="2" fill="#ffffff" stroke="#e2e8f0" stroke-width="0.8"/><circle cx="24" cy="12.5" r="2.6" fill="#ffffff" stroke="#e2e8f0" stroke-width="0.8"/></svg></span>
         <span class="brand-city">— Salta —</span>
       </div>
 
@@ -3863,7 +3931,7 @@ h1, h2, h3, h4 {
         <div class="topbar-blue-inner">
           <div></div>
           <div class="topbar-center">
-            <strong class="topbar-brand-name">Obra Bañadores</strong>
+            <strong class="topbar-brand-name">Obra Bañadores<svg class="festive-hat-icon" viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M5 20C7 11 13 6 20 8c2.2.7 3.8 2.2 4.3 4.2-3.4-1.3-6.6-.7-9 1.6-2 2-3 4.2-3.4 6.2H5z" fill="#ef4444" stroke="#b91c1c" stroke-width="1"/><rect x="3.5" y="19" width="14" height="4" rx="2" fill="#ffffff" stroke="#e2e8f0" stroke-width="0.8"/><circle cx="24" cy="12.5" r="2.6" fill="#ffffff" stroke="#e2e8f0" stroke-width="0.8"/></svg></strong>
             <span class="topbar-brand-sub">— Salta —</span>
           </div>
           <div class="topbar-right-menu">
@@ -3916,7 +3984,7 @@ h1, h2, h3, h4 {
         <!-- ================================================================ -->
         <section id="view-entregas" class="view active">
           <div class="view-header">
-            <h2>Ropería</h2>
+            <h2>Ropería 🎄</h2>
           </div>
           <div class="summary-banner">
             <div class="summary-headline">
@@ -4405,7 +4473,7 @@ h1, h2, h3, h4 {
             </button>
             <button type="button" class="insumos-quick-btn insumos-quick-btn--toallones" data-jump-sec="sec-insumos-toallones" data-jump-sec-key="toallones">
               <span class="insumos-card-art" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><line x1="4" y1="9" x2="20" y2="9"/><line x1="4" y1="15" x2="20" y2="15"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+                <svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4" width="17" height="4.8" rx="2"/><line x1="7" y1="6.4" x2="17" y2="6.4"/><rect x="3.5" y="9.8" width="17" height="4.8" rx="2"/><line x1="7" y1="12.2" x2="17" y2="12.2"/><rect x="3.5" y="15.6" width="17" height="4.8" rx="2"/><line x1="7" y1="18" x2="17" y2="18"/></svg>
               </span>
               <span class="insumos-card-label">Toallones</span>
               <span id="quick-badge-toallones" class="quick-notif-dot" hidden>0</span>
@@ -4428,7 +4496,7 @@ h1, h2, h3, h4 {
                 </div>
                 <button type="button" class="btn-banner" data-insumos-pdf="merienda">📄 PDF</button>
                 <button type="button" class="btn-banner btn-novedades" data-open-section-nota="Merienda">
-                  <span>📝 Notas</span>
+                  <span>🔔 Notas</span>
                   <span id="nota-badge-merienda" class="novedad-badge" hidden>0</span>
                 </button>
                 <button type="button" id="btn-add-merienda-card" class="btn-banner btn-banner--solid">+ Cargar</button>
@@ -4454,6 +4522,7 @@ h1, h2, h3, h4 {
                   <button type="button" id="btn-frio-next-day" class="date-nav-btn" aria-label="Día siguiente">›</button>
                 </div>
                 <button type="button" class="btn-banner" data-insumos-pdf="freezer_heladera">📄 PDF</button>
+                <button type="button" id="btn-toggle-frio-list" class="btn-banner btn-banner--solid" aria-expanded="false">Ver (3)</button>
               </div>
             </div>
             <div class="insumos-section-body">
@@ -4476,7 +4545,7 @@ h1, h2, h3, h4 {
                 </div>
                 <button type="button" class="btn-banner" data-insumos-pdf="general">📄 PDF</button>
                 <button type="button" id="btn-almacen-notas" class="btn-banner btn-novedades">
-                  <span>📝 Notas</span>
+                  <span>🔔 Notas</span>
                   <span id="almacen-notas-badge" class="novedad-badge" hidden>0</span>
                 </button>
                 <button type="button" id="btn-add-almacen-item" class="btn-banner btn-banner--solid">+ Cargar</button>
@@ -4564,7 +4633,7 @@ h1, h2, h3, h4 {
                 </div>
                 <button type="button" class="btn-banner" data-insumos-pdf="toallones">📄 PDF</button>
                 <button type="button" class="btn-banner btn-novedades" data-open-section-nota="Lavado de toallones">
-                  <span>📝 Notas</span>
+                  <span>🔔 Notas</span>
                   <span id="nota-badge-toallones" class="novedad-badge" hidden>0</span>
                 </button>
               </div>
@@ -4597,15 +4666,7 @@ h1, h2, h3, h4 {
           <div class="view-header">
             <div class="inst-title-group">
               <h2>Institucional</h2>
-              <p class="inst-subtitle">(Agenda, manual, código de conducta, fotos, videos y organigrama)</p>
-            </div>
-            <div id="manual-admin-actions" class="view-header-actions" hidden>
-              <label class="btn btn-primary btn-sm file-btn">
-                <span data-ui-icon="plus"></span>
-                <span>Subir / Cambiar Manual PDF</span>
-                <input type="file" id="input-upload-manual" accept="application/pdf,.pdf" hidden />
-              </label>
-              <button type="button" id="btn-delete-manual" class="btn btn-danger-outline btn-sm" hidden>Quitar Manual</button>
+              <p class="inst-subtitle">(Agenda, organigrama, manual, código de conducta, fotos y videos)</p>
             </div>
           </div>
 
@@ -4660,28 +4721,34 @@ h1, h2, h3, h4 {
           <div id="sec-inst-organigrama" class="card" style="scroll-margin-top:74px;">
             <div class="inst-centered-header">
               <h3 class="card-title inst-sec-title">🏛️ Organigrama</h3>
-              <div id="organigrama-admin-actions" style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;" hidden>
-                <button type="button" id="btn-add-org-extra" class="btn btn-outline btn-sm">+ Agregar cargo</button>
-                <button type="button" id="btn-save-organigrama" class="btn btn-primary btn-sm">Guardar nombres</button>
-              </div>
             </div>
             <div id="organigrama-pyramid-wrap"></div>
+            <div id="organigrama-admin-actions" style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:12px;" hidden>
+              <button type="button" id="btn-add-org-extra" class="btn btn-outline btn-sm">+ Agregar cargo</button>
+              <button type="button" id="btn-save-organigrama" class="btn btn-primary btn-sm">Guardar nombres</button>
+            </div>
           </div>
 
-          <!-- 3. MANUAL DE PROCEDIMIENTO (BUSCADOR + MANUAL PRINCIPAL · CENTRADO) -->
+          <!-- 3. MANUAL DE PROCEDIMIENTO (BOTONES MANUAL + BUSCADOR EN NEGRITA · CENTRADO) -->
           <div id="sec-inst-manual" class="card" style="scroll-margin-top:74px;">
             <div class="inst-centered-header" style="margin-bottom:8px;">
               <h3 class="card-title inst-sec-title">📖 Manual de Procedimiento</h3>
-              <p class="muted-text" style="margin:0;font-size:0.82rem;">🔍 Buscador de instrucciones</p>
+              <div id="manual-admin-actions" class="view-header-actions" style="justify-content:center;" hidden>
+                <label class="btn btn-primary btn-sm file-btn">
+                  <span data-ui-icon="plus"></span>
+                  <span>Subir / Cambiar Manual PDF</span>
+                  <input type="file" id="input-upload-manual" accept="application/pdf,.pdf" hidden />
+                </label>
+                <button type="button" id="btn-delete-manual" class="btn btn-danger-outline btn-sm" hidden>Quitar Manual</button>
+              </div>
+              <p class="manual-search-heading">🔍 Buscador de instrucciones</p>
             </div>
             <div class="search-box">
               <span class="search-icon" data-ui-icon="search"></span>
               <input type="search" id="manual-keyword-search" placeholder="Escribí una palabra clave (ej. té, merienda, limpieza, ropa, horarios)..." autocomplete="off" />
               <button type="button" id="btn-clear-manual-search" class="search-clear" hidden aria-label="Limpiar búsqueda">×</button>
             </div>
-            <div id="manual-search-status" class="muted-text" style="font-size:0.8rem;margin-top:6px;text-align:center;">
-              Buscá directo en el Manual y en todos los Anexos sin tener que leer todo completo.
-            </div>
+            <div id="manual-search-status" class="muted-text" hidden style="font-size:0.8rem;margin-top:6px;text-align:center;"></div>
             <div id="manual-search-results" class="manual-search-results" hidden></div>
           </div>
 
@@ -12251,6 +12318,7 @@ window.RoperiaPDF = (() => {
     agendaSelectedDate: todayISO(),
     remindersShownThisSession: false,
     almacenGeneralExpanded: false,
+    frioExpanded: false,
     stockCardExpanded: {},
     statsListExpanded: {},
     activeNotaSection: 'Almacén General',
@@ -13930,12 +13998,13 @@ window.RoperiaPDF = (() => {
     if (!rawQ) {
       resultsEl.hidden = true;
       resultsEl.innerHTML = '';
-      const totalDocs = (state.manualRecord ? 1 : 0) + state.anexosList.length;
-      statusEl.textContent = totalDocs
-        ? `Listo para buscar palabras clave en ${totalDocs} documento(s) cargado(s).`
-        : 'Subí el Manual o Anexos en PDF para buscar instrucciones por palabra clave.';
+      if (statusEl) {
+        statusEl.hidden = true;
+        statusEl.textContent = '';
+      }
       return;
     }
+    if (statusEl) statusEl.hidden = false;
 
     const norm = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
     const qNorm = norm(rawQ);
@@ -14513,10 +14582,6 @@ window.RoperiaPDF = (() => {
          </div>`
       : '';
 
-    const updatedInfo = state.organigrama && state.organigrama.updated_by
-      ? `<p class="muted-text" style="text-align:center;font-size:0.78rem;margin:10px 0 0;">Tocá cualquier área de abajo para ampliarla · Última actualización: ${escapeHtml(state.organigrama.updated_by)}${state.organigrama.updated_at ? ` · ${new Date(state.organigrama.updated_at).toLocaleDateString('es-AR')}` : ''}</p>`
-      : '<p class="muted-text" style="text-align:center;font-size:0.78rem;margin:10px 0 0;">Tocá cualquiera de las 4 áreas de la base para ampliar y ver o cargar referente e integrantes.</p>';
-
     wrap.innerHTML = `
       <div class="org-pyramid">
         ${buildNodeHtml('presidente', 'Presidente de Obra', org.presidente.person)}
@@ -14532,8 +14597,7 @@ window.RoperiaPDF = (() => {
           ${org.areas.map((a) => buildAreaCardHtml('area', a)).join('')}
         </div>
         ${extrasHtml}
-      </div>
-      ${updatedInfo}`;
+      </div>`;
 
     wrap.querySelectorAll('[data-open-org-area]').forEach((cardBtn) => {
       cardBtn.onclick = () => {
@@ -15713,8 +15777,8 @@ window.RoperiaPDF = (() => {
         <div class="stock-card-actions">
           <button type="button" class="btn btn-primary btn-xs" data-fr-add="${card.id}">+ Cargar</button>
           <button type="button" class="btn btn-outline btn-xs" data-fr-toggle-list="${card.id}" aria-expanded="${isExpanded}">${isExpanded ? 'Contraer' : `Ver lista${items.length ? ` (${items.length})` : ''}`}</button>
-          <button type="button" class="btn btn-outline btn-xs" data-open-section-nota="${escapeHtml(card.label)}">
-            <span>📝 Notas</span>${noteCount > 0 ? `<span class="note-dot-badge">${noteCount > 9 ? '9+' : noteCount}</span>` : ''}
+          <button type="button" class="btn btn-xs btn-notas-red" data-open-section-nota="${escapeHtml(card.label)}">
+            <span>🔔 Notas</span>${noteCount > 0 ? `<span class="note-dot-badge">${noteCount > 9 ? '9+' : noteCount}</span>` : ''}
           </button>
         </div>
       </div>`;
@@ -15810,11 +15874,7 @@ window.RoperiaPDF = (() => {
             <div class="merienda-card-title">${escapeHtml(item.name)}</div>
             <div class="merienda-card-unit">${merDate === today ? 'Retirado hoy' : `Retirado ${formatShortAR(merDate)}`} (${escapeHtml(item.unit || 'u.')})${escapeHtml(stockHint)}</div>
           </div>
-          <div class="merienda-stepper">
-            <button type="button" class="merienda-step-btn" data-alm-delta="-1" data-alm-id="${item.id}" data-alm-sec="merienda" ${qty <= 0 ? 'disabled style="opacity:0.4;"' : ''} aria-label="Restar">−</button>
-            <span class="merienda-step-val">${qty}</span>
-            <button type="button" class="merienda-step-btn merienda-step-btn--plus" data-alm-delta="1" data-alm-id="${item.id}" data-alm-sec="merienda" aria-label="Sumar retiro">+</button>
-          </div>
+          <input type="number" inputmode="numeric" pattern="[0-9]*" min="0" step="1" class="merienda-num-input" data-mer-num-id="${item.id}" data-mer-prev="${qty}" value="${qty}" aria-label="Cantidad de ${escapeHtml(item.name)}" />
           <div style="display:flex;gap:10px;align-items:center;justify-content:center;">
             <button type="button" class="btn-link" style="font-size:0.75rem;" data-alm-edit="${item.id}">✏️ Editar</button>
             <button type="button" class="btn-link" style="font-size:0.75rem;color:var(--ma-red);" data-alm-del="${item.id}">Quitar</button>
@@ -15822,13 +15882,19 @@ window.RoperiaPDF = (() => {
         </div>`;
     }).join('');
 
-    // 2. Freezer y Heladera (Freezer Cocina, Freezer Oficina y Heladera)
+    // 2. Freezer y Heladera (Freezer Cocina, Freezer Oficina y Heladera · colapsado en 1 tarjeta con botón Ver)
     const frGrid = document.getElementById('almacen-freezers-grid');
     const frioIds = ['freezer-cocina', 'freezer-oficina', 'heladera-principal'];
     const frioCards = frioIds
       .map((id) => freezers.find((f) => f.id === id))
       .filter(Boolean);
-    frGrid.innerHTML = frioCards.map((c) => renderStockCardHtml(c, {
+    const visibleFrioCards = state.frioExpanded ? frioCards : frioCards.slice(0, 1);
+    const toggleFrioBtn = document.getElementById('btn-toggle-frio-list');
+    if (toggleFrioBtn) {
+      toggleFrioBtn.textContent = state.frioExpanded ? 'Contraer' : `Ver (${frioCards.length})`;
+      toggleFrioBtn.setAttribute('aria-expanded', String(state.frioExpanded));
+    }
+    frGrid.innerHTML = visibleFrioCards.map((c) => renderStockCardHtml(c, {
       icon: c.id === 'heladera-principal' ? '🧊' : '❄️',
       showExpiry: c.id !== 'heladera-principal'
     })).join('');
@@ -15974,10 +16040,6 @@ window.RoperiaPDF = (() => {
             <input type="number" inputmode="numeric" pattern="[0-9]*" min="0" step="1" class="toallones-num-input" id="toal-input-lavados" value="${t.lavados}" aria-label="Cantidad lavados" />
             <button type="button" class="btn btn-outline btn-xs" data-toal-move="dirty_to_clean" ${t.sin_lavar <= 0 ? 'disabled style="opacity:0.4;"' : ''}>Lavar todos directo ✓</button>
           </div>
-        </div>
-        <div class="toallones-save-row">
-          <span class="muted-text" style="margin:0;font-size:0.78rem;">🔢 Tocá cada número para escribir la cantidad directa con el teclado numérico.</span>
-          <button type="button" id="btn-save-toallones-nums" class="btn btn-primary btn-sm">Guardar cantidades</button>
         </div>`;
     }
 
@@ -16153,16 +16215,44 @@ window.RoperiaPDF = (() => {
         await loadAllData();
       } catch (err) { toast(err.message); }
     };
-    const btnSaveToal = document.getElementById('btn-save-toallones-nums');
-    if (btnSaveToal) btnSaveToal.onclick = saveToallonesInputs;
+    // Auto-guardado de tarjetas de Merienda con teclado numérico directo
+    viewEl.querySelectorAll('[data-mer-num-id]').forEach((inp) => {
+      const commitMerInput = async () => {
+        const id = inp.getAttribute('data-mer-num-id');
+        const prev = Math.max(0, parseInt(inp.getAttribute('data-mer-prev'), 10) || 0);
+        const next = Math.max(0, parseInt(inp.value, 10) || 0);
+        inp.value = next;
+        const delta = next - prev;
+        if (delta === 0) return;
+        inp.setAttribute('data-mer-prev', String(next));
+        try {
+          await DB.adjustAlmacenItemQty(id, delta, '', state.meriendaDate || todayISO());
+          await loadAllData();
+        } catch (err) {
+          toast(err.message);
+          inp.value = prev;
+          inp.setAttribute('data-mer-prev', String(prev));
+        }
+      };
+      inp.addEventListener('focus', () => { try { inp.select(); } catch (_) {} });
+      inp.addEventListener('change', commitMerInput);
+      inp.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          inp.blur();
+        }
+      });
+    });
+
     ['toal-input-sin-lavar', 'toal-input-en-proceso', 'toal-input-lavados'].forEach((id) => {
       const inp = document.getElementById(id);
       if (!inp) return;
       inp.addEventListener('focus', () => { try { inp.select(); } catch (_) {} });
+      inp.addEventListener('change', saveToallonesInputs);
       inp.addEventListener('keydown', (e) => {
         if (e.key === 'Enter') {
           e.preventDefault();
-          saveToallonesInputs();
+          inp.blur();
         }
       });
     });
@@ -17899,13 +17989,21 @@ window.RoperiaPDF = (() => {
       });
     }
 
-    // Accesos rápidos de secciones en Insumos (y limpiar globito al visitar o tocar)
+    const toggleFrioBtn = document.getElementById('btn-toggle-frio-list');
+    if (toggleFrioBtn) {
+      toggleFrioBtn.onclick = () => {
+        state.frioExpanded = !state.frioExpanded;
+        renderAlmacenView();
+      };
+    }
+
+    // Accesos rápidos de secciones en Insumos e Institucional (salto instantáneo sin animación lenta)
     document.querySelectorAll('[data-jump-sec]').forEach((btn) => {
       btn.onclick = () => {
         const secKey = btn.getAttribute('data-jump-sec-key');
         if (secKey) markInsumosSectionSeen(secKey);
         const target = document.getElementById(btn.getAttribute('data-jump-sec'));
-        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        if (target) target.scrollIntoView({ behavior: 'auto', block: 'start' });
       };
     });
     document.querySelectorAll('[data-mark-sec-seen]').forEach((btn) => {
