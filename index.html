@@ -11,12 +11,12 @@
 
   <title>Obra Bañadores</title>
 
-  <link rel="manifest" href="/manifest.webmanifest?v=31" />
-  <link rel="shortcut icon" href="/favicon.ico?v=31" />
-  <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png?v=31" />
-  <link rel="icon" type="image/png" sizes="512x512" href="/icons/icon-512.png?v=31" />
-  <link rel="icon" type="image/svg+xml" href="/icons/icon.svg?v=31" />
-  <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png?v=31" />
+  <link rel="manifest" href="/manifest.webmanifest?v=32" />
+  <link rel="shortcut icon" href="/favicon.ico?v=32" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png?v=32" />
+  <link rel="icon" type="image/png" sizes="512x512" href="/icons/icon-512.png?v=32" />
+  <link rel="icon" type="image/svg+xml" href="/icons/icon.svg?v=32" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png?v=32" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -2742,8 +2742,12 @@ h1, h2, h3, h4 {
 }
 .agenda-day-num {
   font-size: 0.86rem;
-  font-weight: 700;
+  font-weight: 600;
+  color: #475569;
   line-height: 1.1;
+}
+[data-theme="dark"] .agenda-day-num {
+  color: #cbd5e1;
 }
 .agenda-day-cell--other {
   opacity: 0.42;
@@ -3409,9 +3413,12 @@ h1, h2, h3, h4 {
   gap: 10px;
 }
 .reminders-topbar {
+  position: relative;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
+  text-align: center;
+  padding: 0 42px;
   gap: 10px;
   width: 100%;
 }
@@ -3422,13 +3429,19 @@ h1, h2, h3, h4 {
   letter-spacing: 0.01em;
   margin: 0;
   line-height: 1.15;
+  text-align: center;
 }
 .reminders-hero-sub {
-  font-size: 0.8rem;
-  color: rgba(255, 255, 255, 0.88);
-  margin: 2px 0 0;
+  font-size: 0.82rem;
+  color: rgba(255, 255, 255, 0.92);
+  margin: 3px 0 0;
+  text-align: center;
 }
 .reminders-close-btn {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
   width: 34px;
   height: 34px;
   border-radius: 50%;
@@ -3885,36 +3898,74 @@ h1, h2, h3, h4 {
 #view-almacen .insumos-section-banner .insumos-banner-actions .date-mini-bar {
   flex: 1 0 100%;
   margin-bottom: 2px;
-  background: var(--ma-surface);
-  border: 1px solid var(--ma-border);
+  background: #ffffff !important;
+  border: 1.5px solid #cbd5e1 !important;
   justify-content: space-between;
 }
 #view-almacen .insumos-section-banner .date-input-dark,
-#view-almacen .insumos-section-banner .date-nav-btn {
-  color: var(--ma-heading) !important;
+#view-almacen .insumos-section-banner .date-mini-bar .date-input-dark {
+  color: #1d285c !important;
+  -webkit-text-fill-color: #1d285c !important;
+  color-scheme: light !important;
+  font-weight: 700 !important;
+  opacity: 1 !important;
 }
-#view-almacen .insumos-section-banner .date-input-dark::-webkit-calendar-picker-indicator {
-  filter: none;
-  opacity: 0.7;
+#view-almacen .insumos-section-banner .date-nav-btn,
+#view-almacen .insumos-section-banner .date-mini-bar .date-nav-btn {
+  color: #1d285c !important;
+  -webkit-text-fill-color: #1d285c !important;
+  font-weight: 900 !important;
 }
-[data-theme="dark"] #view-almacen .insumos-section-banner .date-input-dark::-webkit-calendar-picker-indicator {
-  filter: invert(1);
+#view-almacen .insumos-section-banner .date-input-dark::-webkit-calendar-picker-indicator,
+#view-almacen .insumos-section-banner .date-mini-bar .date-input-dark::-webkit-calendar-picker-indicator {
+  filter: none !important;
+  opacity: 0.85 !important;
 }
 #view-almacen .insumos-section-banner .btn-banner,
 #view-almacen .insumos-section-banner .btn-banner--solid,
 #view-almacen .insumos-section-banner .btn-banner.btn-novedades {
   flex: 1 1 0;
   white-space: nowrap;
-  background: var(--ma-surface) !important;
-  color: var(--ma-heading) !important;
-  border: 1px solid var(--ma-border) !important;
-  font-weight: 700;
+  background: #ffffff !important;
+  color: #1d285c !important;
+  -webkit-text-fill-color: #1d285c !important;
+  border: 1.5px solid #cbd5e1 !important;
+  font-weight: 700 !important;
+}
+#view-almacen .insumos-section-banner .btn-banner *,
+#view-almacen .insumos-section-banner .btn-banner--solid *,
+#view-almacen .insumos-section-banner .btn-banner.btn-novedades * {
+  color: #1d285c !important;
+  -webkit-text-fill-color: #1d285c !important;
+}
+#view-almacen .insumos-section-banner .btn-banner .novedad-badge {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
 }
 #view-almacen .insumos-section-banner .btn-banner:hover,
 #view-almacen .insumos-section-banner .btn-banner--solid:hover,
 #view-almacen .insumos-section-banner .btn-banner.btn-novedades:hover {
   background: var(--ma-navy-soft) !important;
   border-color: var(--ma-navy) !important;
+}
+[data-theme="dark"] #view-almacen .insumos-section-banner .insumos-banner-actions .date-mini-bar,
+[data-theme="dark"] #view-almacen .insumos-section-banner .btn-banner,
+[data-theme="dark"] #view-almacen .insumos-section-banner .btn-banner--solid,
+[data-theme="dark"] #view-almacen .insumos-section-banner .btn-banner.btn-novedades {
+  background: #1e293b !important;
+  border-color: #475569 !important;
+  color: #f8fafc !important;
+  -webkit-text-fill-color: #f8fafc !important;
+}
+[data-theme="dark"] #view-almacen .insumos-section-banner .btn-banner *,
+[data-theme="dark"] #view-almacen .insumos-section-banner .date-input-dark,
+[data-theme="dark"] #view-almacen .insumos-section-banner .date-nav-btn {
+  color: #f8fafc !important;
+  -webkit-text-fill-color: #f8fafc !important;
+  color-scheme: dark !important;
+}
+[data-theme="dark"] #view-almacen .insumos-section-banner .date-input-dark::-webkit-calendar-picker-indicator {
+  filter: invert(1) brightness(1.8) !important;
 }
 .period-tabs--oneline {
   display: flex;
