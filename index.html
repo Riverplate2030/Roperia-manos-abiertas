@@ -3785,7 +3785,7 @@ h1, h2, h3, h4 {
   <section id="auth-screen" class="auth-screen" aria-label="Ingreso">
     <div class="auth-card">
       <div class="auth-brand">
-        <p style="margin:0 0 2px;font-size:0.86rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--ma-muted);">Bienvenido</p>
+        <p style="margin:0 0 3px;font-size:1.15rem;font-weight:800;letter-spacing:0.06em;text-transform:uppercase;color:var(--ma-heading);">Bienvenido</p>
         <h1 class="auth-title">Obra Bañadores</h1>
         <p class="auth-location">— Salta —</p>
         <div style="display:flex;align-items:flex-end;justify-content:center;margin-top:8px;" aria-hidden="true">
@@ -4851,23 +4851,23 @@ h1, h2, h3, h4 {
             <div class="stats-sticky-header-row">
               <h2>Estadísticas</h2>
               <details id="stats-jump-dropdown" class="stats-jump-dropdown">
-                <summary class="btn btn-primary btn-sm stats-jump-trigger">📊 Ir a sección ▾</summary>
+                <summary class="btn btn-primary btn-sm stats-jump-trigger">Ir a sección ▾</summary>
                 <div class="stats-jump-menu">
-                  <div class="stats-jump-group-title">👕 ROPERÍA</div>
+                  <div class="stats-jump-group-title">ROPERÍA</div>
                   <button type="button" class="stats-jump-item" data-stats-jump="sec-stats-roperia">Resumen general de Ropería</button>
                   <button type="button" class="stats-jump-item" data-stats-jump="sec-stats-gender">Clasificación por Género</button>
                   <button type="button" class="stats-jump-item" data-stats-jump="sec-stats-ages">Personas por Rango de Edades</button>
                   <button type="button" class="stats-jump-item" data-stats-jump="sec-stats-donut">Distribución por Prenda (%)</button>
                   <button type="button" class="stats-jump-item" data-stats-jump="sec-stats-hbar">Prendas por Tipo</button>
                   <button type="button" class="stats-jump-item" data-stats-jump="sec-stats-annual">Evolución Mensual y Anual</button>
-                  <div class="stats-jump-group-title">📦 INSUMOS</div>
-                  <button type="button" class="stats-jump-item" data-stats-jump="sec-stats-merienda">☕ Merienda</button>
-                  <button type="button" class="stats-jump-item" data-stats-jump="sec-stats-frio">❄️ Freezer y Heladera</button>
-                  <button type="button" class="stats-jump-item" data-stats-jump="sec-stats-general">🥫 Almacén General</button>
-                  <button type="button" class="stats-jump-item" data-stats-jump="sec-stats-limpieza">🧴 Limpieza y Perfumería</button>
-                  <button type="button" class="stats-jump-item" data-stats-jump="sec-stats-bandejas">🍱 Bandeja de comida</button>
-                  <button type="button" class="stats-jump-item" data-stats-jump="sec-stats-toallones">🧺 Lavado de Toallones</button>
-                  <div class="stats-jump-group-title">📅 AGENDA</div>
+                  <div class="stats-jump-group-title">INSUMOS</div>
+                  <button type="button" class="stats-jump-item" data-stats-jump="sec-stats-merienda">Merienda</button>
+                  <button type="button" class="stats-jump-item" data-stats-jump="sec-stats-frio">Freezer y Heladera</button>
+                  <button type="button" class="stats-jump-item" data-stats-jump="sec-stats-general">Almacén General</button>
+                  <button type="button" class="stats-jump-item" data-stats-jump="sec-stats-limpieza">Limpieza y Perfumería</button>
+                  <button type="button" class="stats-jump-item" data-stats-jump="sec-stats-bandejas">Bandeja de comida</button>
+                  <button type="button" class="stats-jump-item" data-stats-jump="sec-stats-toallones">Lavado de Toallones</button>
+                  <div class="stats-jump-group-title">AGENDA</div>
                   <button type="button" class="stats-jump-item" data-stats-jump="sec-stats-agenda">Actividades y Participación</button>
                 </div>
               </details>
@@ -4877,16 +4877,16 @@ h1, h2, h3, h4 {
           <div class="card report-controls-card">
             <div class="report-top-bar">
               <div class="period-tabs period-tabs--oneline" role="tablist">
-                <button type="button" class="period-tab active" data-period="day">Día</button>
-                <button type="button" class="period-tab" data-period="week">Sem.</button>
-                <button type="button" class="period-tab" data-period="month">Mes</button>
-                <button type="button" class="period-tab" data-period="year">Año</button>
-                <button type="button" class="period-tab" data-period="range">Personalizado</button>
+                <button type="button" class="period-tab" data-period="day" hidden>Día</button>
+                <button type="button" class="period-tab" data-period="week" hidden>Sem.</button>
+                <button type="button" class="period-tab" data-period="month" hidden>Mes</button>
+                <button type="button" class="period-tab" data-period="year" hidden>Año</button>
+                <button type="button" class="period-tab active" data-period="range">Personalizado</button>
               </div>
             </div>
 
             <div class="period-inputs-row">
-              <div id="period-input-day" class="period-field-group">
+              <div id="period-input-day" class="period-field-group" hidden>
                 <label for="report-day-input">Seleccionar día</label>
                 <input type="date" id="report-day-input" class="date-input" />
               </div>
@@ -4902,7 +4902,7 @@ h1, h2, h3, h4 {
                 <label for="report-year-input">Año</label>
                 <select id="report-year-input" class="select-input"></select>
               </div>
-              <div id="period-input-range" class="period-field-group period-range-row" hidden>
+              <div id="period-input-range" class="period-field-group period-range-row">
                 <div>
                   <label for="report-from-input">Desde</label>
                   <input type="date" id="report-from-input" class="date-input" />
@@ -5727,7 +5727,7 @@ h1, h2, h3, h4 {
         <input type="hidden" id="freezer-form-id" />
         <input type="hidden" id="freezer-form-item-id" />
         <div class="field">
-          <label for="freezer-form-name">Nombre del producto *</label>
+          <label for="freezer-form-name" id="freezer-form-name-label">Nombre del producto *</label>
           <input id="freezer-form-name" type="text" required placeholder="Ej. Carne, Pollo, Pan, Yogur, Lavandina..." />
         </div>
         <div class="two-col-fields">
