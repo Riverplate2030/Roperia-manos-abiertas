@@ -11,12 +11,12 @@
 
   <title>Obra Bañadores</title>
 
-  <link rel="manifest" href="/manifest.webmanifest?v=25" />
-  <link rel="shortcut icon" href="/favicon.ico?v=25" />
-  <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png?v=25" />
-  <link rel="icon" type="image/png" sizes="512x512" href="/icons/icon-512.png?v=25" />
-  <link rel="icon" type="image/svg+xml" href="/icons/icon.svg?v=25" />
-  <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png?v=25" />
+  <link rel="manifest" href="/manifest.webmanifest?v=26" />
+  <link rel="shortcut icon" href="/favicon.ico?v=26" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png?v=26" />
+  <link rel="icon" type="image/png" sizes="512x512" href="/icons/icon-512.png?v=26" />
+  <link rel="icon" type="image/svg+xml" href="/icons/icon.svg?v=26" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png?v=26" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -479,26 +479,26 @@ h1, h2, h3, h4 {
 }
 .date-nav-pill:hover { background: rgba(255,255,255,0.38); }
 
-.garment-pills-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 9px; }
+.garment-pills-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 7px; }
 .garment-stat-pill {
-  background: rgba(255, 255, 255, 0.14); border: 1.5px solid rgba(255, 255, 255, 0.28);
-  border-radius: 12px; padding: 10px 6px;
-  display: flex; flex-direction: column; align-items: center; text-align: center; gap: 5px;
-  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.14);
+  background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 10px; padding: 7px 4px;
+  display: flex; flex-direction: column; align-items: center; text-align: center; gap: 3px;
 }
-.garment-stat-pill[data-garment-key="remeras"] { background: linear-gradient(145deg, #2563eb 0%, #3b82f6 100%); border-color: rgba(255,255,255,0.4); }
-.garment-stat-pill[data-garment-key="pantalones"] { background: linear-gradient(145deg, #4f46e5 0%, #6366f1 100%); border-color: rgba(255,255,255,0.4); }
-.garment-stat-pill[data-garment-key="abrigo"] { background: linear-gradient(145deg, #dc2626 0%, #ef4444 100%); border-color: rgba(255,255,255,0.4); }
-.garment-stat-pill[data-garment-key="medias"] { background: linear-gradient(145deg, #059669 0%, #10b981 100%); border-color: rgba(255,255,255,0.4); }
-.garment-stat-pill[data-garment-key="ropa_interior"] { background: linear-gradient(145deg, #7c3aed 0%, #8b5cf6 100%); border-color: rgba(255,255,255,0.4); }
-.garment-stat-pill[data-garment-key="zapatillas"] { background: linear-gradient(145deg, #ea580c 0%, #f97316 100%); border-color: rgba(255,255,255,0.4); }
 .garment-stat-pill svg {
-  width: 40px; height: 40px; background: #fff; border-radius: 10px; padding: 4px;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.16);
+  width: 38px; height: 38px; background: #fff; border-radius: 9px; padding: 3px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  border: 1.5px solid rgba(255, 255, 255, 0.45);
 }
-.garment-stat-name { font-size: 0.82rem; font-weight: 700; color: #fff; line-height: 1.15; text-shadow: 0 1px 2px rgba(0,0,0,0.18); }
-.garment-stat-meta { font-size: 0.82rem; color: #fff; margin-top: 1px; }
-.garment-stat-meta strong { color: #fff; font-size: 1.4rem; font-weight: 800; line-height: 1.05; display: inline-block; text-shadow: 0 1px 3px rgba(0,0,0,0.22); }
+.garment-stat-pill[data-garment-key="remeras"] svg { background: linear-gradient(145deg, #2563eb 0%, #3b82f6 100%); }
+.garment-stat-pill[data-garment-key="pantalones"] svg { background: linear-gradient(145deg, #4f46e5 0%, #6366f1 100%); }
+.garment-stat-pill[data-garment-key="abrigo"] svg { background: linear-gradient(145deg, #dc2626 0%, #ef4444 100%); }
+.garment-stat-pill[data-garment-key="medias"] svg { background: linear-gradient(145deg, #059669 0%, #10b981 100%); }
+.garment-stat-pill[data-garment-key="ropa_interior"] svg { background: linear-gradient(145deg, #7c3aed 0%, #8b5cf6 100%); }
+.garment-stat-pill[data-garment-key="zapatillas"] svg { background: linear-gradient(145deg, #ea580c 0%, #f97316 100%); }
+.garment-stat-name { font-size: 0.78rem; font-weight: 700; color: #fff; line-height: 1.1; text-shadow: 0 1px 2px rgba(0,0,0,0.18); }
+.garment-stat-meta { font-size: 0.78rem; color: #fff; margin-top: 0; }
+.garment-stat-meta strong { color: #fff; font-size: 1.24rem; font-weight: 800; line-height: 1.05; display: inline-block; text-shadow: 0 1px 3px rgba(0,0,0,0.22); }
 .garment-stat-meta .low-stock-tag { color: #fca5a5; font-weight: 700; }
 
 /* ========================================================================== */
@@ -1066,32 +1066,31 @@ h1, h2, h3, h4 {
 .photo-zoom-body { display: flex; align-items: center; justify-content: center; padding: 20px; background: var(--ma-surface-soft); }
 .zoom-photo-img { width: 100%; max-width: 320px; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 16px; box-shadow: 0 10px 26px rgba(0,0,0,0.2); }
 
-.history-list { display: flex; flex-direction: column; gap: 12px; }
+.history-list { display: flex; flex-direction: column; gap: 7px; }
 .history-item {
-  border: 1.5px solid var(--ma-border); border-radius: 12px; padding: 14px 16px;
-  background: var(--ma-surface-soft); box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+  border: 1px solid var(--ma-border); border-radius: 9px; padding: 8px 11px;
+  background: var(--ma-surface-soft);
 }
 .history-item-head {
-  display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
-  font-size: 1.04rem; color: var(--ma-heading); font-weight: 700; margin-bottom: 10px;
+  display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+  font-size: 0.9rem; color: var(--ma-heading); font-weight: 700; margin-bottom: 4px; line-height: 1.2;
 }
 .history-item-total-pill {
-  padding: 4px 11px; border-radius: 999px;
-  background: var(--ma-navy); color: #ffffff;
-  font-size: 0.88rem; font-weight: 700; white-space: nowrap;
+  padding: 2px 8px; border-radius: 999px;
+  background: var(--ma-navy-soft); color: var(--ma-heading);
+  font-size: 0.76rem; font-weight: 700; white-space: nowrap;
 }
 .history-item-chips {
-  display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin-bottom: 5px;
 }
-.history-garment-pill {
-  display: inline-flex; align-items: center; gap: 6px;
-  padding: 6px 12px; border-radius: 9px;
-  background: var(--ma-surface); border: 1.5px solid var(--ma-border);
-  color: var(--ma-heading); font-size: 0.96rem; font-weight: 700;
+.history-garment-inline {
+  display: inline-flex; align-items: center; gap: 5px;
+  color: var(--ma-heading); font-size: 0.89rem; font-weight: 600; line-height: 1.28;
+  white-space: nowrap;
 }
-.history-garment-pill svg { width: 20px; height: 20px; flex-shrink: 0; }
+.history-garment-inline svg { width: 16px; height: 16px; flex-shrink: 0; }
 .history-item-meta {
-  font-size: 0.9rem; color: var(--ma-muted); font-weight: 500; line-height: 1.4;
+  font-size: 0.78rem; color: var(--ma-muted); font-weight: 500; line-height: 1.22;
 }
 
 .install-guide-steps .guide-block {
@@ -1934,49 +1933,97 @@ h1, h2, h3, h4 {
   scroll-margin-top: 74px;
 }
 
-/* Barra de accesos rápidos de Insumos (2 filas proporcionales: 2 arriba + 3 abajo) */
+/* Slider horizontal estilo catálogo (PedidosYa) para accesos rápidos de Insumos */
 .insumos-quick-nav {
   display: flex;
-  flex-direction: column;
-  gap: 8px;
-  margin-bottom: 14px;
+  flex-direction: row;
+  gap: 10px;
+  overflow-x: auto;
+  overflow-y: visible;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  padding: 8px 2px 10px;
+  margin-bottom: 12px;
+  scrollbar-width: none;
 }
-.insumos-quick-row {
-  display: grid;
-  gap: 8px;
-}
-.insumos-quick-row--2 {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-.insumos-quick-row--3 {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+.insumos-quick-nav::-webkit-scrollbar {
+  display: none;
 }
 .insumos-quick-btn {
   position: relative;
-  display: inline-flex;
+  flex: 0 0 96px;
+  width: 96px;
+  min-height: 102px;
+  display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  padding: 10px 8px;
-  border-radius: 10px;
-  border: none;
-  color: #ffffff !important;
-  font-size: 0.86rem;
+  gap: 7px;
+  padding: 10px 6px 9px;
+  border-radius: 16px;
+  border: 1.5px solid var(--ma-border);
+  background: var(--ma-surface);
+  color: var(--ma-heading) !important;
+  font-size: 0.78rem;
   font-weight: 700;
+  line-height: 1.15;
+  text-align: center;
   cursor: pointer;
-  box-shadow: 0 3px 8px rgba(15, 23, 42, 0.14);
-  transition: transform 0.12s ease, opacity 0.12s ease;
-  white-space: nowrap;
+  scroll-snap-align: start;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+  transition: transform 0.12s ease, box-shadow 0.14s ease, border-color 0.14s ease;
   overflow: visible;
 }
-.insumos-quick-btn > span:first-child {
+.insumos-quick-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.13);
+}
+.insumos-quick-btn:active {
+  transform: scale(0.96);
+}
+.insumos-card-art {
+  width: 50px;
+  height: 50px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 3px 8px rgba(15, 23, 42, 0.16);
+  flex-shrink: 0;
+}
+.insumos-card-art svg {
+  width: 30px;
+  height: 30px;
+  display: block;
+}
+.insumos-card-label {
+  display: block;
+  max-width: 86px;
+  white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
+.insumos-quick-btn--merienda { border-bottom: 3.5px solid #d97736; }
+.insumos-quick-btn--merienda .insumos-card-art { background: linear-gradient(135deg, #d97736 0%, #f59e0b 100%); }
+.insumos-quick-btn--frio { border-bottom: 3.5px solid #0284c7; }
+.insumos-quick-btn--frio .insumos-card-art { background: linear-gradient(135deg, #0369a1 0%, #0284c7 100%); }
+.insumos-quick-btn--general { border-bottom: 3.5px solid #273576; }
+.insumos-quick-btn--general .insumos-card-art { background: linear-gradient(135deg, #1d285c 0%, #3b528c 100%); }
+.insumos-quick-btn--limpieza { border-bottom: 3.5px solid #0f766e; }
+.insumos-quick-btn--limpieza .insumos-card-art { background: linear-gradient(135deg, #0f766e 0%, #14b8a6 100%); }
+.insumos-quick-btn--bandejas { border-bottom: 3.5px solid #be123c; }
+.insumos-quick-btn--bandejas .insumos-card-art { background: linear-gradient(135deg, #9f1239 0%, #e11d48 100%); }
+.insumos-quick-btn--toallones { border-bottom: 3.5px solid #7c3aed; }
+.insumos-quick-btn--toallones .insumos-card-art { background: linear-gradient(135deg, #5b21b6 0%, #7c3aed 100%); }
+[data-theme="dark"] .insumos-quick-btn {
+  background: var(--ma-surface);
+  border-color: var(--ma-border);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
+}
 .quick-notif-dot {
   position: absolute;
-  top: -7px;
-  right: -5px;
+  top: -6px;
+  right: -4px;
   min-width: 20px;
   height: 20px;
   padding: 0 5px;
@@ -2088,32 +2135,47 @@ h1, h2, h3, h4 {
   font-size: 0.8rem;
   color: var(--ma-muted);
 }
-.insumos-quick-btn:active { transform: scale(0.97); }
-.insumos-quick-btn--frio { background: linear-gradient(135deg, #0369a1 0%, #0284c7 100%); }
-.insumos-quick-btn--general { background: linear-gradient(135deg, #1d285c 0%, #273576 100%); }
-.insumos-quick-btn--limpieza { background: linear-gradient(135deg, #0f766e 0%, #14b8a6 100%); }
-.insumos-quick-btn--bandejas { background: linear-gradient(135deg, #9f1239 0%, #be123c 100%); }
-.insumos-quick-btn--toallones { background: linear-gradient(135deg, #5b21b6 0%, #7c3aed 100%); }
-
-/* Colores distintivos de prendas en el modal Registrar (idénticos al Resumen de Ropería) */
-.garment-tile[data-garment-key="remeras"] { background: #eff5ff; border-color: #93c5fd; }
-.garment-tile[data-garment-key="pantalones"] { background: #eef2ff; border-color: #a5b4fc; }
-.garment-tile[data-garment-key="abrigo"] { background: #fef2f2; border-color: #fca5a5; }
-.garment-tile[data-garment-key="medias"] { background: #ecfdf5; border-color: #6ee7b7; }
-.garment-tile[data-garment-key="ropa_interior"] { background: #f5f3ff; border-color: #c4b5fd; }
-.garment-tile[data-garment-key="zapatillas"] { background: #fff7ed; border-color: #fdba74; }
+/* Colores distintivos de prendas SOLO en el cuadradito del ícono (idénticos al Resumen de Ropería) */
+.garment-tile[data-garment-key] { background: var(--ma-surface); border-color: var(--ma-border); }
+.garment-tile[data-garment-key] .garment-tile-art {
+  box-shadow: 0 3px 8px rgba(15, 23, 42, 0.18);
+  border: 1.5px solid rgba(255, 255, 255, 0.35);
+}
+.garment-tile[data-garment-key="remeras"] .garment-tile-art { background: linear-gradient(145deg, #2563eb 0%, #3b82f6 100%) !important; }
+.garment-tile[data-garment-key="pantalones"] .garment-tile-art { background: linear-gradient(145deg, #4f46e5 0%, #6366f1 100%) !important; }
+.garment-tile[data-garment-key="abrigo"] .garment-tile-art { background: linear-gradient(145deg, #dc2626 0%, #ef4444 100%) !important; }
+.garment-tile[data-garment-key="medias"] .garment-tile-art { background: linear-gradient(145deg, #059669 0%, #10b981 100%) !important; }
+.garment-tile[data-garment-key="ropa_interior"] .garment-tile-art { background: linear-gradient(145deg, #7c3aed 0%, #8b5cf6 100%) !important; }
+.garment-tile[data-garment-key="zapatillas"] .garment-tile-art { background: linear-gradient(145deg, #ea580c 0%, #f97316 100%) !important; }
 .garment-tile[data-garment-key="remeras"].selected { border-color: #2563eb; box-shadow: 0 0 0 2px rgba(37,99,235,0.28); }
 .garment-tile[data-garment-key="pantalones"].selected { border-color: #4f46e5; box-shadow: 0 0 0 2px rgba(79,70,229,0.28); }
 .garment-tile[data-garment-key="abrigo"].selected { border-color: #dc2626; box-shadow: 0 0 0 2px rgba(220,38,38,0.28); }
 .garment-tile[data-garment-key="medias"].selected { border-color: #059669; box-shadow: 0 0 0 2px rgba(5,150,105,0.28); }
 .garment-tile[data-garment-key="ropa_interior"].selected { border-color: #7c3aed; box-shadow: 0 0 0 2px rgba(124,58,237,0.28); }
 .garment-tile[data-garment-key="zapatillas"].selected { border-color: #ea580c; box-shadow: 0 0 0 2px rgba(234,88,12,0.28); }
-[data-theme="dark"] .garment-tile[data-garment-key="remeras"] { background: #1e2d4d; border-color: #3b82f6; }
-[data-theme="dark"] .garment-tile[data-garment-key="pantalones"] { background: #26254d; border-color: #6366f1; }
-[data-theme="dark"] .garment-tile[data-garment-key="abrigo"] { background: #452124; border-color: #ef4444; }
-[data-theme="dark"] .garment-tile[data-garment-key="medias"] { background: #17382d; border-color: #10b981; }
-[data-theme="dark"] .garment-tile[data-garment-key="ropa_interior"] { background: #2f234c; border-color: #8b5cf6; }
-[data-theme="dark"] .garment-tile[data-garment-key="zapatillas"] { background: #452917; border-color: #f97316; }
+
+/* Campanita arriba en botón Novedades del día */
+.btn-novedades {
+  position: relative;
+  overflow: visible !important;
+}
+.novedades-bell-top {
+  position: absolute;
+  top: -11px;
+  left: 12px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 2px solid var(--ma-red);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  line-height: 1;
+  pointer-events: none;
+}
 
 /* Tarjeta compacta clickable Fichas completas dentro de los 4 cuadros superiores */
 .ficha-stat-pill--complete {
@@ -2469,39 +2531,33 @@ h1, h2, h3, h4 {
   align-items: center;
   justify-content: center;
   gap: 6px;
-  padding: 10px 8px;
+  padding: 9px 8px;
   border-radius: 10px;
   border: none;
+  background: linear-gradient(135deg, #1d285c 0%, #273576 100%);
   color: #ffffff !important;
-  font-size: 0.86rem;
+  font-size: 0.84rem;
   font-weight: 700;
   cursor: pointer;
-  box-shadow: 0 3px 8px rgba(15, 23, 42, 0.14);
-  transition: transform 0.12s ease, opacity 0.12s ease, filter 0.12s ease;
+  box-shadow: 0 3px 8px rgba(29, 40, 92, 0.22);
+  transition: transform 0.12s ease, filter 0.14s ease;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 .inst-quick-btn:hover {
-  filter: brightness(1.06);
+  filter: brightness(1.1);
 }
 .inst-quick-btn:active {
   transform: scale(0.97);
 }
-.inst-quick-btn--manual {
-  background: linear-gradient(135deg, #1d285c 0%, #273576 100%);
-}
-.inst-quick-btn--conducta {
-  background: linear-gradient(135deg, #b45309 0%, #d97706 100%);
-}
-.inst-quick-btn--fotos {
-  background: linear-gradient(135deg, #0f766e 0%, #14b8a6 100%);
-}
-.inst-quick-btn--videos {
-  background: linear-gradient(135deg, #b91c1c 0%, #dc2626 100%);
-}
+.inst-quick-btn--manual,
+.inst-quick-btn--conducta,
+.inst-quick-btn--fotos,
+.inst-quick-btn--videos,
 .inst-quick-btn--organigrama {
-  background: linear-gradient(135deg, #5b21b6 0%, #7c3aed 100%);
+  background: linear-gradient(135deg, #1d285c 0%, #273576 100%);
+  color: #ffffff !important;
 }
 
 .inst-sec-title {
@@ -2523,6 +2579,18 @@ h1, h2, h3, h4 {
 }
 .insumos-section-banner--agenda {
   background: linear-gradient(135deg, #1d285c 0%, #3b528c 100%);
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 8px;
+}
+.insumos-section-banner--agenda h3 {
+  text-align: center;
+  justify-content: center;
+}
+.insumos-section-banner--agenda .insumos-banner-actions {
+  justify-content: center;
 }
 
 .agenda-cal-bar {
@@ -2882,6 +2950,8 @@ h1, h2, h3, h4 {
   background: var(--ma-surface);
   box-shadow: 0 6px 16px rgba(22, 34, 78, 0.14);
   text-align: center;
+  display: flex;
+  flex-direction: column;
 }
 [data-theme="dark"] .org-node {
   border-color: #6082d8;
@@ -2891,8 +2961,13 @@ h1, h2, h3, h4 {
   background: linear-gradient(135deg, #1d285c 0%, #273576 100%);
   color: #ffffff;
   padding: 10px 12px;
+  min-height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
   font-weight: 800;
-  font-size: 0.96rem;
+  font-size: 0.94rem;
   letter-spacing: 0.02em;
   text-transform: uppercase;
   line-height: 1.2;
@@ -2985,6 +3060,136 @@ h1, h2, h3, h4 {
   width: 100%;
   max-width: 560px;
   justify-items: center;
+  align-items: stretch;
+}
+.org-level-row .org-node-person-body {
+  flex: 1;
+  justify-content: center;
+}
+.org-connector-branch--wide {
+  width: 78%;
+  max-width: 560px;
+}
+.org-areas-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  width: 100%;
+  max-width: 680px;
+  align-items: stretch;
+}
+.org-area-card {
+  border-radius: 11px;
+  overflow: hidden;
+  border: 1.5px solid var(--ma-navy);
+  background: var(--ma-surface);
+  box-shadow: 0 4px 12px rgba(22, 34, 78, 0.12);
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  padding: 0;
+  text-align: center;
+  font-family: inherit;
+  transition: transform 0.12s ease, box-shadow 0.14s ease, border-color 0.14s ease;
+}
+.org-area-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 16px rgba(22, 34, 78, 0.2);
+}
+.org-area-card:active {
+  transform: scale(0.97);
+}
+[data-theme="dark"] .org-area-card {
+  border-color: #6082d8;
+}
+.org-area-card-head {
+  background: linear-gradient(135deg, #1d285c 0%, #273576 100%);
+  color: #ffffff;
+  padding: 7px 5px;
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 0.76rem;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  line-height: 1.15;
+  word-break: break-word;
+}
+[data-theme="dark"] .org-area-card-head {
+  background: linear-gradient(135deg, #253675 0%, #3850a0 100%);
+}
+.org-area-card-body {
+  padding: 8px 5px 7px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  flex: 1;
+}
+.org-area-ref {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--ma-heading);
+  line-height: 1.2;
+  word-break: break-word;
+}
+.org-area-ref--empty {
+  color: var(--ma-muted);
+  font-style: italic;
+  font-weight: 500;
+}
+.org-area-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--ma-navy-soft);
+  color: var(--ma-heading);
+  font-size: 0.68rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.org-area-members-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.org-area-members-list li {
+  padding: 8px 11px;
+  border-radius: 8px;
+  background: var(--ma-surface-soft);
+  border: 1px solid var(--ma-border);
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: var(--ma-heading);
+}
+@media (max-width: 480px) {
+  .org-areas-row {
+    gap: 5px;
+  }
+  .org-area-card-head {
+    font-size: 0.64rem;
+    padding: 6px 3px;
+    min-height: 36px;
+  }
+  .org-area-card-body {
+    padding: 6px 3px;
+  }
+  .org-area-ref {
+    font-size: 0.7rem;
+  }
+  .org-area-chip {
+    font-size: 0.6rem;
+    padding: 2px 5px;
+  }
 }
 .org-extras-grid {
   display: grid;
@@ -3007,7 +3212,8 @@ h1, h2, h3, h4 {
   }
   .org-node-role-head {
     padding: 8px 6px;
-    font-size: 0.8rem;
+    min-height: 48px;
+    font-size: 0.78rem;
   }
   .org-node-person-body {
     padding: 8px 6px;
@@ -3336,61 +3542,91 @@ h1, h2, h3, h4 {
   }
 }
 
-/* 6. Código de Conducta (Tarjetas visuales con ícono) & Agenda Stats */
-.conducta-list {
+/* 6. Código de Conducta (1 tarjeta fija con 10 normas) & Encabezados centrados en Institucional */
+.inst-centered-header {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 8px;
+  margin-bottom: 12px;
 }
-.conducta-card {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  padding: 13px 15px;
+.inst-centered-header .card-title,
+.inst-centered-header .inst-sec-title {
+  text-align: center;
+  width: 100%;
+  margin: 0;
+}
+.conducta-fixed-sheet {
   border-radius: 12px;
   background: var(--ma-surface-soft);
   border: 1.5px solid var(--ma-border);
-  border-left: 5px solid #d97706;
-  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+  border-top: 4px solid var(--ma-navy);
+  padding: 6px 12px;
+  display: flex;
+  flex-direction: column;
 }
-[data-theme="dark"] .conducta-card {
-  border-left-color: #f59e0b;
+[data-theme="dark"] .conducta-fixed-sheet {
+  border-top-color: #6082d8;
 }
-.conducta-icon {
-  width: 40px;
-  height: 40px;
-  border-radius: 10px;
-  background: rgba(217, 119, 6, 0.14);
+.conducta-fixed-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 9px 2px;
+  border-bottom: 1px solid var(--ma-border);
+}
+.conducta-fixed-row:last-child {
+  border-bottom: none;
+}
+.conducta-num {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--ma-navy);
+  color: #ffffff;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.3rem;
+  font-size: 0.8rem;
+  font-weight: 800;
   flex-shrink: 0;
+  margin-top: 2px;
+}
+[data-theme="dark"] .conducta-num {
+  background: #3d5299;
 }
 .conducta-body {
   flex: 1;
   min-width: 0;
 }
-.conducta-title {
-  font-size: 1rem;
-  font-weight: 800;
+.conducta-inline-input {
+  width: 100%;
+  border: 1px solid var(--ma-border);
+  border-radius: 8px;
+  padding: 7px 10px;
+  background: var(--ma-surface);
   color: var(--ma-heading);
-  line-height: 1.25;
-  margin-bottom: 4px;
+  font-size: 0.92rem;
+  font-weight: 500;
+  line-height: 1.38;
+  resize: vertical;
+  min-height: 40px;
+}
+.conducta-inline-input:focus {
+  outline: none;
+  border-color: var(--ma-navy);
+  box-shadow: 0 0 0 2px rgba(39, 53, 118, 0.16);
 }
 .conducta-text {
-  font-size: 0.92rem;
-  color: var(--ma-text);
-  line-height: 1.48;
+  font-size: 0.94rem;
+  font-weight: 500;
+  color: var(--ma-heading);
+  line-height: 1.42;
   white-space: pre-wrap;
   word-break: break-word;
-  margin: 0;
-}
-.conducta-card-actions {
-  display: flex;
-  gap: 6px;
-  flex-shrink: 0;
-  align-items: center;
+  margin: 2px 0 0;
 }
 .stats-section-bar--agenda {
   background: linear-gradient(135deg, #5b21b6 0%, #7c3aed 100%);
@@ -3642,6 +3878,9 @@ h1, h2, h3, h4 {
         <!-- VISTA 1: JORNADA (RESUMEN AZUL + PDF ABAJO + LISTADO SIN NÚMEROS)-->
         <!-- ================================================================ -->
         <section id="view-entregas" class="view active">
+          <div class="view-header">
+            <h2>Ropería</h2>
+          </div>
           <div class="summary-banner">
             <div class="summary-headline">
               <div>
@@ -3692,7 +3931,8 @@ h1, h2, h3, h4 {
           <div class="toolbar-stacked">
             <div class="roperia-action-split">
               <button type="button" id="btn-novedades-dia" class="btn btn-accent btn-novedades">
-                <span>📝 Novedades del día</span>
+                <span class="novedades-bell-top" aria-hidden="true">🔔</span>
+                <span>Novedades del día</span>
                 <span id="novedades-badge" class="novedad-badge" hidden>0</span>
               </button>
               <button type="button" id="btn-add-person-fast" class="btn btn-primary">
@@ -4088,17 +4328,49 @@ h1, h2, h3, h4 {
             <span id="almacen-new-banner-text">🔔 Hay movimientos nuevos en Insumos.</span>
           </div>
 
-          <!-- Accesos rápidos de Insumos (2 botones más largos arriba + 3 más cortos abajo) -->
+          <!-- Slider horizontal estilo catálogo de accesos rápidos de Insumos -->
           <div class="insumos-quick-nav" aria-label="Accesos rápidos de Insumos">
-            <div class="insumos-quick-row insumos-quick-row--2">
-              <button type="button" class="insumos-quick-btn insumos-quick-btn--frio" data-jump-sec="sec-insumos-frio" data-jump-sec-key="freezer_heladera"><span>❄️ Free. y Hel.</span><span id="quick-badge-frio" class="quick-notif-dot" hidden>0</span></button>
-              <button type="button" class="insumos-quick-btn insumos-quick-btn--general" data-jump-sec="sec-insumos-general" data-jump-sec-key="general"><span>🥫 Alm. Gral.</span><span id="quick-badge-general" class="quick-notif-dot" hidden>0</span></button>
-            </div>
-            <div class="insumos-quick-row insumos-quick-row--3">
-              <button type="button" class="insumos-quick-btn insumos-quick-btn--limpieza" data-jump-sec="sec-insumos-limpieza" data-jump-sec-key="limpieza_perfumeria"><span>🧴 Limpieza</span><span id="quick-badge-limpieza" class="quick-notif-dot" hidden>0</span></button>
-              <button type="button" class="insumos-quick-btn insumos-quick-btn--bandejas" data-jump-sec="sec-insumos-bandejas" data-jump-sec-key="bandejas"><span>🍱 Bandejas</span><span id="quick-badge-bandejas" class="quick-notif-dot" hidden>0</span></button>
-              <button type="button" class="insumos-quick-btn insumos-quick-btn--toallones" data-jump-sec="sec-insumos-toallones" data-jump-sec-key="toallones"><span>🧺 Toallas</span><span id="quick-badge-toallones" class="quick-notif-dot" hidden>0</span></button>
-            </div>
+            <button type="button" class="insumos-quick-btn insumos-quick-btn--merienda" data-jump-sec="sec-insumos-merienda" data-jump-sec-key="merienda">
+              <span class="insumos-card-art" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8h1a4 4 0 0 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg>
+              </span>
+              <span class="insumos-card-label">Merienda</span>
+            </button>
+            <button type="button" class="insumos-quick-btn insumos-quick-btn--frio" data-jump-sec="sec-insumos-frio" data-jump-sec-key="freezer_heladera">
+              <span class="insumos-card-art" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="5" y1="10" x2="19" y2="10"/><line x1="9" y1="6" x2="9" y2="7"/><line x1="9" y1="14" x2="9" y2="16"/></svg>
+              </span>
+              <span class="insumos-card-label">Freezer y Hel.</span>
+              <span id="quick-badge-frio" class="quick-notif-dot" hidden>0</span>
+            </button>
+            <button type="button" class="insumos-quick-btn insumos-quick-btn--general" data-jump-sec="sec-insumos-general" data-jump-sec-key="general">
+              <span class="insumos-card-art" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+              </span>
+              <span class="insumos-card-label">Alm. Gral.</span>
+              <span id="quick-badge-general" class="quick-notif-dot" hidden>0</span>
+            </button>
+            <button type="button" class="insumos-quick-btn insumos-quick-btn--limpieza" data-jump-sec="sec-insumos-limpieza" data-jump-sec-key="limpieza_perfumeria">
+              <span class="insumos-card-art" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2h4"/><path d="M12 2v4"/><path d="M8 6h8l2 4v10a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V10Z"/><path d="M9 14h6"/><path d="M12 11v6"/></svg>
+              </span>
+              <span class="insumos-card-label">Limpieza</span>
+              <span id="quick-badge-limpieza" class="quick-notif-dot" hidden>0</span>
+            </button>
+            <button type="button" class="insumos-quick-btn insumos-quick-btn--bandejas" data-jump-sec="sec-insumos-bandejas" data-jump-sec-key="bandejas">
+              <span class="insumos-card-art" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14h18"/><path d="M5 14a7 7 0 0 1 14 0"/><path d="M2 18h20"/><path d="M12 5v2"/></svg>
+              </span>
+              <span class="insumos-card-label">Bandejas</span>
+              <span id="quick-badge-bandejas" class="quick-notif-dot" hidden>0</span>
+            </button>
+            <button type="button" class="insumos-quick-btn insumos-quick-btn--toallones" data-jump-sec="sec-insumos-toallones" data-jump-sec-key="toallones">
+              <span class="insumos-card-art" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><line x1="4" y1="9" x2="20" y2="9"/><line x1="4" y1="15" x2="20" y2="15"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+              </span>
+              <span class="insumos-card-label">Toallones</span>
+              <span id="quick-badge-toallones" class="quick-notif-dot" hidden>0</span>
+            </button>
           </div>
 
           <!-- 1. MERIENDA -->
@@ -4300,14 +4572,14 @@ h1, h2, h3, h4 {
 
           <!-- Accesos rápidos de Institucional -->
           <div class="inst-quick-nav" aria-label="Accesos rápidos de Institucional">
+            <button type="button" class="inst-quick-btn inst-quick-btn--organigrama" data-jump-sec="sec-inst-organigrama">🏛️ Organigrama</button>
             <button type="button" class="inst-quick-btn inst-quick-btn--manual" data-jump-sec="sec-inst-manual">📖 Manual</button>
-            <button type="button" class="inst-quick-btn inst-quick-btn--conducta" data-jump-sec="sec-inst-conducta">📜 Conducta</button>
+            <button type="button" class="inst-quick-btn inst-quick-btn--conducta" data-jump-sec="sec-inst-conducta">📜 Cód. conducta</button>
             <button type="button" class="inst-quick-btn inst-quick-btn--fotos" data-jump-sec="sec-inst-fotos">📸 Fotos</button>
             <button type="button" class="inst-quick-btn inst-quick-btn--videos" data-jump-sec="sec-inst-videos">🎬 Videos</button>
-            <button type="button" class="inst-quick-btn inst-quick-btn--organigrama" data-jump-sec="sec-inst-organigrama">🏛️ Organigrama</button>
           </div>
 
-          <!-- 1. AGENDA (LO PRIMERO QUE SE VE EN INSTITUCIONAL) -->
+          <!-- 1. AGENDA (LO PRIMERO QUE SE VE EN INSTITUCIONAL · CENTRADA) -->
           <div id="sec-inst-agenda" class="card insumos-section-card agenda-card">
             <div class="insumos-section-banner insumos-section-banner--agenda">
               <div>
@@ -4345,15 +4617,30 @@ h1, h2, h3, h4 {
             </div>
           </div>
 
-          <!-- 2. MANUAL (BUSCADOR + MANUAL PRINCIPAL) -->
+          <!-- 2. ORGANIGRAMA PIRAMIDAL (SEGUNDO · CENTRADO · 3 NIVELES) -->
+          <div id="sec-inst-organigrama" class="card" style="scroll-margin-top:74px;">
+            <div class="inst-centered-header">
+              <h3 class="card-title inst-sec-title">🏛️ Organigrama</h3>
+              <div id="organigrama-admin-actions" style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;" hidden>
+                <button type="button" id="btn-add-org-extra" class="btn btn-outline btn-sm">+ Agregar cargo</button>
+                <button type="button" id="btn-save-organigrama" class="btn btn-primary btn-sm">Guardar nombres</button>
+              </div>
+            </div>
+            <div id="organigrama-pyramid-wrap"></div>
+          </div>
+
+          <!-- 3. MANUAL DE PROCEDIMIENTO (BUSCADOR + MANUAL PRINCIPAL · CENTRADO) -->
           <div id="sec-inst-manual" class="card" style="scroll-margin-top:74px;">
-            <h3 class="card-title" style="margin-bottom:8px;">🔍 Buscador de instrucciones</h3>
+            <div class="inst-centered-header" style="margin-bottom:8px;">
+              <h3 class="card-title inst-sec-title">📖 Manual de Procedimiento</h3>
+              <p class="muted-text" style="margin:0;font-size:0.82rem;">🔍 Buscador de instrucciones</p>
+            </div>
             <div class="search-box">
               <span class="search-icon" data-ui-icon="search"></span>
               <input type="search" id="manual-keyword-search" placeholder="Escribí una palabra clave (ej. té, merienda, limpieza, ropa, horarios)..." autocomplete="off" />
               <button type="button" id="btn-clear-manual-search" class="search-clear" hidden aria-label="Limpiar búsqueda">×</button>
             </div>
-            <div id="manual-search-status" class="muted-text" style="font-size:0.8rem;margin-top:6px;">
+            <div id="manual-search-status" class="muted-text" style="font-size:0.8rem;margin-top:6px;text-align:center;">
               Buscá directo en el Manual y en todos los Anexos sin tener que leer todo completo.
             </div>
             <div id="manual-search-results" class="manual-search-results" hidden></div>
@@ -4385,52 +4672,40 @@ h1, h2, h3, h4 {
             </div>
           </div>
 
-          <!-- Anexos individuales debajo como tarjetas / renglones -->
+          <!-- 4. Anexos individuales debajo como tarjetas / renglones -->
           <div class="card">
-            <div class="card-header-row">
+            <div class="inst-centered-header">
               <h3 class="card-title inst-sec-title">Anexos del Manual</h3>
               <button type="button" id="btn-open-add-anexo" class="btn btn-primary btn-sm" hidden>+ Agregar Anexo PDF</button>
             </div>
             <div id="anexos-list" class="anexos-list"></div>
           </div>
 
-          <!-- Código de Conducta (justo después de Anexos del Manual) -->
+          <!-- 5. Código de Conducta (1 tarjeta fija con las 10 normas editables · centrado) -->
           <div id="sec-inst-conducta" class="card" style="scroll-margin-top:74px;">
-            <div class="card-header-row" style="margin-bottom:10px;">
+            <div class="inst-centered-header">
               <h3 class="card-title inst-sec-title">📜 Código de Conducta</h3>
-              <button type="button" id="btn-add-conducta-item" class="btn btn-primary btn-sm" hidden>+ Agregar norma</button>
+              <button type="button" id="btn-save-conducta" class="btn btn-primary btn-sm" hidden>Guardar normas</button>
             </div>
-            <div id="conducta-list-wrap" class="conducta-list"></div>
+            <div id="conducta-list-wrap"></div>
           </div>
 
-          <!-- Fotos de la Fundación (Portada opcional + Link de Google Drive) -->
+          <!-- 6. Fotos de la Fundación (centrado) -->
           <div id="sec-inst-fotos" class="card" style="scroll-margin-top:74px;">
-            <div class="card-header-row" style="margin-bottom:10px;">
+            <div class="inst-centered-header">
               <h3 class="card-title inst-sec-title">📸 Fotos</h3>
               <button type="button" id="btn-open-add-photo-album" class="btn btn-primary btn-sm" hidden>+ Agregar Fotos</button>
             </div>
             <div id="photos-list-grid" class="video-cards-grid"></div>
           </div>
 
-          <!-- Videos de la Fundación (Portada horizontal + Link de descarga a Drive) -->
+          <!-- 7. Videos de la Fundación (centrado) -->
           <div id="sec-inst-videos" class="card" style="scroll-margin-top:74px;">
-            <div class="card-header-row" style="margin-bottom:10px;">
+            <div class="inst-centered-header">
               <h3 class="card-title inst-sec-title">🎬 Videos de la Fundación</h3>
               <button type="button" id="btn-open-add-video" class="btn btn-primary btn-sm" hidden>+ Agregar Video</button>
             </div>
             <div id="videos-list-grid" class="video-cards-grid"></div>
-          </div>
-
-          <!-- Organigrama Piramidal (Cargos fijos en azul + nombres editables) -->
-          <div id="sec-inst-organigrama" class="card" style="scroll-margin-top:74px;">
-            <div class="card-header-row" style="margin-bottom:12px;">
-              <h3 class="card-title inst-sec-title">🏛️ Organigrama</h3>
-              <div id="organigrama-admin-actions" style="display:flex;gap:8px;flex-wrap:wrap;" hidden>
-                <button type="button" id="btn-add-org-extra" class="btn btn-outline btn-sm">+ Agregar cargo</button>
-                <button type="button" id="btn-save-organigrama" class="btn btn-primary btn-sm">Guardar nombres</button>
-              </div>
-            </div>
-            <div id="organigrama-pyramid-wrap"></div>
           </div>
         </section>
 
@@ -5515,29 +5790,58 @@ h1, h2, h3, h4 {
       <form id="conducta-form" class="modal-body stack-form">
         <input type="hidden" id="conducta-item-id" />
         <div class="field">
-          <label for="conducta-item-icon">Ícono</label>
-          <select id="conducta-item-icon" class="select-input">
-            <option value="🤝">🤝 Respeto y trato digno</option>
-            <option value="🔒">🔒 Confidencialidad</option>
-            <option value="💛">💛 Trabajo en equipo</option>
-            <option value="🛡️">🛡️ Cuidado y seguridad</option>
-            <option value="📢">📢 Comunicación</option>
-            <option value="⏰">⏰ Puntualidad y compromiso</option>
-            <option value="📜">📜 Norma general</option>
-            <option value="✨">✨ Valores</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="conducta-item-title">Título de la norma *</label>
-          <input id="conducta-item-title" type="text" maxlength="100" required placeholder="Ej: Respeto, escucha y trato digno" />
-        </div>
-        <div class="field">
-          <label for="conducta-item-body">Descripción *</label>
-          <textarea id="conducta-item-body" rows="4" class="textarea-input" required placeholder="Escribí la pauta o norma de convivencia de manera clara y concisa..."></textarea>
+          <label for="conducta-item-body">Texto de la norma *</label>
+          <textarea id="conducta-item-body" rows="3" class="textarea-input" required placeholder="Escribí la norma de conducta..."></textarea>
         </div>
         <div class="modal-footer modal-footer--inline">
           <button type="button" class="btn btn-ghost" data-close-modal="modal-conducta">Cancelar</button>
           <button type="submit" class="btn btn-accent">Guardar norma</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: VER / EDITAR ÁREA DEL ORGANIGRAMA (REFERENTE + INTEGRANTES) -->
+  <div id="modal-org-area" class="modal-backdrop" hidden role="dialog" aria-modal="true">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div>
+          <h2 id="modal-org-area-title">🏛️ Área</h2>
+          <p id="modal-org-area-sub" class="muted-text" style="margin:2px 0 0;font-size:0.82rem;color:rgba(255,255,255,0.86);">Referente e integrantes del área</p>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="modal-org-area" aria-label="Cerrar">×</button>
+      </div>
+      <div id="org-area-readonly-wrap" class="modal-body stack-form" hidden>
+        <div>
+          <span class="muted-text" style="font-size:0.8rem;font-weight:700;">Referente del área</span>
+          <div id="org-area-ro-person" style="font-size:1.12rem;font-weight:800;color:var(--ma-heading);margin-top:2px;"></div>
+        </div>
+        <div>
+          <span class="muted-text" style="font-size:0.8rem;font-weight:700;">Integrantes del equipo</span>
+          <ul id="org-area-ro-members" class="org-area-members-list" style="margin-top:6px;"></ul>
+        </div>
+      </div>
+      <form id="org-area-form" class="modal-body stack-form" hidden>
+        <input type="hidden" id="org-area-id" />
+        <input type="hidden" id="org-area-kind" value="area" />
+        <div class="field">
+          <label for="org-area-role">Nombre del área *</label>
+          <input id="org-area-role" type="text" maxlength="60" required placeholder="Ej: Ropería, Insumos, Fichas, Actividades..." />
+        </div>
+        <div class="field">
+          <label for="org-area-person">Referente del área</label>
+          <input id="org-area-person" type="text" maxlength="80" placeholder="Nombre y apellido del referente..." />
+        </div>
+        <div class="field">
+          <label for="org-area-members">Integrantes del área (escribí uno por renglón)</label>
+          <textarea id="org-area-members" rows="5" class="textarea-input" placeholder="Ej:&#10;María Gómez&#10;Juan Pérez&#10;Lucía Fernández"></textarea>
+        </div>
+        <div class="modal-footer modal-footer--inline">
+          <button type="button" id="btn-delete-org-area-modal" class="btn btn-danger-outline btn-sm" hidden>Quitar cargo</button>
+          <div class="modal-footer-right">
+            <button type="button" class="btn btn-ghost" data-close-modal="modal-org-area">Cancelar</button>
+            <button type="submit" class="btn btn-accent">Guardar área</button>
+          </div>
         </div>
       </form>
     </div>
@@ -5930,28 +6234,20 @@ window.RoperiaDB = (() => {
     presidente: { role: 'Presidente de Obra', person: '' },
     referente: { role: 'Referente de Voluntarios', person: '' },
     coordinador: { role: 'Coordinador', person: '' },
+    areas: [
+      { id: 'area-1', role: 'Área 1', person: '', members: '' },
+      { id: 'area-2', role: 'Área 2', person: '', members: '' },
+      { id: 'area-3', role: 'Área 3', person: '', members: '' },
+      { id: 'area-4', role: 'Área 4', person: '', members: '' }
+    ],
     extras: []
   };
-  const DEFAULT_CODIGO_CONDUCTA = [
-    {
-      id: 'cc-1',
-      icon: '🤝',
-      title: 'Respeto, escucha y trato digno',
-      body: 'Acompañamos a cada persona con calidez, paciencia y sin prejuicios, cuidando siempre su dignidad y su privacidad.'
-    },
-    {
-      id: 'cc-2',
-      icon: '🔒',
-      title: 'Confidencialidad de datos e historias',
-      body: 'La información personal, fotos y fichas confidenciales son de uso exclusivo de la Obra y no se comparten fuera del equipo.'
-    },
-    {
-      id: 'cc-3',
-      icon: '💛',
-      title: 'Trabajo en equipo y cuidado de los espacios',
-      body: 'Cuidamos los insumos, la ropa y las instalaciones, registrando con claridad cada entrega y dejando todo ordenado para el próximo turno.'
-    }
-  ];
+  const DEFAULT_CODIGO_CONDUCTA = Array.from({ length: 10 }, (_, i) => ({
+    id: `cc-${i + 1}`,
+    icon: '',
+    title: '',
+    body: ''
+  }));
 
   const GARMENT_KEYS = ['remeras', 'pantalones', 'abrigo', 'medias', 'ropa_interior', 'zapatillas'];
 
@@ -6109,13 +6405,28 @@ window.RoperiaDB = (() => {
 
   function normalizeOrganigramaData(raw) {
     const src = (raw && typeof raw === 'object') ? raw : {};
+    const areasSrc = Array.isArray(src.areas) && src.areas.length ? src.areas : DEFAULT_ORGANIGRAMA.areas;
+    const areas = areasSrc.slice(0, 4).map((item, idx) => {
+      const def = DEFAULT_ORGANIGRAMA.areas[idx] || { id: `area-${idx + 1}`, role: `Área ${idx + 1}` };
+      return {
+        id: String((item && item.id) || def.id).trim(),
+        role: String((item && item.role) || def.role).trim() || def.role,
+        person: String((item && item.person) || '').trim(),
+        members: String((item && item.members) || '').trim()
+      };
+    });
+    while (areas.length < 4) {
+      const def = DEFAULT_ORGANIGRAMA.areas[areas.length];
+      areas.push({ id: def.id, role: def.role, person: '', members: '' });
+    }
     const extrasSrc = Array.isArray(src.extras) ? src.extras : [];
     const extras = extrasSrc
       .filter((item) => item && typeof item === 'object')
       .map((item) => ({
         id: String(item.id || generateId()).trim(),
         role: String(item.role || '').trim(),
-        person: String(item.person || '').trim()
+        person: String(item.person || '').trim(),
+        members: String(item.members || '').trim()
       }))
       .filter((item) => item.role || item.person);
     return {
@@ -6131,6 +6442,7 @@ window.RoperiaDB = (() => {
         role: DEFAULT_ORGANIGRAMA.coordinador.role,
         person: String((src.coordinador && src.coordinador.person) || '').trim()
       },
+      areas,
       extras
     };
   }
@@ -9259,15 +9571,19 @@ window.RoperiaDB = (() => {
   // CÓDIGO DE CONDUCTA (almacen_movements con action = 'codigo_conducta')
   // =========================================================================
   function normalizeConductaItems(raw) {
-    if (!Array.isArray(raw)) return DEFAULT_CODIGO_CONDUCTA.map((x) => Object.assign({}, x));
-    return raw
-      .filter((x) => x && (String(x.title || '').trim() || String(x.body || '').trim()))
-      .map((x, i) => ({
-        id: String(x.id || `cc-${Date.now()}-${i}`),
-        icon: String(x.icon || '📜').trim() || '📜',
-        title: String(x.title || 'Norma institucional').trim(),
-        body: String(x.body || '').trim()
-      }));
+    const src = Array.isArray(raw) ? raw : [];
+    const out = [];
+    for (let i = 0; i < 10; i++) {
+      const item = src[i] || {};
+      const txt = String(item.body || item.title || '').trim();
+      out.push({
+        id: `cc-${i + 1}`,
+        icon: '',
+        title: '',
+        body: txt
+      });
+    }
+    return out;
   }
 
   function decodeConductaRow(r) {
@@ -12239,8 +12555,8 @@ window.RoperiaPDF = (() => {
     if (addPhotoBtn) addPhotoBtn.hidden = !admin;
     const orgAdminAct = document.getElementById('organigrama-admin-actions');
     if (orgAdminAct) orgAdminAct.hidden = !admin;
-    const addCondBtn = document.getElementById('btn-add-conducta-item');
-    if (addCondBtn) addCondBtn.hidden = !admin;
+    const saveCondBtn = document.getElementById('btn-save-conducta');
+    if (saveCondBtn) saveCondBtn.hidden = !admin;
 
     const cfgRole = document.getElementById('cfg-role-badge');
     cfgRole.textContent = admin ? 'Administrador' : 'Usuario';
@@ -13995,23 +14311,20 @@ window.RoperiaPDF = (() => {
   }
 
   function getConductaItemsList() {
-    if (state.codigoConducta && Array.isArray(state.codigoConducta.items)) return state.codigoConducta.items;
-    if (Array.isArray(state.codigoConducta)) return state.codigoConducta;
-    return Array.isArray(DB.DEFAULT_CODIGO_CONDUCTA) ? DB.DEFAULT_CODIGO_CONDUCTA : [];
-  }
-
-  function openConductaModal(item = null) {
-    if (!DB.isAdmin()) {
-      toast('Solo el Administrador puede editar el Código de Conducta.');
-      return;
+    const raw = (state.codigoConducta && Array.isArray(state.codigoConducta.items))
+      ? state.codigoConducta.items
+      : (Array.isArray(state.codigoConducta) ? state.codigoConducta : []);
+    const out = [];
+    for (let i = 0; i < 10; i++) {
+      const it = raw[i] || {};
+      out.push({
+        id: `cc-${i + 1}`,
+        icon: '',
+        title: '',
+        body: String(it.body || it.title || '').trim()
+      });
     }
-    document.getElementById('modal-conducta-title').textContent = item ? '✏️ Editar Norma de Conducta' : '📜 Nueva Norma de Conducta';
-    document.getElementById('conducta-item-id').value = item ? item.id : '';
-    document.getElementById('conducta-item-icon').value = item ? (item.icon || '📜') : '🤝';
-    document.getElementById('conducta-item-title').value = item ? (item.title || '') : '';
-    document.getElementById('conducta-item-body').value = item ? (item.body || '') : '';
-    openModal('modal-conducta');
-    setTimeout(() => document.getElementById('conducta-item-title').focus(), 60);
+    return out;
   }
 
   function renderConductaView() {
@@ -14019,44 +14332,34 @@ window.RoperiaPDF = (() => {
     if (!wrap) return;
     const admin = DB.isAdmin();
     const items = getConductaItemsList();
-    if (!items.length) {
-      wrap.innerHTML = `<p class="muted-text" style="margin:0;">${admin ? 'Todavía no hay normas cargadas. Tocá "+ Agregar norma" para redactar el Código de Conducta.' : 'Código de Conducta pendiente de carga.'}</p>`;
-      return;
-    }
-    wrap.innerHTML = items.map((item) => `
-      <div class="conducta-card">
-        <div class="conducta-icon">${escapeHtml(item.icon || '📜')}</div>
-        <div class="conducta-body">
-          <div class="conducta-title">${escapeHtml(item.title)}</div>
-          <p class="conducta-text">${escapeHtml(item.body)}</p>
-        </div>
-        ${admin ? `
-          <div class="conducta-card-actions">
-            <button type="button" class="btn btn-outline btn-xs" data-edit-conducta="${escapeHtml(item.id)}" title="Editar norma">✏️</button>
-            <button type="button" class="btn btn-danger-outline btn-xs" data-del-conducta="${escapeHtml(item.id)}" title="Quitar norma">×</button>
-          </div>` : ''}
-      </div>`).join('');
 
     if (admin) {
-      wrap.querySelectorAll('[data-edit-conducta]').forEach((btn) => {
-        btn.onclick = () => {
-          const cid = btn.getAttribute('data-edit-conducta');
-          const target = items.find((x) => x.id === cid);
-          if (target) openConductaModal(target);
-        };
-      });
-      wrap.querySelectorAll('[data-del-conducta]').forEach((btn) => {
-        btn.onclick = async () => {
-          if (!confirm('¿Quitar esta norma del Código de Conducta?')) return;
-          try {
-            const next = items.filter((x) => x.id !== btn.getAttribute('data-del-conducta'));
-            const recId = state.codigoConducta && state.codigoConducta.recordId ? state.codigoConducta.recordId : '';
-            state.codigoConducta = await DB.saveCodigoConducta(next, recId);
-            toast('Norma eliminada.', 'success');
-            renderConductaView();
-          } catch (err) { toast(err.message); }
-        };
-      });
+      wrap.innerHTML = `
+        <div class="conducta-fixed-sheet">
+          ${items.map((item, idx) => `
+            <div class="conducta-fixed-row">
+              <div class="conducta-num">${idx + 1}</div>
+              <div class="conducta-body">
+                <textarea class="conducta-inline-input" data-conducta-slot="${idx}" rows="2" placeholder="Escribí la norma ${idx + 1}...">${escapeHtml(item.body)}</textarea>
+              </div>
+            </div>`).join('')}
+        </div>`;
+    } else {
+      const filled = items.map((item, idx) => ({ num: idx + 1, text: item.body })).filter((x) => x.text);
+      if (!filled.length) {
+        wrap.innerHTML = '<div class="conducta-fixed-sheet"><p class="muted-text" style="margin:10px 4px;text-align:center;">Código de Conducta pendiente de carga.</p></div>';
+        return;
+      }
+      wrap.innerHTML = `
+        <div class="conducta-fixed-sheet">
+          ${filled.map((item) => `
+            <div class="conducta-fixed-row">
+              <div class="conducta-num">${item.num}</div>
+              <div class="conducta-body">
+                <p class="conducta-text">${escapeHtml(item.text)}</p>
+              </div>
+            </div>`).join('')}
+        </div>`;
     }
   }
 
@@ -14065,15 +14368,72 @@ window.RoperiaPDF = (() => {
       presidente: { role: 'Presidente de Obra', person: '' },
       referente: { role: 'Referente de Voluntarios', person: '' },
       coordinador: { role: 'Coordinador', person: '' },
+      areas: [
+        { id: 'area-1', role: 'Área 1', person: '', members: '' },
+        { id: 'area-2', role: 'Área 2', person: '', members: '' },
+        { id: 'area-3', role: 'Área 3', person: '', members: '' },
+        { id: 'area-4', role: 'Área 4', person: '', members: '' }
+      ],
       extras: []
     };
     const d = state.organigrama && state.organigrama.data ? state.organigrama.data : base;
+    const rawAreas = Array.isArray(d.areas) && d.areas.length ? d.areas : base.areas;
+    const areas = rawAreas.slice(0, 4).map((a, i) => ({
+      id: (a && a.id) || `area-${i + 1}`,
+      role: (a && a.role) || `Área ${i + 1}`,
+      person: (a && a.person) || '',
+      members: (a && a.members) || ''
+    }));
     return {
       presidente: { role: 'Presidente de Obra', person: (d.presidente && d.presidente.person) || '' },
       referente: { role: 'Referente de Voluntarios', person: (d.referente && d.referente.person) || '' },
       coordinador: { role: 'Coordinador', person: (d.coordinador && d.coordinador.person) || '' },
+      areas,
       extras: Array.isArray(d.extras) ? d.extras : []
     };
+  }
+
+  function countOrgMembers(membersText) {
+    return String(membersText || '')
+      .split(/\r?\n|,/)
+      .map((s) => s.trim())
+      .filter(Boolean);
+  }
+
+  function openOrgAreaModal(kind, itemId) {
+    const org = getOrganigramaData();
+    const list = kind === 'extra' ? org.extras : org.areas;
+    const target = list.find((x) => x.id === itemId);
+    if (!target) return;
+    const admin = DB.isAdmin();
+
+    document.getElementById('modal-org-area-title').textContent = `🏛️ ${target.role || 'Área'}`;
+    document.getElementById('modal-org-area-sub').textContent = admin
+      ? 'Editá el nombre del área, el referente y los integrantes del equipo'
+      : 'Referente e integrantes del área';
+
+    const roWrap = document.getElementById('org-area-readonly-wrap');
+    const form = document.getElementById('org-area-form');
+    if (admin) {
+      roWrap.hidden = true;
+      form.hidden = false;
+      document.getElementById('org-area-id').value = target.id;
+      document.getElementById('org-area-kind').value = kind;
+      document.getElementById('org-area-role').value = target.role || '';
+      document.getElementById('org-area-person').value = target.person || '';
+      document.getElementById('org-area-members').value = target.members || '';
+      const delBtn = document.getElementById('btn-delete-org-area-modal');
+      if (delBtn) delBtn.hidden = kind !== 'extra';
+    } else {
+      form.hidden = true;
+      roWrap.hidden = false;
+      document.getElementById('org-area-ro-person').textContent = target.person || 'A designar';
+      const memList = countOrgMembers(target.members);
+      document.getElementById('org-area-ro-members').innerHTML = memList.length
+        ? memList.map((m) => `<li>👤 ${escapeHtml(m)}</li>`).join('')
+        : '<li class="muted-text" style="font-weight:500;">Todavía no se cargaron integrantes en esta área.</li>';
+    }
+    openModal('modal-org-area');
   }
 
   function renderOrganigramaView() {
@@ -14082,10 +14442,9 @@ window.RoperiaPDF = (() => {
     const admin = DB.isAdmin();
     const org = getOrganigramaData();
 
-    const buildNodeHtml = (key, roleTitle, personName, isExtra = false, extraId = '') => {
+    const buildNodeHtml = (key, roleTitle, personName) => {
       const bodyHtml = admin
-        ? `<input type="text" class="org-person-input" data-org-field="${escapeHtml(key)}" ${isExtra ? `data-org-extra-id="${escapeHtml(extraId)}"` : ''} value="${escapeHtml(personName)}" placeholder="Escribir nombre y apellido..." />
-           ${isExtra ? `<button type="button" class="btn btn-danger-outline btn-xs" data-del-org-extra="${escapeHtml(extraId)}" style="margin-top:2px;">Quitar cargo</button>` : ''}`
+        ? `<input type="text" class="org-person-input" data-org-field="${escapeHtml(key)}" value="${escapeHtml(personName)}" placeholder="Escribir nombre..." />`
         : `<div class="org-person-display ${personName ? '' : 'org-person-display--empty'}">${escapeHtml(personName || 'A designar')}</div>`;
       return `
         <div class="org-node">
@@ -14094,16 +14453,29 @@ window.RoperiaPDF = (() => {
         </div>`;
     };
 
+    const buildAreaCardHtml = (kind, item) => {
+      const memCount = countOrgMembers(item.members).length;
+      const chipTxt = memCount > 0 ? `👥 +${memCount}` : (admin ? '✏️ Editar' : '👁️ Ver');
+      return `
+        <button type="button" class="org-area-card" data-open-org-area="${escapeHtml(item.id)}" data-org-area-kind="${kind}" title="Tocar para ampliar">
+          <div class="org-area-card-head">${escapeHtml(item.role || 'Área')}</div>
+          <div class="org-area-card-body">
+            <span class="org-area-ref ${item.person ? '' : 'org-area-ref--empty'}">${escapeHtml(item.person || 'Sin referente')}</span>
+            <span class="org-area-chip">${chipTxt}</span>
+          </div>
+        </button>`;
+    };
+
     const extrasHtml = org.extras.length
       ? `<div class="org-connector-stem"></div>
          <div class="org-extras-grid">
-           ${org.extras.map((ex) => buildNodeHtml(`extra:${ex.id}`, ex.role || 'Cargo', ex.person || '', true, ex.id)).join('')}
+           ${org.extras.map((ex) => buildAreaCardHtml('extra', ex)).join('')}
          </div>`
       : '';
 
     const updatedInfo = state.organigrama && state.organigrama.updated_by
-      ? `<p class="muted-text" style="text-align:center;font-size:0.78rem;margin:10px 0 0;">Última actualización: ${escapeHtml(state.organigrama.updated_by)}${state.organigrama.updated_at ? ` · ${new Date(state.organigrama.updated_at).toLocaleDateString('es-AR')}` : ''}</p>`
-      : '';
+      ? `<p class="muted-text" style="text-align:center;font-size:0.78rem;margin:10px 0 0;">Tocá cualquier área de abajo para ampliarla · Última actualización: ${escapeHtml(state.organigrama.updated_by)}${state.organigrama.updated_at ? ` · ${new Date(state.organigrama.updated_at).toLocaleDateString('es-AR')}` : ''}</p>`
+      : '<p class="muted-text" style="text-align:center;font-size:0.78rem;margin:10px 0 0;">Tocá cualquiera de las 4 áreas de la base para ampliar y ver o cargar referente e integrantes.</p>';
 
     wrap.innerHTML = `
       <div class="org-pyramid">
@@ -14114,27 +14486,23 @@ window.RoperiaPDF = (() => {
           ${buildNodeHtml('referente', 'Referente de Voluntarios', org.referente.person)}
           ${buildNodeHtml('coordinador', 'Coordinador', org.coordinador.person)}
         </div>
+        <div class="org-connector-stem"></div>
+        <div class="org-connector-branch org-connector-branch--wide"></div>
+        <div class="org-areas-row">
+          ${org.areas.map((a) => buildAreaCardHtml('area', a)).join('')}
+        </div>
         ${extrasHtml}
       </div>
       ${updatedInfo}`;
 
-    if (admin) {
-      wrap.querySelectorAll('[data-del-org-extra]').forEach((btn) => {
-        btn.onclick = async () => {
-          if (!confirm('¿Quitar este cargo adicional del Organigrama?')) return;
-          const cur = collectOrganigramaFromInputs();
-          cur.extras = cur.extras.filter((x) => x.id !== btn.getAttribute('data-del-org-extra'));
-          try {
-            state.organigrama = await DB.saveOrganigrama({
-              recordId: state.organigrama && state.organigrama.recordId,
-              data: cur
-            });
-            toast('Cargo eliminado del Organigrama.', 'success');
-            renderOrganigramaView();
-          } catch (err) { toast(err.message); }
-        };
-      });
-    }
+    wrap.querySelectorAll('[data-open-org-area]').forEach((cardBtn) => {
+      cardBtn.onclick = () => {
+        openOrgAreaModal(
+          cardBtn.getAttribute('data-org-area-kind') || 'area',
+          cardBtn.getAttribute('data-open-org-area')
+        );
+      };
+    });
   }
 
   function collectOrganigramaFromInputs() {
@@ -14147,10 +14515,6 @@ window.RoperiaPDF = (() => {
     if (pInp) org.presidente.person = pInp.value.trim();
     if (rInp) org.referente.person = rInp.value.trim();
     if (cInp) org.coordinador.person = cInp.value.trim();
-    org.extras = org.extras.map((ex) => {
-      const exInp = wrap.querySelector(`[data-org-extra-id="${CSS.escape(ex.id)}"]`);
-      return Object.assign({}, ex, { person: exInp ? exInp.value.trim() : (ex.person || '') });
-    });
     return org;
   }
 
@@ -16462,17 +16826,17 @@ window.RoperiaPDF = (() => {
         const totalGarments = GARMENTS.reduce((sum, g) => sum + (Number(d[g.key]) || 0), 0);
         const chips = GARMENTS.filter((g) => (d[g.key] || 0) > 0)
           .map((g) => {
-            const sz = d.sizes_delivered && d.sizes_delivered[g.key] ? ` · Talle ${d.sizes_delivered[g.key]}` : '';
-            return `<span class="history-garment-pill" style="background:${g.softBg};color:${g.color};border-color:${g.color}33;">${g.svg} ${g.label}${sz}: <strong>${d[g.key]}</strong></span>`;
+            const sz = d.sizes_delivered && d.sizes_delivered[g.key] ? ` (${d.sizes_delivered[g.key]})` : '';
+            return `<span class="history-garment-inline">${g.svg}<span>${g.label}${sz}: <strong>${d[g.key]}</strong></span></span>`;
           }).join('');
         return `
           <div class="history-item">
             <div class="history-item-head">
-              <span>📅 ${formatHumanDate(d.delivery_date)}</span>
+              <span>📅 ${formatShortAR(d.delivery_date)}</span>
               <span class="history-item-total-pill">${totalGarments} ${totalGarments === 1 ? 'prenda' : 'prendas'}</span>
             </div>
-            <div class="history-item-chips">${chips || '<span class="history-garment-pill">Asistencia sin entrega de prendas</span>'}</div>
-            <div class="history-item-meta">✍️ Cargó: <strong>${escapeHtml(d.volunteer_name || '—')}</strong>${d.notes ? `<br/>📝 Observación: ${escapeHtml(d.notes)}` : ''}</div>
+            <div class="history-item-chips">${chips || '<span class="history-garment-inline muted-text">Asistencia sin entrega de prendas</span>'}</div>
+            <div class="history-item-meta">Cargó: <strong>${escapeHtml(d.volunteer_name || '—')}</strong>${d.notes ? ` · Obs.: ${escapeHtml(d.notes)}` : ''}</div>
           </div>`;
       }).join('')}</div>`;
     }
@@ -17052,33 +17416,23 @@ window.RoperiaPDF = (() => {
       });
     }
 
-    const btnAddConducta = document.getElementById('btn-add-conducta-item');
-    if (btnAddConducta) btnAddConducta.onclick = () => openConductaModal(null);
-    const conductaForm = document.getElementById('conducta-form');
-    if (conductaForm) {
-      conductaForm.addEventListener('submit', async (e) => {
-        e.preventDefault();
+    const btnSaveConducta = document.getElementById('btn-save-conducta');
+    if (btnSaveConducta) {
+      btnSaveConducta.onclick = async () => {
+        if (!DB.isAdmin()) return;
         try {
-          const editId = document.getElementById('conducta-item-id').value.trim();
-          const icon = document.getElementById('conducta-item-icon').value || '📜';
-          const title = document.getElementById('conducta-item-title').value.trim();
-          const body = document.getElementById('conducta-item-body').value.trim();
-          if (!title || !body) { toast('Completá título y descripción.'); return; }
-          const items = getConductaItemsList().slice();
-          if (editId) {
-            const idx = items.findIndex((x) => x.id === editId);
-            if (idx >= 0) items[idx] = { id: editId, icon, title, body };
-            else items.push({ id: editId, icon, title, body });
-          } else {
-            items.push({ id: `cc-${Date.now()}`, icon, title, body });
+          const wrap = document.getElementById('conducta-list-wrap');
+          const items = [];
+          for (let i = 0; i < 10; i++) {
+            const ta = wrap ? wrap.querySelector(`[data-conducta-slot="${i}"]`) : null;
+            items.push({ id: `cc-${i + 1}`, icon: '', title: '', body: ta ? ta.value.trim() : '' });
           }
           const recId = state.codigoConducta && state.codigoConducta.recordId ? state.codigoConducta.recordId : '';
           state.codigoConducta = await DB.saveCodigoConducta(items, recId);
-          closeModal('modal-conducta');
-          toast('Código de Conducta actualizado.', 'success');
+          toast('Las 10 normas del Código de Conducta se guardaron correctamente.', 'success');
           renderConductaView();
         } catch (err) { toast(err.message); }
-      });
+      };
     }
 
     const btnAddOrgExtra = document.getElementById('btn-add-org-extra');
@@ -17110,6 +17464,51 @@ window.RoperiaPDF = (() => {
             data: cur
           });
           toast('Organigrama guardado correctamente.', 'success');
+          renderOrganigramaView();
+        } catch (err) { toast(err.message); }
+      };
+    }
+
+    const orgAreaForm = document.getElementById('org-area-form');
+    if (orgAreaForm) {
+      orgAreaForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!DB.isAdmin()) return;
+        try {
+          const cur = collectOrganigramaFromInputs();
+          const aid = document.getElementById('org-area-id').value.trim();
+          const kind = document.getElementById('org-area-kind').value || 'area';
+          const role = document.getElementById('org-area-role').value.trim() || 'Área';
+          const person = document.getElementById('org-area-person').value.trim();
+          const members = document.getElementById('org-area-members').value.trim();
+          const targetList = kind === 'extra' ? cur.extras : cur.areas;
+          const idx = targetList.findIndex((x) => x.id === aid);
+          if (idx >= 0) targetList[idx] = { id: aid, role, person, members };
+          state.organigrama = await DB.saveOrganigrama({
+            recordId: state.organigrama && state.organigrama.recordId,
+            data: cur
+          });
+          closeModal('modal-org-area');
+          toast('Área del Organigrama guardada.', 'success');
+          renderOrganigramaView();
+        } catch (err) { toast(err.message); }
+      });
+    }
+    const btnDelOrgAreaModal = document.getElementById('btn-delete-org-area-modal');
+    if (btnDelOrgAreaModal) {
+      btnDelOrgAreaModal.onclick = async () => {
+        if (!DB.isAdmin()) return;
+        const aid = document.getElementById('org-area-id').value.trim();
+        if (!aid || !confirm('¿Quitar este cargo adicional del Organigrama?')) return;
+        try {
+          const cur = collectOrganigramaFromInputs();
+          cur.extras = cur.extras.filter((x) => x.id !== aid);
+          state.organigrama = await DB.saveOrganigrama({
+            recordId: state.organigrama && state.organigrama.recordId,
+            data: cur
+          });
+          closeModal('modal-org-area');
+          toast('Cargo eliminado del Organigrama.', 'success');
           renderOrganigramaView();
         } catch (err) { toast(err.message); }
       };
