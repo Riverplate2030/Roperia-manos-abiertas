@@ -4096,12 +4096,6 @@ h1, h2, h3, h4 {
         <section id="view-padron" class="view" hidden>
           <div class="view-header">
             <h2>Padrón de Personas</h2>
-            <div class="view-header-actions">
-              <button type="button" id="btn-export-padron-pdf" class="btn btn-accent">
-                <span data-ui-icon="pdf"></span>
-                <span>Exportar Padrón PDF</span>
-              </button>
-            </div>
           </div>
 
           <div class="padron-sticky-header">
@@ -4143,10 +4137,16 @@ h1, h2, h3, h4 {
                 <option value="pending">Pendientes hoy</option>
                 <option value="delivered">Atendidas hoy</option>
               </select>
-              <button type="button" id="btn-add-person" class="btn btn-primary">
-                <span data-ui-icon="plus"></span>
-                <span>Agregar al Padrón</span>
-              </button>
+              <div class="padron-inline-actions">
+                <button type="button" id="btn-add-person" class="btn btn-primary btn-sm">
+                  <span data-ui-icon="plus"></span>
+                  <span>Agregar al Padrón</span>
+                </button>
+                <button type="button" id="btn-export-padron-pdf" class="btn btn-accent btn-sm">
+                  <span data-ui-icon="pdf"></span>
+                  <span>Exportar PDF</span>
+                </button>
+              </div>
             </div>
           </div>
 
@@ -4216,15 +4216,8 @@ h1, h2, h3, h4 {
               <div id="ficha-admin-requests-list" class="admin-users-list"></div>
             </div>
 
-            <div class="view-header" style="margin-bottom:14px;">
+            <div class="view-header" style="margin-bottom:8px;">
               <h2>Fichas</h2>
-              <div class="view-header-actions" style="gap:8px;padding-bottom:4px;">
-                <button type="button" id="btn-toggle-ficha-form" class="btn btn-primary btn-sm">+ Cargar Ficha</button>
-                <button type="button" id="btn-download-all-fichas" class="btn btn-accent btn-sm">
-                  <span data-ui-icon="pdf"></span>
-                  <span>Descargar Fichas A4</span>
-                </button>
-              </div>
             </div>
 
             <div class="ficha-stats-strip">
@@ -4244,6 +4237,14 @@ h1, h2, h3, h4 {
                 <strong id="ficha-stat-o">0</strong>
                 <span>Otros</span>
               </div>
+            </div>
+
+            <div class="ficha-inline-actions" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;">
+              <button type="button" id="btn-toggle-ficha-form" class="btn btn-primary btn-sm">+ Cargar Ficha</button>
+              <button type="button" id="btn-download-all-fichas" class="btn btn-accent btn-sm">
+                <span data-ui-icon="pdf"></span>
+                <span>Descargar Fichas A4</span>
+              </button>
             </div>
 
             <div id="ficha-form-card" class="card" hidden>
@@ -4449,12 +4450,6 @@ h1, h2, h3, h4 {
         <section id="view-almacen" class="view" hidden>
           <div class="view-header">
             <h2>Insumos</h2>
-            <div class="view-header-actions">
-              <button type="button" id="btn-almacen-pdf" class="btn btn-accent btn-sm">
-                <span data-ui-icon="pdf"></span>
-                <span>Reporte PDF Integral</span>
-              </button>
-            </div>
           </div>
 
           <div id="almacen-new-banner" class="notif-alert-banner" hidden style="margin-bottom:12px;">
@@ -4669,6 +4664,13 @@ h1, h2, h3, h4 {
             </div>
           </div>
 
+          <div style="margin:12px 0 16px;text-align:center;">
+            <button type="button" id="btn-almacen-pdf" class="btn btn-accent btn-block">
+              <span data-ui-icon="pdf"></span>
+              <span>Reporte PDF Integral</span>
+            </button>
+          </div>
+
           <div class="card">
             <div class="card-header-row" style="margin-bottom:10px;gap:8px;flex-wrap:wrap;">
               <h3 class="card-title">📋 Últimos 5 Retiros y Reposiciones</h3>
@@ -4697,11 +4699,11 @@ h1, h2, h3, h4 {
 
           <!-- Accesos rápidos de Institucional -->
           <div class="inst-quick-nav" aria-label="Accesos rápidos de Institucional">
-            <button type="button" class="inst-quick-btn inst-quick-btn--organigrama" data-jump-sec="sec-inst-organigrama">🏛️ Organigrama</button>
-            <button type="button" class="inst-quick-btn inst-quick-btn--manual" data-jump-sec="sec-inst-manual">📖 Manual</button>
-            <button type="button" class="inst-quick-btn inst-quick-btn--conducta" data-jump-sec="sec-inst-conducta">📜 Cód. conducta</button>
-            <button type="button" class="inst-quick-btn inst-quick-btn--fotos" data-jump-sec="sec-inst-fotos">📸 Fotos</button>
-            <button type="button" class="inst-quick-btn inst-quick-btn--videos" data-jump-sec="sec-inst-videos">🎬 Videos</button>
+            <button type="button" class="inst-quick-btn inst-quick-btn--organigrama" data-jump-sec="sec-inst-organigrama">Organigrama</button>
+            <button type="button" class="inst-quick-btn inst-quick-btn--manual" data-jump-sec="sec-inst-manual">Manual</button>
+            <button type="button" class="inst-quick-btn inst-quick-btn--conducta" data-jump-sec="sec-inst-conducta">Cód. conducta</button>
+            <button type="button" class="inst-quick-btn inst-quick-btn--fotos" data-jump-sec="sec-inst-fotos">Fotos</button>
+            <button type="button" class="inst-quick-btn inst-quick-btn--videos" data-jump-sec="sec-inst-videos">Videos</button>
           </div>
 
           <!-- 1. AGENDA (LO PRIMERO QUE SE VE EN INSTITUCIONAL · CENTRADA) -->
