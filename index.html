@@ -11,12 +11,12 @@
 
   <title>Obra Bañadores</title>
 
-  <link rel="manifest" href="/manifest.webmanifest?v=32" />
-  <link rel="shortcut icon" href="/favicon.ico?v=32" />
-  <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png?v=32" />
-  <link rel="icon" type="image/png" sizes="512x512" href="/icons/icon-512.png?v=32" />
-  <link rel="icon" type="image/svg+xml" href="/icons/icon.svg?v=32" />
-  <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png?v=32" />
+  <link rel="manifest" href="/manifest.webmanifest?v=37" />
+  <link rel="shortcut icon" href="/favicon.ico?v=37" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png?v=37" />
+  <link rel="icon" type="image/png" sizes="512x512" href="/icons/icon-512.png?v=37" />
+  <link rel="icon" type="image/svg+xml" href="/icons/icon.svg?v=37" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png?v=37" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -4018,7 +4018,30 @@ h1, h2, h3, h4 {
   align-items: center;
   gap: 10px;
   min-width: 0;
-  flex: 1;
+  flex: 1 1 260px;
+}
+.prod-row-with-photo .almacen-compact-info,
+.prod-row-with-photo .freezer-item-info {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.almacen-compact-name,
+.freezer-item-name {
+  white-space: normal;
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+@media (max-width: 720px) {
+  .almacen-compact-row .prod-row-with-photo,
+  .freezer-item-row .prod-row-with-photo {
+    flex: 1 1 100%;
+    width: 100%;
+  }
+  .almacen-compact-row .almacen-compact-controls,
+  .freezer-item-row .freezer-item-controls {
+    width: 100%;
+    justify-content: flex-end;
+  }
 }
 .prod-photo-box {
   position: relative;
@@ -5112,7 +5135,6 @@ h1, h2, h3, h4 {
               <div id="agenda-day-panel" class="agenda-day-panel">
                 <div class="agenda-day-panel-head">
                   <strong id="agenda-selected-day-title" class="agenda-day-panel-title">Actividades del día</strong>
-                  <button type="button" id="btn-agenda-add-day" class="btn btn-primary btn-xs">+ Cargar actividad</button>
                 </div>
                 <div id="agenda-cards-list" class="agenda-cards-list"></div>
               </div>
@@ -6329,12 +6351,12 @@ h1, h2, h3, h4 {
           <label for="act-custom-title">Nombre personalizado de la actividad *</label>
           <input id="act-custom-title" type="text" maxlength="100" placeholder="Ej: Reunión con el grupo, Taller de música..." />
         </div>
-        <div class="field">
+        <div class="field" id="act-participants-wrap">
           <label for="act-participants">Cantidad de personas que participaron</label>
           <input id="act-participants" type="number" inputmode="numeric" pattern="[0-9]*" min="0" max="9999" value="0" required />
         </div>
         <div class="field">
-          <label for="act-report">Breve informe / nota de la actividad (3 a 5 líneas)</label>
+          <label id="act-report-label" for="act-report">Breve informe / nota de la actividad (3 a 5 líneas)</label>
           <textarea id="act-report" rows="5" class="textarea-input" placeholder="Contá brevemente cómo se desarrolló la actividad, observaciones o temas tratados..."></textarea>
         </div>
         <p id="act-responsible-preview" class="muted-text" style="margin:0;font-size:0.82rem;"></p>
@@ -6799,7 +6821,7 @@ window.RoperiaDB = (() => {
   const RESERVED_MOVEMENT_ACTIONS = ['novedad', 'almacen_nota', 'actividad', 'organigrama', 'codigo_conducta', 'institucional_perms', 'product_photo'];
   const ALLOWED_AGENDA_CATEGORIES = ['Arte', 'Recreativo', 'Lúdico / Cognitivo', 'Otros'];
   const DEFAULT_ORGANIGRAMA = {
-    presidente: { role: 'Presidente de Obra', person: '' },
+    presidente: { role: 'Director de Obra', person: '' },
     referente: { role: 'Referente de Voluntarios', person: '' },
     coordinador: { role: 'Coordinador', person: '' },
     areas: [
@@ -12784,8 +12806,8 @@ window.RoperiaPDF = (() => {
       if (root) {
         const rows = list.map((a) => `<tr>
           <td>${formatDateAR(a.date)}</td>
-          <td class="left"><strong>${escapeHtml(a.category === 'Otros' && a.custom_title ? `${a.custom_title} (Otros)` : a.category)}</strong></td>
-          <td>${Number(a.participants) || 0}</td>
+          <td class="left"><strong>${escapeHtml(a.category === 'Otros' ? (a.custom_title || 'Otros') : a.category)}</strong></td>
+          <td>${a.category === 'Otros' ? '—' : (Number(a.participants) || 0)}</td>
           <td class="left">${escapeHtml(a.responsible_name || '—')}</td>
           <td class="left">${escapeHtml(a.report || '—')}</td>
         </tr>`).join('');
@@ -12886,8 +12908,8 @@ window.RoperiaPDF = (() => {
       // Detalle cronológico
       const detailRows = list.map((a) => [
         formatDateAR(a.date),
-        a.category === 'Otros' && a.custom_title ? `${a.custom_title}\n(Otros)` : a.category,
-        String(Number(a.participants) || 0),
+        a.category === 'Otros' ? (a.custom_title || 'Otros') : a.category,
+        a.category === 'Otros' ? '—' : String(Number(a.participants) || 0),
         a.responsible_name || '—',
         a.report || '—'
       ]);
@@ -12999,6 +13021,7 @@ window.RoperiaPDF = (() => {
     agendaMonth: new Date().getMonth(),
     agendaSelectedDate: todayISO(),
     remindersShownThisSession: false,
+    remindersDismissedThisSession: false,
     almacenGeneralExpanded: false,
     frioExpanded: false,
     stockCardExpanded: {},
@@ -13312,6 +13335,7 @@ window.RoperiaPDF = (() => {
       authScreen.hidden = false;
       appShell.hidden = true;
       state.remindersShownThisSession = false;
+      state.remindersDismissedThisSession = false;
       try { sessionStorage.removeItem('obra_reminders_shown_v1'); } catch (_) {}
       const remOv = document.getElementById('welcome-reminders-overlay');
       if (remOv) remOv.hidden = true;
@@ -13350,8 +13374,6 @@ window.RoperiaPDF = (() => {
     if (saveCondBtn) saveCondBtn.hidden = !canInst;
     const agendaAddTopBtn = document.getElementById('btn-agenda-add-top');
     if (agendaAddTopBtn) agendaAddTopBtn.hidden = !canInst;
-    const agendaAddDayBtn = document.getElementById('btn-agenda-add-day');
-    if (agendaAddDayBtn) agendaAddDayBtn.hidden = !canInst;
 
     const cfgRole = document.getElementById('cfg-role-badge');
     cfgRole.textContent = admin ? 'Administrador' : 'Usuario';
@@ -13460,7 +13482,7 @@ window.RoperiaPDF = (() => {
       applyLoadedDataToState(Object.assign({}, freshSnap, { codigoConducta }));
       if (typeof DB.saveCachedSnapshot === 'function') DB.saveCachedSnapshot(freshSnap);
       if (DB.isAdmin()) refreshAdminNotificationsBadge();
-      if (!state.userHasInteracted) maybeShowWelcomeRemindersOverlay();
+      if (!state.remindersDismissedThisSession) maybeShowWelcomeRemindersOverlay();
 
       // 3. Tareas únicas de mantenimiento en segundo plano (sin bloquear la carga inicial)
       if (!_bgMaintenanceRan) {
@@ -14960,6 +14982,26 @@ window.RoperiaPDF = (() => {
       customWrap.hidden = !isOtros;
       if (customInp) customInp.required = isOtros;
     }
+    const isOtros = cat === 'Otros';
+    const partWrap = document.getElementById('act-participants-wrap');
+    const partInp = document.getElementById('act-participants');
+    if (partWrap) partWrap.hidden = isOtros;
+    if (partInp) {
+      partInp.required = !isOtros;
+      if (isOtros) partInp.value = 0;
+    }
+    const repLabel = document.getElementById('act-report-label');
+    const repTextarea = document.getElementById('act-report');
+    if (repLabel) {
+      repLabel.textContent = isOtros
+        ? 'Nota'
+        : 'Breve informe / nota de la actividad (3 a 5 líneas)';
+    }
+    if (repTextarea) {
+      repTextarea.placeholder = isOtros
+        ? 'Escribí una nota u observación...'
+        : 'Contá brevemente cómo se desarrolló la actividad, observaciones o temas tratados...';
+    }
   }
 
   function openActividadModal(dateIso = null, activity = null) {
@@ -15075,29 +15117,34 @@ window.RoperiaPDF = (() => {
     if (!selActs.length) {
       cardsList.innerHTML = `
         <div class="empty-state" style="padding:18px 14px;border:1.5px dashed var(--ma-border);border-radius:12px;">
-          <p style="margin:0;font-size:0.92rem;">No hay actividades cargadas para este día. Tocá <strong>+ Cargar actividad</strong> para registrar Arte, Recreativo, Lúdico / Cognitivo u Otros.</p>
+          <p style="margin:0;font-size:0.92rem;">No hay actividades cargadas para este día. Tocá <strong>+ Cargar actividad</strong> arriba para registrar Arte, Recreativo, Lúdico / Cognitivo u Otros.</p>
         </div>`;
       return;
     }
 
     cardsList.innerHTML = selActs.map((act) => {
       const meta = getAgendaCatMeta(act.category);
-      const displayTitle = (act.category === 'Otros' && act.custom_title)
-        ? `${act.custom_title} (Otros)`
+      const isOtros = act.category === 'Otros';
+      const displayTitle = isOtros
+        ? (act.custom_title || 'Otros')
         : act.category;
       const partNum = Math.max(0, Number(act.participants) || 0);
+      const partBadgeHtml = isOtros
+        ? ''
+        : `<span class="agenda-participants-badge">👥 ${partNum} ${partNum === 1 ? 'persona' : 'personas'}</span>`;
+      const emptyReportMsg = isOtros ? 'Sin nota cargada.' : 'Sin informe adicional cargado.';
       return `
         <article class="agenda-activity-card">
           <div class="agenda-activity-head agenda-cat--${meta.cls}">
             <h4 class="agenda-activity-title">${meta.icon} ${escapeHtml(displayTitle)}</h4>
-            <span class="agenda-participants-badge">👥 ${partNum} ${partNum === 1 ? 'persona' : 'personas'}</span>
+            ${partBadgeHtml}
           </div>
           <div class="agenda-activity-body">
             <div class="agenda-activity-meta">
               <span>✍️ Cargó: <strong>${escapeHtml(act.responsible_name || 'Voluntario')}</strong></span>
               <span>📅 ${formatShortAR(act.date)}</span>
             </div>
-            ${act.report ? `<p class="agenda-activity-report">${escapeHtml(act.report)}</p>` : '<p class="muted-text" style="margin:0;font-size:0.84rem;">Sin informe adicional cargado.</p>'}
+            ${act.report ? `<p class="agenda-activity-report">${escapeHtml(act.report)}</p>` : `<p class="muted-text" style="margin:0;font-size:0.84rem;">${emptyReportMsg}</p>`}
             <div class="agenda-activity-actions">
               <button type="button" class="btn btn-outline btn-xs" data-edit-actividad="${act.id}">✏️ Editar</button>
               <button type="button" class="btn btn-danger-outline btn-xs" data-del-actividad="${act.id}">🗑️ Eliminar</button>
@@ -15180,7 +15227,7 @@ window.RoperiaPDF = (() => {
 
   function getOrganigramaData() {
     const base = DB.DEFAULT_ORGANIGRAMA || {
-      presidente: { role: 'Presidente de Obra', person: '' },
+      presidente: { role: 'Director de Obra', person: '' },
       referente: { role: 'Referente de Voluntarios', person: '' },
       coordinador: { role: 'Coordinador', person: '' },
       areas: [
@@ -15200,7 +15247,7 @@ window.RoperiaPDF = (() => {
       members: (a && a.members) || ''
     }));
     return {
-      presidente: { role: 'Presidente de Obra', person: (d.presidente && d.presidente.person) || '' },
+      presidente: { role: 'Director de Obra', person: (d.presidente && d.presidente.person) || '' },
       referente: { role: 'Referente de Voluntarios', person: (d.referente && d.referente.person) || '' },
       coordinador: { role: 'Coordinador', person: (d.coordinador && d.coordinador.person) || '' },
       areas,
@@ -15290,7 +15337,7 @@ window.RoperiaPDF = (() => {
 
     wrap.innerHTML = `
       <div class="org-pyramid">
-        ${buildNodeHtml('presidente', 'Presidente de Obra', org.presidente.person)}
+        ${buildNodeHtml('presidente', 'Director de Obra', org.presidente.person)}
         <div class="org-connector-stem"></div>
         <div class="org-connector-branch"></div>
         <div class="org-level-row">
@@ -15467,12 +15514,14 @@ window.RoperiaPDF = (() => {
       .sort((a, b) => String(a.date).localeCompare(String(b.date)))
       .map((a) => {
         const meta = getAgendaCatMeta(a.category);
-        const title = a.category === 'Otros' && a.custom_title ? `${a.custom_title} (Otros)` : a.category;
+        const isOtros = a.category === 'Otros';
+        const title = isOtros ? (a.custom_title || 'Otros') : a.category;
+        const partPart = isOtros ? '' : ` · 👥 ${Number(a.participants) || 0} pers.`;
         return {
           kind: 'agenda',
           id: a.id,
           text: `${meta.icon} ${title}${a.report ? ` — ${a.report}` : ''}`,
-          meta: `📅 ${a.date === today ? 'HOY' : formatShortAR(a.date)} · 👥 ${Number(a.participants) || 0} pers. · ✍️ ${a.responsible_name || 'Voluntario'}`
+          meta: `📅 ${a.date === today ? 'HOY' : formatShortAR(a.date)}${partPart} · ✍️ ${a.responsible_name || 'Voluntario'}`
         };
       });
 
@@ -15541,6 +15590,8 @@ window.RoperiaPDF = (() => {
     wrap.querySelectorAll('[data-reminder-jump]').forEach((btn) => {
       btn.onclick = () => {
         overlay.hidden = true;
+        state.remindersDismissedThisSession = true;
+        try { sessionStorage.setItem('obra_reminders_shown_v1', '1'); } catch (_) {}
         switchView(btn.getAttribute('data-reminder-jump'));
       };
     });
@@ -15573,18 +15624,24 @@ window.RoperiaPDF = (() => {
   }
 
   function maybeShowWelcomeRemindersOverlay() {
-    if (state.remindersShownThisSession) return;
-    try {
-      if (sessionStorage.getItem('obra_reminders_shown_v1') === '1') {
-        state.remindersShownThisSession = true;
-        return;
-      }
-    } catch (_) {}
+    if (state.remindersDismissedThisSession) return;
     if (!DB.getCurrentUser()) return;
+    const overlay = document.getElementById('welcome-reminders-overlay');
+    const isCurrentlyOpen = Boolean(overlay && !overlay.hidden);
+    if (state.remindersShownThisSession && !isCurrentlyOpen) return;
+    if (!isCurrentlyOpen) {
+      try {
+        if (sessionStorage.getItem('obra_reminders_shown_v1') === '1') {
+          state.remindersShownThisSession = true;
+          state.remindersDismissedThisSession = true;
+          return;
+        }
+      } catch (_) {}
+    }
     const { total } = buildActiveRemindersData();
-    state.remindersShownThisSession = true;
-    try { sessionStorage.setItem('obra_reminders_shown_v1', '1'); } catch (_) {}
     if (total > 0) {
+      state.remindersShownThisSession = true;
+      try { sessionStorage.setItem('obra_reminders_shown_v1', '1'); } catch (_) {}
       renderWelcomeRemindersOverlay(false);
     }
   }
@@ -18305,8 +18362,6 @@ window.RoperiaPDF = (() => {
     }
     const btnAgendaAddTop = document.getElementById('btn-agenda-add-top');
     if (btnAgendaAddTop) btnAgendaAddTop.onclick = () => openActividadModal(state.agendaSelectedDate, null);
-    const btnAgendaAddDay = document.getElementById('btn-agenda-add-day');
-    if (btnAgendaAddDay) btnAgendaAddDay.onclick = () => openActividadModal(state.agendaSelectedDate, null);
     const btnAgendaPdf = document.getElementById('btn-agenda-pdf');
     if (btnAgendaPdf) btnAgendaPdf.onclick = () => openInsumosPdfPeriodModal('agenda');
 
@@ -18325,12 +18380,13 @@ window.RoperiaPDF = (() => {
       actForm.addEventListener('submit', async (e) => {
         e.preventDefault();
         try {
+          const catVal = document.getElementById('act-category').value;
           const payload = {
             id: document.getElementById('act-id').value || '',
             date: document.getElementById('act-date').value,
-            category: document.getElementById('act-category').value,
+            category: catVal,
             custom_title: document.getElementById('act-custom-title').value,
-            participants: Number(document.getElementById('act-participants').value) || 0,
+            participants: catVal === 'Otros' ? 0 : (Number(document.getElementById('act-participants').value) || 0),
             report: document.getElementById('act-report').value
           };
           const saved = await DB.saveAgendaActivity(payload);
@@ -18561,10 +18617,17 @@ window.RoperiaPDF = (() => {
       });
     }
 
+    const dismissReminders = () => {
+      const ov = document.getElementById('welcome-reminders-overlay');
+      if (ov) ov.hidden = true;
+      state.remindersShownThisSession = true;
+      state.remindersDismissedThisSession = true;
+      try { sessionStorage.setItem('obra_reminders_shown_v1', '1'); } catch (_) {}
+    };
     const btnCloseRem = document.getElementById('btn-close-reminders-overlay');
-    if (btnCloseRem) btnCloseRem.onclick = () => { document.getElementById('welcome-reminders-overlay').hidden = true; };
+    if (btnCloseRem) btnCloseRem.onclick = dismissReminders;
     const btnEnterRem = document.getElementById('btn-enter-from-reminders');
-    if (btnEnterRem) btnEnterRem.onclick = () => { document.getElementById('welcome-reminders-overlay').hidden = true; };
+    if (btnEnterRem) btnEnterRem.onclick = dismissReminders;
 
     const merDateInput = document.getElementById('merienda-date');
     if (merDateInput) {
