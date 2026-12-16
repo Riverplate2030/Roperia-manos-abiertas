@@ -673,9 +673,9 @@ h1, h2, h3, h4 {
 
 .kpi-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
 .kpi-row--4 { grid-template-columns: repeat(4, 1fr); }
-.kpi-card { display: flex; flex-direction: column; gap: 4px; }
+.kpi-card { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 4px; border-top: 4px solid var(--ma-navy); }
 .kpi-card--navy { border-top: 4px solid var(--ma-navy); }
-.kpi-card--red { border-top: 4px solid var(--ma-red); }
+.kpi-card--red { border-top: 4px solid var(--ma-navy); }
 .kpi-label { font-size: 0.82rem; color: var(--ma-muted); font-weight: 500; }
 .kpi-value { font-size: 1.85rem; color: var(--ma-heading); line-height: 1.1; }
 .kpi-value--sm { font-size: 1.25rem; margin-top: 4px; }
@@ -2778,15 +2778,31 @@ h1, h2, h3, h4 {
 
 .agenda-day-dots {
   display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-wrap: wrap;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-end;
   gap: 3px;
-  max-width: 100%;
+  width: 100%;
+  padding: 0 2px;
+}
+.agenda-day-dots .agenda-dot {
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  display: block;
+  flex-shrink: 0;
+}
+.agenda-day-cell--has-act {
+  background: rgba(39, 53, 118, 0.05);
+  border-color: rgba(39, 53, 118, 0.22);
+}
+[data-theme="dark"] .agenda-day-cell--has-act {
+  background: rgba(130, 164, 248, 0.1);
+  border-color: rgba(130, 164, 248, 0.28);
 }
 .agenda-dot {
-  width: 8px;
-  height: 8px;
+  width: 9px;
+  height: 9px;
   border-radius: 50%;
   display: inline-block;
   flex-shrink: 0;
@@ -3200,13 +3216,13 @@ h1, h2, h3, h4 {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 3px;
-  padding: 2px 7px;
+  gap: 4px;
+  padding: 4px 10px;
   border-radius: 999px;
   background: var(--ma-navy-soft);
   color: var(--ma-heading);
-  font-size: 0.68rem;
-  font-weight: 700;
+  font-size: 0.9rem;
+  font-weight: 800;
   white-space: nowrap;
 }
 .org-area-members-list {
@@ -3242,8 +3258,8 @@ h1, h2, h3, h4 {
     font-size: 0.7rem;
   }
   .org-area-chip {
-    font-size: 0.6rem;
-    padding: 2px 5px;
+    font-size: 0.82rem;
+    padding: 3px 8px;
   }
 }
 .org-extras-grid {
@@ -3774,9 +3790,9 @@ h1, h2, h3, h4 {
 }
 .stats-sticky-header-row {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
 }
 .stats-sticky-header-row h2 {
   margin: 0;
@@ -3794,7 +3810,8 @@ h1, h2, h3, h4 {
 }
 .stats-jump-menu {
   position: absolute;
-  right: 0;
+  left: 0;
+  right: auto;
   top: calc(100% + 6px);
   width: min(270px, 84vw);
   max-height: 68vh;
@@ -3914,7 +3931,35 @@ h1, h2, h3, h4 {
 #view-almacen .insumos-section-banner .date-mini-bar .date-nav-btn {
   color: #1d285c !important;
   -webkit-text-fill-color: #1d285c !important;
-  font-weight: 900 !important;
+  font-weight: 800 !important;
+}
+#view-almacen .insumos-section-banner .date-nav-pill,
+#view-almacen .insumos-section-banner .date-mini-bar .date-nav-pill,
+#btn-merienda-wednesday {
+  background: #273576 !important;
+  border: 1.5px solid #1d285c !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  font-weight: 800 !important;
+  padding: 5px 10px;
+  border-radius: 7px;
+  box-shadow: 0 2px 6px rgba(39, 53, 118, 0.25);
+}
+#view-almacen .insumos-section-banner .date-nav-pill:hover,
+#btn-merienda-wednesday:hover {
+  background: #1d285c !important;
+  border-color: #151e45 !important;
+}
+[data-theme="dark"] #view-almacen .insumos-section-banner .date-nav-pill,
+[data-theme="dark"] #btn-merienda-wednesday {
+  background: #2563eb !important;
+  border-color: #3b82f6 !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+[data-theme="dark"] #view-almacen .insumos-section-banner .date-nav-pill:hover,
+[data-theme="dark"] #btn-merienda-wednesday:hover {
+  background: #1d4ed8 !important;
 }
 #view-almacen .insumos-section-banner .date-input-dark::-webkit-calendar-picker-indicator,
 #view-almacen .insumos-section-banner .date-mini-bar .date-input-dark::-webkit-calendar-picker-indicator {
@@ -3966,6 +4011,82 @@ h1, h2, h3, h4 {
 }
 [data-theme="dark"] #view-almacen .insumos-section-banner .date-input-dark::-webkit-calendar-picker-indicator {
   filter: invert(1) brightness(1.8) !important;
+}
+/* Foto cuadrada de productos en Almacén General y Limpieza/Perfumería */
+.prod-row-with-photo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  flex: 1;
+}
+.prod-photo-box {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  border: 1.5px dashed var(--ma-border);
+  background: var(--ma-surface-soft);
+  color: var(--ma-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: hidden;
+  padding: 0;
+  cursor: pointer;
+  font-size: 1.05rem;
+}
+.prod-photo-box--filled {
+  border-style: solid;
+  border-color: rgba(39, 53, 118, 0.25);
+  background: #ffffff;
+}
+.prod-photo-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.prod-photo-zoom-badge {
+  position: absolute;
+  right: 2px;
+  bottom: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  background: rgba(15, 23, 42, 0.72);
+  color: #ffffff;
+  font-size: 0.62rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+.prod-photo-change-btn {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  border: 1px solid var(--ma-border);
+  background: var(--ma-surface);
+  color: var(--ma-heading);
+  font-size: 0.72rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  padding: 0;
+}
+.photo-preview-square {
+  border-radius: 12px !important;
+}
+.merienda-card-photo-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-bottom: 4px;
 }
 .period-tabs--oneline {
   display: flex;
@@ -4028,7 +4149,7 @@ h1, h2, h3, h4 {
   color: #ffffff;
 }
 
-</style>
+  </style>
 </head>
 <body>
   <!-- ====================================================================== -->
@@ -5928,6 +6049,24 @@ h1, h2, h3, h4 {
       <form id="almacen-item-form" class="modal-body stack-form">
         <input type="hidden" id="almacen-item-id" />
         <input type="hidden" id="almacen-item-section" value="general" />
+        <input type="hidden" id="almacen-item-photo-data" />
+        <div class="photo-uploader" id="almacen-item-photo-uploader">
+          <div id="almacen-item-photo-preview" class="photo-preview-circle photo-preview-square">
+            <span class="photo-placeholder-txt">Sin foto</span>
+          </div>
+          <div class="photo-uploader-actions">
+            <label class="btn btn-primary btn-sm file-btn">
+              <span data-ui-icon="camera"></span>
+              <span>Sacar foto</span>
+              <input type="file" id="almacen-item-photo-camera" accept="image/*" capture="environment" hidden />
+            </label>
+            <label class="btn btn-outline btn-sm file-btn">
+              <span>Subir imagen</span>
+              <input type="file" id="almacen-item-photo-file" accept="image/*" hidden />
+            </label>
+            <button type="button" id="btn-almacen-item-remove-photo" class="btn-link" hidden>Quitar foto</button>
+          </div>
+        </div>
         <div class="field">
           <label for="almacen-item-name">Nombre del insumo *</label>
           <input id="almacen-item-name" type="text" required placeholder="Ej. Latas de atún, Fideos, Arroz, Yerba..." />
@@ -5979,6 +6118,24 @@ h1, h2, h3, h4 {
       <form id="freezer-form" class="modal-body stack-form">
         <input type="hidden" id="freezer-form-id" />
         <input type="hidden" id="freezer-form-item-id" />
+        <input type="hidden" id="freezer-item-photo-data" />
+        <div class="photo-uploader" id="freezer-item-photo-uploader">
+          <div id="freezer-item-photo-preview" class="photo-preview-circle photo-preview-square">
+            <span class="photo-placeholder-txt">Sin foto</span>
+          </div>
+          <div class="photo-uploader-actions">
+            <label class="btn btn-primary btn-sm file-btn">
+              <span data-ui-icon="camera"></span>
+              <span>Sacar foto</span>
+              <input type="file" id="freezer-item-photo-camera" accept="image/*" capture="environment" hidden />
+            </label>
+            <label class="btn btn-outline btn-sm file-btn">
+              <span>Subir imagen</span>
+              <input type="file" id="freezer-item-photo-file" accept="image/*" hidden />
+            </label>
+            <button type="button" id="btn-freezer-item-remove-photo" class="btn-link" hidden>Quitar foto</button>
+          </div>
+        </div>
         <div class="field">
           <label for="freezer-form-name" id="freezer-form-name-label">Nombre del producto *</label>
           <input id="freezer-form-name" type="text" required placeholder="Ej. Carne, Pollo, Pan, Yogur, Lavandina..." />
@@ -6282,7 +6439,6 @@ h1, h2, h3, h4 {
   <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.2/dist/jspdf.plugin.autotable.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js" defer></script>
-
 <script>
 /**
  * Configuración opcional de base de datos gratuita en la nube (Supabase).
@@ -6640,7 +6796,7 @@ window.RoperiaDB = (() => {
   };
 
   const FAST_LOGIN_MAX_AGE_MS = 30 * 24 * 60 * 60 * 1000; // 30 días
-  const RESERVED_MOVEMENT_ACTIONS = ['novedad', 'almacen_nota', 'actividad', 'organigrama', 'codigo_conducta', 'institucional_perms'];
+  const RESERVED_MOVEMENT_ACTIONS = ['novedad', 'almacen_nota', 'actividad', 'organigrama', 'codigo_conducta', 'institucional_perms', 'product_photo'];
   const ALLOWED_AGENDA_CATEGORIES = ['Arte', 'Recreativo', 'Lúdico / Cognitivo', 'Otros'];
   const DEFAULT_ORGANIGRAMA = {
     presidente: { role: 'Presidente de Obra', person: '' },
@@ -10625,18 +10781,20 @@ window.RoperiaDB = (() => {
     let actionType = 'in';
     let actionQty = Math.max(0, cleanQty);
 
+    let targetItemId = id || generateId();
     if (id) {
       const idx = payload.items.findIndex((x) => x.id === id);
       if (idx >= 0) {
         const diff = cleanQty - (Number(payload.items[idx].qty) || 0);
         actionType = diff >= 0 ? 'in' : 'out';
         actionQty = Math.abs(diff);
-        payload.items[idx] = { id, name: cleanName, qty: cleanQty, unit: cleanUnit, expiry_date: cleanExp };
+        payload.items[idx] = { id: targetItemId, name: cleanName, qty: cleanQty, unit: cleanUnit, expiry_date: cleanExp };
       } else {
-        payload.items.push({ id: generateId(), name: cleanName, qty: cleanQty, unit: cleanUnit, expiry_date: cleanExp });
+        targetItemId = generateId();
+        payload.items.push({ id: targetItemId, name: cleanName, qty: cleanQty, unit: cleanUnit, expiry_date: cleanExp });
       }
     } else {
-      payload.items.push({ id: generateId(), name: cleanName, qty: cleanQty, unit: cleanUnit, expiry_date: cleanExp });
+      payload.items.push({ id: targetItemId, name: cleanName, qty: cleanQty, unit: cleanUnit, expiry_date: cleanExp });
     }
 
     const totalQty = payload.items.reduce((s, it) => s + (Number(it.qty) || 0), 0);
@@ -10660,6 +10818,7 @@ window.RoperiaDB = (() => {
         created_at: customCreatedAt
       });
     }
+    f._savedItemId = targetItemId;
     return f;
   }
 
@@ -10884,6 +11043,101 @@ window.RoperiaDB = (() => {
     return deleteFoundationVideo(photoId);
   }
 
+  async function updateFoundationVideo(videoId, { title, link_url, isPhoto = false } = {}) {
+    if (!canEditInstitucional()) throw new Error('No tenés autorización para editar este elemento.');
+    const cleanTitle = String(title || '').trim();
+    if (!cleanTitle) throw new Error('Escribí un título válido.');
+    let cleanUrl = String(link_url || '').trim();
+    if (cleanUrl && !/^https?:\/\//i.test(cleanUrl)) cleanUrl = 'https://' + cleanUrl;
+    const storedTitle = isPhoto ? `${PHOTO_PREFIX}${cleanTitle}` : cleanTitle;
+    if (isCloudMode()) {
+      try {
+        await supabaseRequest(`/rest/v1/foundation_videos?id=eq.${encodeURIComponent(videoId)}`, {
+          method: 'PATCH',
+          body: { title: storedTitle, link_url: cleanUrl }
+        });
+      } catch (_) {}
+    }
+    const list = readJSON(KEYS.VIDEOS, []).map((v) => (
+      v.id === videoId ? Object.assign({}, v, { title: storedTitle, link_url: cleanUrl }) : v
+    ));
+    writeJSON(KEYS.VIDEOS, list);
+    return { id: videoId, title: cleanTitle, link_url: cleanUrl };
+  }
+
+  async function listProductPhotos() {
+    if (isCloudMode()) {
+      try {
+        const rows = await supabaseRequest('/rest/v1/almacen_movements?action=eq.product_photo&select=id,item_name,note,created_at&order=created_at.desc&limit=300');
+        if (Array.isArray(rows)) {
+          const map = {};
+          rows.forEach((r) => {
+            if (r && r.item_name && !(r.item_name in map)) map[r.item_name] = String(r.note || '');
+          });
+          const localMoves = readJSON(KEYS.ALMACEN_MOVES, []).filter((m) => m && m.action !== 'product_photo');
+          rows.forEach((r) => localMoves.push(Object.assign({ action: 'product_photo' }, r)));
+          writeJSON(KEYS.ALMACEN_MOVES, localMoves);
+          return map;
+        }
+      } catch (_) {}
+    }
+    const map = {};
+    readJSON(KEYS.ALMACEN_MOVES, [])
+      .filter((m) => m && m.action === 'product_photo' && m.item_name)
+      .sort((a, b) => String(b.created_at || '').localeCompare(String(a.created_at || '')))
+      .forEach((m) => {
+        if (!(m.item_name in map)) map[m.item_name] = String(m.note || '');
+      });
+    return map;
+  }
+
+  async function saveProductPhoto(photoKey, dataUrl) {
+    if (!canEditAlmacen()) throw new Error('No tenés autorización para subir fotos en Insumos.');
+    const key = String(photoKey || '').trim();
+    if (!key) throw new Error('Producto inválido.');
+    const u = getCurrentUser();
+    const rowBody = {
+      item_name: key,
+      unit: 'img',
+      action: 'product_photo',
+      qty: 1,
+      location: 'Insumos',
+      note: String(dataUrl || ''),
+      volunteer_name: (u && u.name) ? u.name : 'Voluntario',
+      created_at: new Date().toISOString()
+    };
+    let savedRow = null;
+    if (isCloudMode()) {
+      let existingId = '';
+      try {
+        const existing = await supabaseRequest(`/rest/v1/almacen_movements?action=eq.product_photo&item_name=eq.${encodeURIComponent(key)}&select=id&order=created_at.desc&limit=1`);
+        if (Array.isArray(existing) && existing[0] && existing[0].id) existingId = String(existing[0].id);
+      } catch (_) {}
+      const isUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(existingId);
+      if (existingId && isUuid) {
+        const patched = await supabaseRequest(`/rest/v1/almacen_movements?id=eq.${encodeURIComponent(existingId)}`, {
+          method: 'PATCH',
+          headers: { Prefer: 'return=representation' },
+          body: rowBody
+        });
+        savedRow = Array.isArray(patched) ? patched[0] : Object.assign({ id: existingId }, rowBody);
+      } else {
+        const created = await supabaseRequest('/rest/v1/almacen_movements', {
+          method: 'POST',
+          headers: { Prefer: 'return=representation' },
+          body: rowBody
+        });
+        savedRow = Array.isArray(created) ? created[0] : created;
+      }
+    } else {
+      savedRow = Object.assign({ id: generateId() }, rowBody);
+    }
+    const localMoves = readJSON(KEYS.ALMACEN_MOVES, []).filter((m) => !(m && m.action === 'product_photo' && m.item_name === key));
+    if (savedRow) localMoves.push(savedRow);
+    writeJSON(KEYS.ALMACEN_MOVES, localMoves);
+    return String(dataUrl || '');
+  }
+
   async function importBackupJSON(jsonText) {
     if (!isAdmin()) throw new Error('Solo el Administrador puede restaurar respaldos.');
     const parsed = JSON.parse(jsonText);
@@ -11005,6 +11259,9 @@ window.RoperiaDB = (() => {
     listFoundationPhotos,
     addFoundationPhoto,
     deleteFoundationPhoto,
+    updateFoundationVideo,
+    listProductPhotos,
+    saveProductPhoto,
     exportBackupJSON,
     importBackupJSON
   };
@@ -12724,6 +12981,9 @@ window.RoperiaPDF = (() => {
     activeDeliveryModal: null,
     deferredInstallPrompt: null,
     lastTouchMs: 0,
+    productPhotos: {},
+    pendingProductPhotoKey: '',
+    userHasInteracted: false,
     manualRecord: null,
     anexosList: [],
     manualSearchIndex: [],
@@ -13103,7 +13363,7 @@ window.RoperiaPDF = (() => {
     loadAllData();
   }
 
-  function applyLoadedDataToState({ beneficiaries, allDeliveries, fichas, almacenItems, almacenFreezers, almacenMovements, novedades, almacenNotas, agendaActivities, organigrama, codigoConducta }) {
+  function applyLoadedDataToState({ beneficiaries, allDeliveries, fichas, almacenItems, almacenFreezers, almacenMovements, novedades, almacenNotas, agendaActivities, organigrama, codigoConducta, productPhotos }) {
     state.beneficiaries = Array.isArray(beneficiaries) ? beneficiaries : [];
     state.allDeliveries = Array.isArray(allDeliveries) ? allDeliveries : [];
     state.dayDeliveries = state.allDeliveries.filter((d) => d.delivery_date === state.selectedDate);
@@ -13116,6 +13376,7 @@ window.RoperiaPDF = (() => {
     if (Array.isArray(agendaActivities)) state.agendaActivities = agendaActivities;
     if (organigrama !== undefined && organigrama !== null) state.organigrama = organigrama;
     if (codigoConducta !== undefined && codigoConducta !== null) state.codigoConducta = codigoConducta;
+    if (productPhotos && typeof productPhotos === 'object') state.productPhotos = productPhotos;
     refreshAlmacenBadge();
     refreshNovedadesBadge();
     renderCurrentView();
@@ -13129,6 +13390,7 @@ window.RoperiaPDF = (() => {
       const snap = DB.getCachedSnapshot();
       if (snap) {
         applyLoadedDataToState(snap);
+        maybeShowWelcomeRemindersOverlay();
       }
     }
 
@@ -13146,7 +13408,8 @@ window.RoperiaPDF = (() => {
         fichas,
         agendaActivities,
         organigrama,
-        codigoConducta
+        codigoConducta,
+        productPhotos
       ] = await Promise.all([
         DB.refreshCurrentUserPermissions().catch((err) => ({ __err: err })),
         DB.listBeneficiaries().catch(() => []),
@@ -13159,7 +13422,8 @@ window.RoperiaPDF = (() => {
         DB.listFichas().catch(() => []),
         typeof DB.listAgendaActivities === 'function' ? DB.listAgendaActivities().catch(() => []) : Promise.resolve([]),
         typeof DB.getOrganigrama === 'function' ? DB.getOrganigrama().catch(() => null) : Promise.resolve(null),
-        typeof DB.getCodigoConducta === 'function' ? DB.getCodigoConducta().catch(() => null) : Promise.resolve(null)
+        typeof DB.getCodigoConducta === 'function' ? DB.getCodigoConducta().catch(() => null) : Promise.resolve(null),
+        typeof DB.listProductPhotos === 'function' ? DB.listProductPhotos().catch(() => ({})) : Promise.resolve({})
       ]);
 
       if (permResult && permResult.__err) {
@@ -13190,12 +13454,13 @@ window.RoperiaPDF = (() => {
         almacenNotas,
         agendaActivities,
         organigrama,
-        codigoConducta: codigoConducta && Array.isArray(codigoConducta.items) ? codigoConducta.items : null
+        codigoConducta: codigoConducta && Array.isArray(codigoConducta.items) ? codigoConducta.items : null,
+        productPhotos
       };
       applyLoadedDataToState(Object.assign({}, freshSnap, { codigoConducta }));
       if (typeof DB.saveCachedSnapshot === 'function') DB.saveCachedSnapshot(freshSnap);
       if (DB.isAdmin()) refreshAdminNotificationsBadge();
-      maybeShowWelcomeRemindersOverlay();
+      if (!state.userHasInteracted) maybeShowWelcomeRemindersOverlay();
 
       // 3. Tareas únicas de mantenimiento en segundo plano (sin bloquear la carga inicial)
       if (!_bgMaintenanceRan) {
@@ -13530,6 +13795,7 @@ window.RoperiaPDF = (() => {
   // =========================================================================
   function switchView(viewName, pushHist = true) {
     if (viewName === 'admin' && !DB.isAdmin()) return;
+    if (viewName !== state.view) state.userHasInteracted = true;
     closeTopDropdown();
     if (pushHist && viewName !== state.view) {
       try { history.pushState({ view: viewName }, ''); } catch (_) {}
@@ -14569,7 +14835,7 @@ window.RoperiaPDF = (() => {
   }
 
   function renderVideosGrid(videos) {
-    const admin = DB.isAdmin();
+    const admin = DB.canEditInstitucional();
     const grid = document.getElementById('videos-list-grid');
     if (!grid) return;
     if (!videos || !videos.length) {
@@ -14592,17 +14858,23 @@ window.RoperiaPDF = (() => {
             <a href="${escapeHtml(v.link_url)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" style="flex:1;text-decoration:none;">
               🔗 Link de descarga (Drive)
             </a>
-            ${admin ? `<button type="button" class="btn btn-danger-outline btn-xs" data-del-video="${v.id}">Eliminar</button>` : ''}
+            ${admin ? `<button type="button" class="btn btn-outline btn-xs" data-edit-video="${v.id}">✏️ Editar</button>` : ''}
           </div>
         </div>
       </div>`).join('');
 
-    grid.querySelectorAll('[data-del-video]').forEach((btn) => {
+    grid.querySelectorAll('[data-edit-video]').forEach((btn) => {
       btn.onclick = async () => {
-        if (!confirm('¿Eliminar este video de la lista?')) return;
+        const vid = btn.getAttribute('data-edit-video');
+        const target = videos.find((x) => x.id === vid);
+        if (!target) return;
+        const nextTitle = prompt('Editar título del video:', target.title || '');
+        if (nextTitle === null) return;
+        const nextUrl = prompt('Editar link de Google Drive (dejalo vacío para quitar el link):', target.link_url || '');
+        if (nextUrl === null) return;
         try {
-          await DB.deleteFoundationVideo(btn.getAttribute('data-del-video'));
-          toast('Video eliminado.');
+          await DB.updateFoundationVideo(vid, { title: nextTitle, link_url: nextUrl, isPhoto: false });
+          toast('Video actualizado correctamente.', 'success');
           await renderManualView();
         } catch (err) { toast(err.message); }
       };
@@ -14610,7 +14882,7 @@ window.RoperiaPDF = (() => {
   }
 
   function renderPhotosGrid(photos) {
-    const admin = DB.isAdmin();
+    const admin = DB.canEditInstitucional();
     const grid = document.getElementById('photos-list-grid');
     if (!grid) return;
     if (!photos || !photos.length) {
@@ -14633,17 +14905,23 @@ window.RoperiaPDF = (() => {
             <a href="${escapeHtml(p.link_url)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" style="flex:1;text-decoration:none;">
               🔗 Ver Fotos (Drive)
             </a>
-            ${admin ? `<button type="button" class="btn btn-danger-outline btn-xs" data-del-photo="${p.id}">Eliminar</button>` : ''}
+            ${admin ? `<button type="button" class="btn btn-outline btn-xs" data-edit-photo="${p.id}">✏️ Editar</button>` : ''}
           </div>
         </div>
       </div>`).join('');
 
-    grid.querySelectorAll('[data-del-photo]').forEach((btn) => {
+    grid.querySelectorAll('[data-edit-photo]').forEach((btn) => {
       btn.onclick = async () => {
-        if (!confirm('¿Eliminar este álbum de fotos de la lista?')) return;
+        const pid = btn.getAttribute('data-edit-photo');
+        const target = photos.find((x) => x.id === pid);
+        if (!target) return;
+        const nextTitle = prompt('Editar nombre del álbum de fotos:', target.title || '');
+        if (nextTitle === null) return;
+        const nextUrl = prompt('Editar link de Google Drive (dejalo vacío para quitar el link):', target.link_url || '');
+        if (nextUrl === null) return;
         try {
-          await DB.deleteFoundationPhoto(btn.getAttribute('data-del-photo'));
-          toast('Álbum de fotos eliminado.');
+          await DB.updateFoundationVideo(pid, { title: nextTitle, link_url: nextUrl, isPhoto: true });
+          toast('Álbum de fotos actualizado correctamente.', 'success');
           await renderManualView();
         } catch (err) { toast(err.message); }
       };
@@ -14759,6 +15037,7 @@ window.RoperiaPDF = (() => {
       const cls = [
         'agenda-day-cell',
         isOther ? 'agenda-day-cell--other' : '',
+        dayActs.length ? 'agenda-day-cell--has-act' : '',
         iso === today ? 'agenda-day-cell--today' : '',
         iso === selected ? 'agenda-day-cell--selected' : ''
       ].filter(Boolean).join(' ');
@@ -14945,8 +15224,8 @@ window.RoperiaPDF = (() => {
 
     document.getElementById('modal-org-area-title').textContent = `🏛️ ${target.role || 'Área'}`;
     document.getElementById('modal-org-area-sub').textContent = admin
-      ? 'Editá el nombre del área, el referente y los integrantes del equipo'
-      : 'Referente e integrantes del área';
+      ? 'Editá el nombre del área, el referente y los voluntarios'
+      : 'Referente y voluntarios del área';
 
     const roWrap = document.getElementById('org-area-readonly-wrap');
     const form = document.getElementById('org-area-form');
@@ -14967,7 +15246,7 @@ window.RoperiaPDF = (() => {
       const memList = countOrgMembers(target.members);
       document.getElementById('org-area-ro-members').innerHTML = memList.length
         ? memList.map((m) => `<li>👤 ${escapeHtml(m)}</li>`).join('')
-        : '<li class="muted-text" style="font-weight:500;">Todavía no se cargaron integrantes en esta área.</li>';
+        : '<li class="muted-text" style="font-weight:500;">Todavía no se cargaron voluntarios en esta área.</li>';
     }
     openModal('modal-org-area');
   }
@@ -16150,8 +16429,23 @@ window.RoperiaPDF = (() => {
     return who ? `${dt} · ${who}` : `Últ. mod. ${dt}`;
   }
 
+  function renderProductPhotoBoxHtml(photoKey, labelName) {
+    const src = (state.productPhotos && state.productPhotos[photoKey]) ? state.productPhotos[photoKey] : '';
+    if (src) {
+      return `
+        <button type="button" class="prod-photo-box prod-photo-box--filled" data-prod-photo-zoom="${escapeHtml(photoKey)}" data-prod-photo-label="${escapeHtml(labelName)}" title="Ampliar foto de ${escapeHtml(labelName)}">
+          <img src="${escapeHtml(src)}" alt="${escapeHtml(labelName)}" />
+          <span class="prod-photo-zoom-badge">🔍</span>
+        </button>
+        <button type="button" class="prod-photo-change-btn" data-prod-photo-upload="${escapeHtml(photoKey)}" title="Cambiar foto">📷</button>`;
+    }
+    return `
+      <button type="button" class="prod-photo-box" data-prod-photo-upload="${escapeHtml(photoKey)}" title="Subir foto de ${escapeHtml(labelName)}">📷</button>`;
+  }
+
   function renderStockCardHtml(card, { icon = '❄️', showExpiry = true, searchQuery = '' } = {}) {
     const decoded = DB.decodeFreezerPayload ? DB.decodeFreezerPayload(card.note, card.bags) : { items: [], note: '' };
+    const showProductPhoto = true;
     const qNorm = String(searchQuery || '').trim().toLowerCase();
     const allItems = [...(decoded.items || [])].sort((a, b) => String(a.name || '').localeCompare(String(b.name || ''), 'es', { sensitivity: 'base' }));
     const items = qNorm ? allItems.filter((it) => String(it.name || '').toLowerCase().includes(qNorm)) : allItems;
@@ -16171,12 +16465,16 @@ window.RoperiaPDF = (() => {
           const expBadge = exp
             ? `<span class="expiry-badge expiry-badge--${exp.state}">${escapeHtml(exp.label)}</span>`
             : '';
+          const photoKey = `stock:${card.id}:${it.id}`;
           return `
             <div class="freezer-item-row ${rowCls}">
-              <div class="freezer-item-info">
-                <span class="freezer-item-name">${escapeHtml(it.name)}</span>
-                <span class="freezer-item-unit"> · ${it.qty || 0} ${escapeHtml(it.unit || 'unidades')}</span>
-                ${expBadge}
+              <div class="${showProductPhoto ? 'prod-row-with-photo' : 'freezer-item-info'}">
+                ${showProductPhoto ? renderProductPhotoBoxHtml(photoKey, it.name || 'Producto') : ''}
+                <div class="freezer-item-info">
+                  <span class="freezer-item-name">${escapeHtml(it.name)}</span>
+                  <span class="freezer-item-unit"> · ${it.qty || 0} ${escapeHtml(it.unit || 'unidades')}</span>
+                  ${expBadge}
+                </div>
               </div>
               <div class="freezer-item-controls">
                 <button type="button" class="btn btn-outline btn-xs" data-fr-item-delta="-1" data-fr-id="${card.id}" data-fr-item-id="${it.id}" ${(it.qty || 0) <= 0 ? 'disabled style="opacity:0.4;"' : ''}>−</button>
@@ -16297,6 +16595,9 @@ window.RoperiaPDF = (() => {
       const stockHint = linkedGen ? ` · Stock Gral: ${linkedGen.quantity || 0}` : '';
       return `
         <div class="merienda-card">
+          <div class="merienda-card-photo-row">
+            ${renderProductPhotoBoxHtml(`alm:${item.id}`, item.name || 'Producto')}
+          </div>
           <div>
             <div class="merienda-card-title">${escapeHtml(item.name)}</div>
             <div class="merienda-card-unit">${merDate === today ? 'Retirado hoy' : `Retirado ${formatShortAR(merDate)}`} (${escapeHtml(item.unit || 'u.')})${escapeHtml(stockHint)}</div>
@@ -16373,12 +16674,16 @@ window.RoperiaPDF = (() => {
         const expBadge = exp
           ? `<span class="expiry-badge expiry-badge--${exp.state}">${escapeHtml(exp.label)}</span>`
           : '';
+        const almPhotoKey = `alm:${item.id}`;
         return `
           <div class="almacen-compact-row ${rowCls}">
-            <div class="almacen-compact-info">
-              <div class="almacen-compact-name">${escapeHtml(item.name)} ${expBadge}</div>
-              <div class="almacen-compact-meta">
-                ${fechaStr ? `📅 Act.: ${fechaStr}` : ''}${item.notes ? ` · ${escapeHtml(item.notes)}` : ''}
+            <div class="prod-row-with-photo">
+              ${renderProductPhotoBoxHtml(almPhotoKey, item.name || 'Producto')}
+              <div class="almacen-compact-info">
+                <div class="almacen-compact-name">${escapeHtml(item.name)} ${expBadge}</div>
+                <div class="almacen-compact-meta">
+                  ${fechaStr ? `📅 Act.: ${fechaStr}` : ''}${item.notes ? ` · ${escapeHtml(item.notes)}` : ''}
+                </div>
               </div>
             </div>
             <div class="almacen-compact-controls">
@@ -16706,6 +17011,32 @@ window.RoperiaPDF = (() => {
     });
   }
 
+  function setFreezerItemPhotoPreview(dataUrl) {
+    const inp = document.getElementById('freezer-item-photo-data');
+    const box = document.getElementById('freezer-item-photo-preview');
+    const rmBtn = document.getElementById('btn-freezer-item-remove-photo');
+    if (inp) inp.value = dataUrl || '';
+    if (box) {
+      box.innerHTML = dataUrl
+        ? `<img src="${escapeHtml(dataUrl)}" alt="Vista previa del producto" />`
+        : '<span class="photo-placeholder-txt">Sin foto</span>';
+    }
+    if (rmBtn) rmBtn.hidden = !dataUrl;
+  }
+
+  function setAlmacenItemPhotoPreview(dataUrl) {
+    const inp = document.getElementById('almacen-item-photo-data');
+    const box = document.getElementById('almacen-item-photo-preview');
+    const rmBtn = document.getElementById('btn-almacen-item-remove-photo');
+    if (inp) inp.value = dataUrl || '';
+    if (box) {
+      box.innerHTML = dataUrl
+        ? `<img src="${escapeHtml(dataUrl)}" alt="Vista previa del producto" />`
+        : '<span class="photo-placeholder-txt">Sin foto</span>';
+    }
+    if (rmBtn) rmBtn.hidden = !dataUrl;
+  }
+
   function openFreezerModal(freezer, item = null) {
     if (!DB.canEditAlmacen()) {
       alert('No tenés autorización para modificar Insumos. Pedile permiso al Administrador.');
@@ -16735,6 +17066,9 @@ window.RoperiaPDF = (() => {
     document.getElementById('freezer-form-expiry').value = hideExpiry ? '' : (item ? (item.expiry_date || '') : '');
     const expWrap = document.getElementById('freezer-form-expiry-wrap');
     if (expWrap) expWrap.hidden = hideExpiry;
+    const initPhoto = (item && state.productPhotos && state.productPhotos[`stock:${freezer.id}:${item.id}`]) || '';
+    state.editingFreezerPhotoInitial = initPhoto;
+    setFreezerItemPhotoPreview(initPhoto);
     openModal('modal-freezer');
     setTimeout(() => nameInp.focus(), 60);
   }
@@ -16913,6 +17247,9 @@ window.RoperiaPDF = (() => {
     const expInput = document.getElementById('almacen-item-expiry');
     if (expWrap) expWrap.hidden = isMer;
     if (expInput) expInput.value = item ? (item.expiry_date || '') : '';
+    const initPhoto = (item && state.productPhotos && state.productPhotos[`alm:${item.id}`]) || '';
+    state.editingAlmacenPhotoInitial = initPhoto;
+    setAlmacenItemPhotoPreview(initPhoto);
     openModal('modal-almacen-item');
     setTimeout(() => document.getElementById(item ? 'almacen-item-qty' : 'almacen-item-name').focus(), 60);
   }
@@ -17373,8 +17710,15 @@ window.RoperiaPDF = (() => {
     setTimeout(() => document.getElementById('person-lastname').focus(), 60);
   }
 
-  function openPhotoZoom(personId) {
-    const person = state.beneficiaries.find((b) => b.id === personId);
+  function openPhotoZoom(personIdOrUrl, customTitle = '', customMeta = '') {
+    if (typeof personIdOrUrl === 'string' && /^(data:|https?:|\/)/i.test(personIdOrUrl)) {
+      document.getElementById('zoom-person-name').textContent = customTitle || 'Foto de producto';
+      document.getElementById('zoom-person-meta').textContent = customMeta || 'Obra Bañadores — Salta';
+      document.getElementById('zoom-photo-img').src = personIdOrUrl;
+      openModal('modal-photo-zoom');
+      return;
+    }
+    const person = state.beneficiaries.find((b) => b.id === personIdOrUrl);
     if (!person) return;
     if (!person.photo_url) {
       openPersonModal(person);
@@ -17808,7 +18152,16 @@ window.RoperiaPDF = (() => {
             ? (state.limpiezaDate || todayISO())
             : (['freezer-cocina', 'freezer-oficina', 'heladera-principal'].includes(fid) ? (state.frioDate || todayISO()) : ''));
         try {
-          await DB.saveFreezerItem(fid, { id: itemId, name, qty, unit, expiry_date, targetDateISO });
+          const savedCard = await DB.saveFreezerItem(fid, { id: itemId, name, qty, unit, expiry_date, targetDateISO });
+          const photoEl = document.getElementById('freezer-item-photo-data');
+          const photoData = photoEl ? photoEl.value : '';
+          const finalItemId = itemId || (savedCard && savedCard._savedItemId) || '';
+          if (finalItemId && photoData !== (state.editingFreezerPhotoInitial || '')) {
+            const pKey = `stock:${fid}:${finalItemId}`;
+            await DB.saveProductPhoto(pKey, photoData);
+            if (!state.productPhotos) state.productPhotos = {};
+            state.productPhotos[pKey] = photoData;
+          }
           closeModal('modal-freezer');
           await loadAllData();
         } catch (err) { toast(err.message); }
@@ -18106,6 +18459,108 @@ window.RoperiaPDF = (() => {
       });
     });
 
+    // Fotos de producto en modales de Almacén y Freezer/Limpieza/Perfumería/Bandejas
+    const btnRmAlmPhoto = document.getElementById('btn-almacen-item-remove-photo');
+    if (btnRmAlmPhoto) btnRmAlmPhoto.onclick = () => setAlmacenItemPhotoPreview('');
+    ['almacen-item-photo-camera', 'almacen-item-photo-file'].forEach((id) => {
+      const inp = document.getElementById(id);
+      if (!inp) return;
+      inp.addEventListener('change', async (e) => {
+        const f = e.target.files && e.target.files[0];
+        if (!f) return;
+        try {
+          setAlmacenItemPhotoPreview(await compressImageToDataURL(f));
+          toast('Foto cargada.', 'success');
+        } catch (err) { toast(err.message || 'No se pudo cargar la foto.'); }
+        e.target.value = '';
+      });
+    });
+
+    const btnRmFrPhoto = document.getElementById('btn-freezer-item-remove-photo');
+    if (btnRmFrPhoto) btnRmFrPhoto.onclick = () => setFreezerItemPhotoPreview('');
+    ['freezer-item-photo-camera', 'freezer-item-photo-file'].forEach((id) => {
+      const inp = document.getElementById(id);
+      if (!inp) return;
+      inp.addEventListener('change', async (e) => {
+        const f = e.target.files && e.target.files[0];
+        if (!f) return;
+        try {
+          setFreezerItemPhotoPreview(await compressImageToDataURL(f));
+          toast('Foto cargada.', 'success');
+        } catch (err) { toast(err.message || 'No se pudo cargar la foto.'); }
+        e.target.value = '';
+      });
+    });
+
+    // Fotos cuadradas de productos en Almacén General y Limpieza/Perfumería (subir + zoom)
+    const prodPhotoInput = document.getElementById('product-photo-file-input');
+    const almacenViewEl = document.getElementById('view-almacen');
+    if (almacenViewEl) {
+      almacenViewEl.addEventListener('click', (e) => {
+        const upBtn = e.target.closest('[data-prod-photo-upload]');
+        if (upBtn) {
+          e.preventDefault();
+          if (!DB.canEditAlmacen()) {
+            toast('No tenés autorización para subir fotos en Insumos.');
+            return;
+          }
+          state.pendingProductPhotoKey = upBtn.getAttribute('data-prod-photo-upload') || '';
+          if (prodPhotoInput) {
+            prodPhotoInput.value = '';
+            prodPhotoInput.click();
+          }
+          return;
+        }
+        const zoomBtn = e.target.closest('[data-prod-photo-zoom]');
+        if (zoomBtn) {
+          e.preventDefault();
+          const key = zoomBtn.getAttribute('data-prod-photo-zoom') || '';
+          const lbl = zoomBtn.getAttribute('data-prod-photo-label') || 'Producto';
+          const src = state.productPhotos && state.productPhotos[key];
+          if (src) openPhotoZoom(src, lbl, 'Foto de producto · Insumos');
+        }
+      });
+    }
+    if (prodPhotoInput) {
+      prodPhotoInput.addEventListener('change', async () => {
+        const file = prodPhotoInput.files && prodPhotoInput.files[0];
+        const key = state.pendingProductPhotoKey;
+        if (!file || !key) return;
+        try {
+          const dataUrl = await new Promise((resolve, reject) => {
+            const reader = new FileReader();
+            reader.onerror = () => reject(new Error('No se pudo leer la imagen.'));
+            reader.onload = () => {
+              const img = new Image();
+              img.onerror = () => reject(new Error('Imagen no válida.'));
+              img.onload = () => {
+                const maxSide = 480;
+                const scale = Math.min(1, maxSide / Math.max(img.width || 1, img.height || 1));
+                const w = Math.max(1, Math.round(img.width * scale));
+                const h = Math.max(1, Math.round(img.height * scale));
+                const canvas = document.createElement('canvas');
+                canvas.width = w;
+                canvas.height = h;
+                canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+                resolve(canvas.toDataURL('image/jpeg', 0.72));
+              };
+              img.src = reader.result;
+            };
+            reader.readAsDataURL(file);
+          });
+          await DB.saveProductPhoto(key, dataUrl);
+          if (!state.productPhotos) state.productPhotos = {};
+          state.productPhotos[key] = dataUrl;
+          toast('Foto del producto guardada.', 'success');
+          renderAlmacenView();
+        } catch (err) {
+          toast(err.message || 'No se pudo guardar la foto.');
+        } finally {
+          prodPhotoInput.value = '';
+        }
+      });
+    }
+
     const btnCloseRem = document.getElementById('btn-close-reminders-overlay');
     if (btnCloseRem) btnCloseRem.onclick = () => { document.getElementById('welcome-reminders-overlay').hidden = true; };
     const btnEnterRem = document.getElementById('btn-enter-from-reminders');
@@ -18157,6 +18612,14 @@ window.RoperiaPDF = (() => {
           expiry_date: expEl ? expEl.value : '',
           notes: document.getElementById('almacen-item-notes').value
         });
+        const photoEl = document.getElementById('almacen-item-photo-data');
+        const photoData = photoEl ? photoEl.value : '';
+        if (saved && saved.id && photoData !== (state.editingAlmacenPhotoInitial || '')) {
+          const pKey = `alm:${saved.id}`;
+          await DB.saveProductPhoto(pKey, photoData);
+          if (!state.productPhotos) state.productPhotos = {};
+          state.productPhotos[pKey] = photoData;
+        }
         closeModal('modal-almacen-item');
         toast(`"${saved.name}" guardado (${saved.quantity} ${saved.unit}).`, 'success');
         await loadAllData();
