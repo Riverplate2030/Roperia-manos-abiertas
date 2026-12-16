@@ -1,12 +1,12 @@
-const CACHE_NAME = 'obra-banadores-salta-v37';
+const CACHE_NAME = 'obra-banadores-salta-v39';
 const ASSETS = [
   './',
   './index.html',
-  './manifest.webmanifest?v=37',
-  './icons/icon.svg?v=37',
-  './icons/icon-192.png?v=37',
-  './icons/icon-512.png?v=37',
-  './icons/apple-touch-icon.png?v=37',
+  './manifest.webmanifest?v=39',
+  './icons/icon.svg?v=39',
+  './icons/icon-192.png?v=39',
+  './icons/icon-512.png?v=39',
+  './icons/apple-touch-icon.png?v=39',
   './docs/manual-obra-banadores.pdf',
   './docs/anexo-iv-servicio-de-merienda.pdf'
 ];

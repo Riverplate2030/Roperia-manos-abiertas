@@ -11,12 +11,12 @@
 
   <title>Obra Bañadores</title>
 
-  <link rel="manifest" href="/manifest.webmanifest?v=37" />
-  <link rel="shortcut icon" href="/favicon.ico?v=37" />
-  <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png?v=37" />
-  <link rel="icon" type="image/png" sizes="512x512" href="/icons/icon-512.png?v=37" />
-  <link rel="icon" type="image/svg+xml" href="/icons/icon.svg?v=37" />
-  <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png?v=37" />
+  <link rel="manifest" href="/manifest.webmanifest?v=39" />
+  <link rel="shortcut icon" href="/favicon.ico?v=39" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png?v=39" />
+  <link rel="icon" type="image/png" sizes="512x512" href="/icons/icon-512.png?v=39" />
+  <link rel="icon" type="image/svg+xml" href="/icons/icon.svg?v=39" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png?v=39" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -4015,39 +4015,54 @@ h1, h2, h3, h4 {
 /* Foto cuadrada de productos en Almacén General y Limpieza/Perfumería */
 .prod-row-with-photo {
   display: flex;
+  flex-direction: row;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   min-width: 0;
-  flex: 1 1 260px;
+  flex: 1 1 320px;
 }
 .prod-row-with-photo .almacen-compact-info,
 .prod-row-with-photo .freezer-item-info {
   flex: 1 1 auto;
   min-width: 0;
+  display: block;
 }
 .almacen-compact-name,
 .freezer-item-name {
   white-space: normal;
   word-break: normal;
   overflow-wrap: break-word;
+  writing-mode: horizontal-tb !important;
 }
-@media (max-width: 720px) {
+.almacen-compact-row,
+.freezer-item-row {
+  flex-wrap: wrap;
+}
+@media (max-width: 820px) {
+  .almacen-compact-row,
+  .freezer-item-row {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 10px !important;
+  }
   .almacen-compact-row .prod-row-with-photo,
   .freezer-item-row .prod-row-with-photo {
-    flex: 1 1 100%;
-    width: 100%;
+    flex: none !important;
+    width: 100% !important;
   }
   .almacen-compact-row .almacen-compact-controls,
   .freezer-item-row .freezer-item-controls {
-    width: 100%;
+    width: 100% !important;
     justify-content: flex-end;
+    padding-top: 6px;
+    border-top: 1px dashed var(--ma-border);
   }
 }
 .prod-photo-box {
   position: relative;
-  width: 44px;
-  height: 44px;
-  border-radius: 8px;
+  width: 60px;
+  height: 60px;
+  border-radius: 10px;
   border: 1.5px dashed var(--ma-border);
   background: var(--ma-surface-soft);
   color: var(--ma-muted);
@@ -4058,7 +4073,7 @@ h1, h2, h3, h4 {
   overflow: hidden;
   padding: 0;
   cursor: pointer;
-  font-size: 1.05rem;
+  font-size: 1.35rem;
 }
 .prod-photo-box--filled {
   border-style: solid;
@@ -14994,12 +15009,12 @@ window.RoperiaPDF = (() => {
     const repTextarea = document.getElementById('act-report');
     if (repLabel) {
       repLabel.textContent = isOtros
-        ? 'Nota'
+        ? 'Observaciones'
         : 'Breve informe / nota de la actividad (3 a 5 líneas)';
     }
     if (repTextarea) {
       repTextarea.placeholder = isOtros
-        ? 'Escribí una nota u observación...'
+        ? 'Escribí observaciones o detalles...'
         : 'Contá brevemente cómo se desarrolló la actividad, observaciones o temas tratados...';
     }
   }
@@ -15132,7 +15147,7 @@ window.RoperiaPDF = (() => {
       const partBadgeHtml = isOtros
         ? ''
         : `<span class="agenda-participants-badge">👥 ${partNum} ${partNum === 1 ? 'persona' : 'personas'}</span>`;
-      const emptyReportMsg = isOtros ? 'Sin nota cargada.' : 'Sin informe adicional cargado.';
+      const emptyReportMsg = isOtros ? 'Sin observaciones cargadas.' : 'Sin informe adicional cargado.';
       return `
         <article class="agenda-activity-card">
           <div class="agenda-activity-head agenda-cat--${meta.cls}">
@@ -16652,9 +16667,6 @@ window.RoperiaPDF = (() => {
       const stockHint = linkedGen ? ` · Stock Gral: ${linkedGen.quantity || 0}` : '';
       return `
         <div class="merienda-card">
-          <div class="merienda-card-photo-row">
-            ${renderProductPhotoBoxHtml(`alm:${item.id}`, item.name || 'Producto')}
-          </div>
           <div>
             <div class="merienda-card-title">${escapeHtml(item.name)}</div>
             <div class="merienda-card-unit">${merDate === today ? 'Retirado hoy' : `Retirado ${formatShortAR(merDate)}`} (${escapeHtml(item.unit || 'u.')})${escapeHtml(stockHint)}</div>
@@ -17304,7 +17316,9 @@ window.RoperiaPDF = (() => {
     const expInput = document.getElementById('almacen-item-expiry');
     if (expWrap) expWrap.hidden = isMer;
     if (expInput) expInput.value = item ? (item.expiry_date || '') : '';
-    const initPhoto = (item && state.productPhotos && state.productPhotos[`alm:${item.id}`]) || '';
+    const photoUploaderWrap = document.getElementById('almacen-item-photo-uploader');
+    if (photoUploaderWrap) photoUploaderWrap.hidden = isMer;
+    const initPhoto = (!isMer && item && state.productPhotos && state.productPhotos[`alm:${item.id}`]) || '';
     state.editingAlmacenPhotoInitial = initPhoto;
     setAlmacenItemPhotoPreview(initPhoto);
     openModal('modal-almacen-item');
@@ -18675,9 +18689,10 @@ window.RoperiaPDF = (() => {
           expiry_date: expEl ? expEl.value : '',
           notes: document.getElementById('almacen-item-notes').value
         });
+        const isMerSave = (document.getElementById('almacen-item-section').value || 'general') === 'merienda';
         const photoEl = document.getElementById('almacen-item-photo-data');
         const photoData = photoEl ? photoEl.value : '';
-        if (saved && saved.id && photoData !== (state.editingAlmacenPhotoInitial || '')) {
+        if (!isMerSave && saved && saved.id && photoData !== (state.editingAlmacenPhotoInitial || '')) {
           const pKey = `alm:${saved.id}`;
           await DB.saveProductPhoto(pKey, photoData);
           if (!state.productPhotos) state.productPhotos = {};
