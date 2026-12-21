@@ -11,12 +11,12 @@
 
   <title>Obra Bañadores</title>
 
-  <link rel="manifest" href="/manifest.webmanifest?v=39" />
-  <link rel="shortcut icon" href="/favicon.ico?v=39" />
-  <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png?v=39" />
-  <link rel="icon" type="image/png" sizes="512x512" href="/icons/icon-512.png?v=39" />
-  <link rel="icon" type="image/svg+xml" href="/icons/icon.svg?v=39" />
-  <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png?v=39" />
+  <link rel="manifest" href="/manifest.webmanifest?v=42" />
+  <link rel="shortcut icon" href="/favicon.ico?v=42" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png?v=42" />
+  <link rel="icon" type="image/png" sizes="512x512" href="/icons/icon-512.png?v=42" />
+  <link rel="icon" type="image/svg+xml" href="/icons/icon.svg?v=42" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png?v=42" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -513,6 +513,22 @@ h1, h2, h3, h4 {
 .search-box input:focus { border-color: var(--ma-navy); box-shadow: 0 0 0 3px rgba(39,53,118,0.14); }
 .search-icon { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); color: var(--ma-muted); display: flex; pointer-events: none; }
 .search-clear { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); border: none; background: none; font-size: 1.25rem; color: var(--ma-muted); cursor: pointer; }
+.field .select-input { width: 100%; }
+.ficha-select-chevron {
+  width: 100% !important;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  padding-right: 36px !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23273576' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 16px 16px;
+  cursor: pointer;
+}
+[data-theme="dark"] .ficha-select-chevron {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23e2e8f0' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+}
 .select-input { width: auto; }
 
 .list-card { padding: 0; overflow: hidden; }
@@ -4743,6 +4759,101 @@ h1, h2, h3, h4 {
                     <input id="ficha-birthplace" type="text" placeholder="Ej. Salta Capital" />
                   </div>
                   <div class="field">
+                    <label for="ficha-provincia-procedencia">Provincia de procedencia</label>
+                    <select id="ficha-provincia-procedencia" class="select-input ficha-select-chevron">
+                      <option value="">— Seleccionar provincia —</option>
+                      <option value="Buenos Aires">Buenos Aires</option>
+                      <option value="Catamarca">Catamarca</option>
+                      <option value="Chaco">Chaco</option>
+                      <option value="Chubut">Chubut</option>
+                      <option value="Córdoba">Córdoba</option>
+                      <option value="Corrientes">Corrientes</option>
+                      <option value="Entre Ríos">Entre Ríos</option>
+                      <option value="Formosa">Formosa</option>
+                      <option value="Jujuy">Jujuy</option>
+                      <option value="La Pampa">La Pampa</option>
+                      <option value="La Rioja">La Rioja</option>
+                      <option value="Mendoza">Mendoza</option>
+                      <option value="Misiones">Misiones</option>
+                      <option value="Neuquén">Neuquén</option>
+                      <option value="Río Negro">Río Negro</option>
+                      <option value="Salta">Salta</option>
+                      <option value="San Juan">San Juan</option>
+                      <option value="San Luis">San Luis</option>
+                      <option value="Santa Cruz">Santa Cruz</option>
+                      <option value="Santa Fe">Santa Fe</option>
+                      <option value="Santiago del Estero">Santiago del Estero</option>
+                      <option value="Tierra del Fuego, Antártida e Islas del Atlántico Sur">Tierra del Fuego, Antártida e Islas del Atlántico Sur</option>
+                      <option value="Tucumán">Tucumán</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="ficha-localidad-procedencia">Localidad de procedencia</label>
+                    <select id="ficha-localidad-procedencia" class="select-input ficha-select-chevron">
+                      <option value="">— Seleccionar municipio de Salta —</option>
+                      <option value="Aguaray">Aguaray</option>
+                      <option value="Aguas Blancas">Aguas Blancas</option>
+                      <option value="Angastaco">Angastaco</option>
+                      <option value="Animaná">Animaná</option>
+                      <option value="Apolinario Saravia">Apolinario Saravia</option>
+                      <option value="Cachi">Cachi</option>
+                      <option value="Cafayate">Cafayate</option>
+                      <option value="Campo Quijano">Campo Quijano</option>
+                      <option value="Campo Santo">Campo Santo</option>
+                      <option value="Cerrillos">Cerrillos</option>
+                      <option value="Chicoana">Chicoana</option>
+                      <option value="Colonia Santa Rosa">Colonia Santa Rosa</option>
+                      <option value="Coronel Moldes">Coronel Moldes</option>
+                      <option value="El Bordo">El Bordo</option>
+                      <option value="El Carril">El Carril</option>
+                      <option value="El Galpón">El Galpón</option>
+                      <option value="El Jardín">El Jardín</option>
+                      <option value="El Potrero">El Potrero</option>
+                      <option value="El Quebrachal">El Quebrachal</option>
+                      <option value="El Tala">El Tala</option>
+                      <option value="Embarcación">Embarcación</option>
+                      <option value="General Ballivián">General Ballivián</option>
+                      <option value="General Enrique Mosconi">General Enrique Mosconi</option>
+                      <option value="General Güemes">General Güemes</option>
+                      <option value="General Pizarro">General Pizarro</option>
+                      <option value="Guachipas">Guachipas</option>
+                      <option value="Hipólito Yrigoyen">Hipólito Yrigoyen</option>
+                      <option value="Iruya">Iruya</option>
+                      <option value="Isla de Cañas">Isla de Cañas</option>
+                      <option value="Joaquín V. González">Joaquín V. González</option>
+                      <option value="La Caldera">La Caldera</option>
+                      <option value="La Candelaria">La Candelaria</option>
+                      <option value="La Merced">La Merced</option>
+                      <option value="La Poma">La Poma</option>
+                      <option value="La Viña">La Viña</option>
+                      <option value="Las Lajitas">Las Lajitas</option>
+                      <option value="Los Toldos">Los Toldos</option>
+                      <option value="Molinos">Molinos</option>
+                      <option value="Nazareno">Nazareno</option>
+                      <option value="Payogasta">Payogasta</option>
+                      <option value="Pichanal">Pichanal</option>
+                      <option value="Profesor Salvador Mazza">Profesor Salvador Mazza</option>
+                      <option value="Río Piedras">Río Piedras</option>
+                      <option value="Rivadavia Banda Norte (Coronel Juan Solá)">Rivadavia Banda Norte (Coronel Juan Solá)</option>
+                      <option value="Rivadavia Banda Sur">Rivadavia Banda Sur</option>
+                      <option value="Rosario de la Frontera">Rosario de la Frontera</option>
+                      <option value="Rosario de Lerma">Rosario de Lerma</option>
+                      <option value="Salta (Capital)">Salta (Capital)</option>
+                      <option value="San Antonio de los Cobres">San Antonio de los Cobres</option>
+                      <option value="San Carlos">San Carlos</option>
+                      <option value="San José de Metán">San José de Metán</option>
+                      <option value="San Lorenzo">San Lorenzo</option>
+                      <option value="San Ramón de la Nueva Orán">San Ramón de la Nueva Orán</option>
+                      <option value="Santa Victoria Este">Santa Victoria Este</option>
+                      <option value="Santa Victoria Oeste">Santa Victoria Oeste</option>
+                      <option value="Seclantás">Seclantás</option>
+                      <option value="Tartagal">Tartagal</option>
+                      <option value="Tolar Grande">Tolar Grande</option>
+                      <option value="Urundel">Urundel</option>
+                      <option value="Vaqueros">Vaqueros</option>
+                    </select>
+                  </div>
+                  <div class="field">
                     <label for="ficha-location">Lugar donde se encuentra</label>
                     <input id="ficha-location" type="text" placeholder="Zona / barrio / refugio actual" />
                   </div>
@@ -7101,26 +7212,138 @@ window.RoperiaDB = (() => {
   }
 
   // Caché rápida local (stale-while-revalidate) para eliminar la demora inicial de ~4s
+  // =========================================================================
+  // CACHÉ LOCAL DE ALTA CAPACIDAD (IndexedDB) PARA PERSONAS, PRODUCTOS Y FOTOS
+  // =========================================================================
+  const IDB_NAME = 'ObraBanadoresCacheDB';
+  const IDB_STORE = 'kv';
+  const CACHE_TTL_MS = 5 * 60 * 1000; // 5 minutos sin re-pedir a Supabase al reingresar
+  const _idbMemFallback = {};
+  let _idbPromise = null;
+
+  function openCacheDB() {
+    if (_idbPromise) return _idbPromise;
+    if (typeof indexedDB === 'undefined') return Promise.resolve(null);
+    _idbPromise = new Promise((resolve) => {
+      try {
+        const req = indexedDB.open(IDB_NAME, 1);
+        req.onupgradeneeded = (e) => {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains(IDB_STORE)) {
+            db.createObjectStore(IDB_STORE);
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => resolve(null);
+      } catch (_) {
+        resolve(null);
+      }
+    });
+    return _idbPromise;
+  }
+
+  async function idbGet(key) {
+    if (key in _idbMemFallback) return _idbMemFallback[key];
+    const db = await openCacheDB();
+    if (!db) return null;
+    return new Promise((resolve) => {
+      try {
+        const tx = db.transaction(IDB_STORE, 'readonly');
+        const req = tx.objectStore(IDB_STORE).get(key);
+        req.onsuccess = () => {
+          const val = req.result !== undefined ? req.result : null;
+          if (val !== null) _idbMemFallback[key] = val;
+          resolve(val);
+        };
+        req.onerror = () => resolve(null);
+      } catch (_) {
+        resolve(null);
+      }
+    });
+  }
+
+  async function idbSet(key, value) {
+    _idbMemFallback[key] = value;
+    const db = await openCacheDB();
+    if (!db) return;
+    return new Promise((resolve) => {
+      try {
+        const tx = db.transaction(IDB_STORE, 'readwrite');
+        tx.objectStore(IDB_STORE).put(value, key);
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => resolve();
+      } catch (_) {
+        resolve();
+      }
+    });
+  }
+
+  async function idbClearAll() {
+    Object.keys(_idbMemFallback).forEach((k) => delete _idbMemFallback[k]);
+    try { localStorage.removeItem(KEYS.CACHE_SNAP); } catch (_) {}
+    const db = await openCacheDB();
+    if (!db) return;
+    return new Promise((resolve) => {
+      try {
+        const tx = db.transaction(IDB_STORE, 'readwrite');
+        tx.objectStore(IDB_STORE).clear();
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => resolve();
+      } catch (_) {
+        resolve();
+      }
+    });
+  }
+
+  function chunkArray(arr, size) {
+    const out = [];
+    for (let i = 0; i < arr.length; i += size) out.push(arr.slice(i, i + size));
+    return out;
+  }
+
+  function normalizeCachedSnap(snap) {
+    if (!snap || typeof snap !== 'object') return null;
+    if (!Array.isArray(snap.agendaActivities)) snap.agendaActivities = [];
+    if (!Array.isArray(snap.codigoConducta)) snap.codigoConducta = null;
+    if (!snap.productPhotos || typeof snap.productPhotos !== 'object') snap.productPhotos = {};
+    if (snap.organigrama && typeof snap.organigrama === 'object') {
+      const orgRaw = snap.organigrama.data ? snap.organigrama.data : snap.organigrama;
+      snap.organigrama = {
+        recordId: snap.organigrama.recordId || null,
+        data: normalizeOrganigramaData(orgRaw),
+        updated_by: snap.organigrama.updated_by || '',
+        updated_at: snap.organigrama.updated_at || ''
+      };
+    } else {
+      snap.organigrama = null;
+    }
+    return snap;
+  }
+
+  function isSnapshotFresh(snap, maxAgeMs = CACHE_TTL_MS) {
+    if (!snap || typeof snap !== 'object') return false;
+    const ts = Number(snap.savedAt || 0);
+    if (!ts) return false;
+    const hasCore = Array.isArray(snap.beneficiaries) && snap.beneficiaries.length > 0;
+    return hasCore && (Date.now() - ts) < maxAgeMs;
+  }
+
+  async function getCachedSnapshotAsync() {
+    try {
+      const fromIdb = await idbGet('snapshot_v1');
+      if (fromIdb && typeof fromIdb === 'object') {
+        return normalizeCachedSnap(Object.assign({}, fromIdb));
+      }
+    } catch (_) {}
+    return getCachedSnapshot();
+  }
+
   function getCachedSnapshot() {
     try {
       const raw = localStorage.getItem(KEYS.CACHE_SNAP);
       if (!raw) return null;
       const snap = JSON.parse(raw);
-      if (!snap || typeof snap !== 'object') return null;
-      if (!Array.isArray(snap.agendaActivities)) snap.agendaActivities = [];
-      if (!Array.isArray(snap.codigoConducta)) snap.codigoConducta = null;
-      if (snap.organigrama && typeof snap.organigrama === 'object') {
-        const orgRaw = snap.organigrama.data ? snap.organigrama.data : snap.organigrama;
-        snap.organigrama = {
-          recordId: snap.organigrama.recordId || null,
-          data: normalizeOrganigramaData(orgRaw),
-          updated_by: snap.organigrama.updated_by || '',
-          updated_at: snap.organigrama.updated_at || ''
-        };
-      } else {
-        snap.organigrama = null;
-      }
-      return snap;
+      return normalizeCachedSnap(snap);
     } catch (_) {
       return null;
     }
@@ -7128,8 +7351,21 @@ window.RoperiaDB = (() => {
 
   function saveCachedSnapshot(snap) {
     if (!snap || typeof snap !== 'object') return;
-    const prev = getCachedSnapshot() || {};
+    const prev = _idbMemFallback.snapshot_v1 || getCachedSnapshot() || {};
+    const safeBeneficiaries = (Array.isArray(snap.beneficiaries) && snap.beneficiaries.length > 0)
+      ? snap.beneficiaries
+      : (Array.isArray(prev.beneficiaries) ? prev.beneficiaries : []);
+    const safeDeliveries = (Array.isArray(snap.allDeliveries) && snap.allDeliveries.length > 0)
+      ? snap.allDeliveries
+      : (Array.isArray(prev.allDeliveries) ? prev.allDeliveries : (Array.isArray(snap.allDeliveries) ? snap.allDeliveries : []));
+    const safeAlmacenItems = (Array.isArray(snap.almacenItems) && snap.almacenItems.length > 0)
+      ? snap.almacenItems
+      : (Array.isArray(prev.almacenItems) ? prev.almacenItems : []);
     const normalizedSnap = Object.assign({}, snap, {
+      savedAt: snap.savedAt || Date.now(),
+      beneficiaries: safeBeneficiaries,
+      allDeliveries: safeDeliveries,
+      almacenItems: safeAlmacenItems,
       agendaActivities: Array.isArray(snap.agendaActivities)
         ? snap.agendaActivities
         : (Array.isArray(prev.agendaActivities) ? prev.agendaActivities : []),
@@ -7138,22 +7374,24 @@ window.RoperiaDB = (() => {
         : (prev.organigrama !== undefined ? prev.organigrama : null),
       codigoConducta: Array.isArray(snap.codigoConducta)
         ? snap.codigoConducta
-        : (Array.isArray(prev.codigoConducta) ? prev.codigoConducta : null)
+        : (Array.isArray(prev.codigoConducta) ? prev.codigoConducta : null),
+      productPhotos: (snap.productPhotos && typeof snap.productPhotos === 'object')
+        ? snap.productPhotos
+        : (prev.productPhotos || {})
     });
+    // Guardar versión COMPLETA (con todas las fotos de personas, fichas y productos) en IndexedDB
+    idbSet('snapshot_v1', normalizedSnap).catch(() => {});
+    // Respaldo liviano (sin base64 pesados) en localStorage para pintura instantánea síncrona
     try {
-      localStorage.setItem(KEYS.CACHE_SNAP, JSON.stringify(normalizedSnap));
-    } catch (_) {
-      // Si las fotos base64 superan la cuota de localStorage, guardar una versión liviana sin fotos pesadas
-      try {
-        const light = Object.assign({}, normalizedSnap, {
-          beneficiaries: (normalizedSnap.beneficiaries || []).map((b) => Object.assign({}, b, { photo_url: '' })),
-          fichas: (normalizedSnap.fichas || []).map((f) => Object.assign({}, f, { photo_url: '', attachments: [] })),
-          agendaActivities: normalizedSnap.agendaActivities,
-          organigrama: normalizedSnap.organigrama
-        });
-        localStorage.setItem(KEYS.CACHE_SNAP, JSON.stringify(light));
-      } catch (__) {}
-    }
+      const light = Object.assign({}, normalizedSnap, {
+        beneficiaries: (normalizedSnap.beneficiaries || []).map((b) => Object.assign({}, b, { photo_url: '' })),
+        fichas: (normalizedSnap.fichas || []).map((f) => Object.assign({}, f, { photo_url: '', attachments: [] })),
+        productPhotos: {},
+        agendaActivities: normalizedSnap.agendaActivities,
+        organigrama: normalizedSnap.organigrama
+      });
+      localStorage.setItem(KEYS.CACHE_SNAP, JSON.stringify(light));
+    } catch (_) {}
   }
 
   let _initialPadronKeySet = null;
@@ -7192,37 +7430,165 @@ window.RoperiaDB = (() => {
   }
 
   // =========================================================================
-  // PETICIONES SUPABASE
+  // PETICIONES SUPABASE (CON AUTO-REFRESCO DE TOKEN JWT, REINTENTO 401 Y RED)
   // =========================================================================
+  let _pendingFastLoginRefresh = null;
+  let _cloudTokenRefreshPromise = null;
+
+  function isJwtExpiredSoon(token, leewaySec = 45) {
+    try {
+      const parts = String(token || '').split('.');
+      if (parts.length !== 3) return false;
+      let b64 = parts[1].replace(/-/g, '+').replace(/_/g, '/');
+      while (b64.length % 4) b64 += '=';
+      const jsonStr = typeof atob === 'function'
+        ? atob(b64)
+        : (typeof Buffer !== 'undefined' ? Buffer.from(b64, 'base64').toString('utf8') : '');
+      if (!jsonStr) return false;
+      const payload = JSON.parse(jsonStr);
+      if (!payload || !payload.exp) return false;
+      return (Date.now() / 1000) >= (Number(payload.exp) - leewaySec);
+    } catch (_) {
+      return false;
+    }
+  }
+
+  async function ensureFreshCloudSession(force = false) {
+    if (!isCloudMode()) return true;
+    // Si el ingreso rápido está renovando el token en segundo plano, esperarlo primero para evitar 401 al entrar
+    if (_pendingFastLoginRefresh) {
+      try { await _pendingFastLoginRefresh; } catch (_) {}
+    }
+    const session = getSession();
+    if (!session || session.mode !== 'cloud') return false;
+    const needsRefresh = force || !session.access_token || isJwtExpiredSoon(session.access_token, 45);
+    if (!needsRefresh) return true;
+    if (!session.refresh_token) return Boolean(session.access_token);
+
+    if (_cloudTokenRefreshPromise) {
+      return _cloudTokenRefreshPromise;
+    }
+    _cloudTokenRefreshPromise = (async () => {
+      try {
+        const cfg = getCloudConfig();
+        if (!cfg) return false;
+        const res = await fetch(`${cfg.url}/auth/v1/token?grant_type=refresh_token`, {
+          method: 'POST',
+          headers: { apikey: cfg.key, 'Content-Type': 'application/json' },
+          body: JSON.stringify({ refresh_token: session.refresh_token })
+        });
+        if (!res.ok) return false;
+        const data = await res.json();
+        if (!data || !data.access_token) return false;
+        const curSess = readJSON(KEYS.SESSION, null);
+        if (curSess && curSess.mode === 'cloud') {
+          curSess.access_token = data.access_token;
+          if (data.refresh_token) curSess.refresh_token = data.refresh_token;
+          curSess.lastActivityAt = Date.now();
+          writeJSON(KEYS.SESSION, curSess);
+          const em = String((curSess.user && curSess.user.email) || '').toLowerCase();
+          if (em) {
+            const fastMap = readJSON(KEYS.FAST_LOGIN, {});
+            if (fastMap && fastMap[em]) {
+              fastMap[em].access_token = data.access_token;
+              if (data.refresh_token) fastMap[em].refresh_token = data.refresh_token;
+              fastMap[em].savedAt = Date.now();
+              writeJSON(KEYS.FAST_LOGIN, fastMap);
+            }
+            const bioMap = readJSON(KEYS.BIOMETRIC, {});
+            if (bioMap && bioMap[em]) {
+              bioMap[em].access_token = data.access_token;
+              if (data.refresh_token) bioMap[em].refresh_token = data.refresh_token;
+              writeJSON(KEYS.BIOMETRIC, bioMap);
+            }
+          }
+        }
+        return true;
+      } catch (_) {
+        return false;
+      } finally {
+        _cloudTokenRefreshPromise = null;
+      }
+    })();
+    return _cloudTokenRefreshPromise;
+  }
+
   async function supabaseRequest(path, options = {}) {
     const cfg = getCloudConfig();
     if (!cfg) throw new Error('Supabase no configurado');
-    const session = getSession();
-    const headers = Object.assign({ apikey: cfg.key, 'Content-Type': 'application/json' }, options.headers || {});
-    if (session && session.access_token && !options.noAuth) {
-      headers.Authorization = `Bearer ${session.access_token}`;
-    } else if (!headers.Authorization && !String(cfg.key).startsWith('sb_publishable_')) {
-      headers.Authorization = `Bearer ${cfg.key}`;
+    const method = (options.method || 'GET').toUpperCase();
+    const isAuthRest = !options.noAuth && String(path || '').startsWith('/rest/');
+
+    if (isAuthRest) {
+      const s0 = getSession();
+      if (_pendingFastLoginRefresh || (s0 && (!s0.access_token || isJwtExpiredSoon(s0.access_token, 45)))) {
+        await ensureFreshCloudSession(false);
+      }
     }
 
-    const res = await fetch(`${cfg.url}${path}`, {
-      method: options.method || 'GET',
-      headers,
-      body: options.body ? JSON.stringify(options.body) : undefined
-    });
+    const maxAttempts = method === 'GET' ? 3 : 2;
+    let did401Refresh = false;
 
-    const text = await res.text();
-    let data = null;
-    try { data = text ? JSON.parse(text) : null; } catch (_) { data = text; }
+    for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+      const session = getSession();
+      const headers = Object.assign({ apikey: cfg.key, 'Content-Type': 'application/json' }, options.headers || {});
+      if (session && session.access_token && !options.noAuth) {
+        headers.Authorization = `Bearer ${session.access_token}`;
+      } else if (!headers.Authorization && !String(cfg.key).startsWith('sb_publishable_')) {
+        headers.Authorization = `Bearer ${cfg.key}`;
+      }
 
-    if (!res.ok) {
-      const msg = (data && (data.msg || data.error_description || data.message || data.hint)) || `Error de nube (${res.status})`;
-      const err = new Error(msg);
-      err.status = res.status;
-      err.errorCode = (data && (data.error || data.error_code)) || '';
-      throw err;
+      let controller = null;
+      let timerId = null;
+      try {
+        if (typeof AbortController !== 'undefined') {
+          controller = new AbortController();
+          timerId = setTimeout(() => { try { controller.abort(); } catch (_) {} }, 15000);
+        }
+        const fetchOpts = {
+          method,
+          headers,
+          body: options.body ? JSON.stringify(options.body) : undefined
+        };
+        if (controller) fetchOpts.signal = controller.signal;
+
+        const res = await fetch(`${cfg.url}${path}`, fetchOpts);
+        if (timerId) clearTimeout(timerId);
+
+        const text = await res.text();
+        let data = null;
+        try { data = text ? JSON.parse(text) : null; } catch (_) { data = text; }
+
+        if (!res.ok) {
+          // Si devuelve 401 (JWT vencido), renovar token automáticamente una vez y reintentar el pedido
+          if (res.status === 401 && isAuthRest && !did401Refresh) {
+            did401Refresh = true;
+            const refreshed = await ensureFreshCloudSession(true);
+            if (refreshed) continue;
+          }
+          // Si es error transitorio del servidor (5xx / 429) en GET, reintentar con pausa breve
+          if (method === 'GET' && (res.status >= 500 || res.status === 429) && attempt < maxAttempts) {
+            await new Promise((r) => setTimeout(r, attempt * 450));
+            continue;
+          }
+          const msg = (data && (data.msg || data.error_description || data.message || data.hint)) || `Error de nube (${res.status})`;
+          const err = new Error(msg);
+          err.status = res.status;
+          err.errorCode = (data && (data.error || data.error_code)) || '';
+          throw err;
+        }
+        return data;
+      } catch (err) {
+        if (timerId) clearTimeout(timerId);
+        // Reintentar errores de red / timeout en GET antes de fallar
+        const isHttpErr = err && typeof err.status === 'number';
+        if (method === 'GET' && !isHttpErr && attempt < maxAttempts) {
+          await new Promise((r) => setTimeout(r, attempt * 450));
+          continue;
+        }
+        throw err;
+      }
     }
-    return data;
   }
 
   function isStandaloneApp() {
@@ -7677,8 +8043,8 @@ window.RoperiaDB = (() => {
           lastActivityAt: Date.now()
         });
 
-        // Refresco silencioso en segundo plano (sin bloquear el ingreso instantáneo)
-        (async () => {
+        // Refresco silencioso rastreado: si el token estaba vencido, las consultas REST esperan a este refresco automáticamente
+        _pendingFastLoginRefresh = (async () => {
           try {
             const freshData = await supabaseRequest('/auth/v1/token?grant_type=password', {
               method: 'POST',
@@ -7744,6 +8110,8 @@ window.RoperiaDB = (() => {
                 localStorage.removeItem(KEYS.SESSION);
               }
             }
+          } finally {
+            _pendingFastLoginRefresh = null;
           }
         })();
 
@@ -8022,6 +8390,9 @@ window.RoperiaDB = (() => {
       fichaUnlocked: false,
       lastActivityAt: Date.now()
     });
+    if (expectedMode === 'cloud') {
+      ensureFreshCloudSession(false).catch(() => {});
+    }
     return meta.user;
   }
 
@@ -8391,21 +8762,40 @@ window.RoperiaDB = (() => {
   function extractFichaMeta(rawAttachments) {
     const arr = Array.isArray(rawAttachments) ? rawAttachments : [];
     let manualComplete = false;
+    let provinciaProcedencia = '';
+    let localidadProcedencia = '';
     const clean = [];
     for (const item of arr) {
       if (item && item.__meta === true) {
         if (item.manual_complete === true) manualComplete = true;
+        if (typeof item.provincia_procedencia === 'string' && item.provincia_procedencia.trim()) {
+          provinciaProcedencia = item.provincia_procedencia.trim();
+        }
+        if (typeof item.localidad_procedencia === 'string' && item.localidad_procedencia.trim()) {
+          localidadProcedencia = item.localidad_procedencia.trim();
+        }
       } else if (item) {
         clean.push(item);
       }
     }
-    return { attachments: clean, manual_complete: manualComplete };
+    return {
+      attachments: clean,
+      manual_complete: manualComplete,
+      provincia_procedencia: provinciaProcedencia,
+      localidad_procedencia: localidadProcedencia
+    };
   }
 
-  function packFichaAttachments(attachments, manualComplete) {
+  function packFichaAttachments(attachments, manualComplete, extraMeta = {}) {
     const clean = (Array.isArray(attachments) ? attachments : []).filter((a) => a && a.__meta !== true);
-    if (manualComplete) {
-      clean.push({ __meta: true, manual_complete: true });
+    const prov = String((extraMeta && extraMeta.provincia_procedencia) || '').trim();
+    const loc = String((extraMeta && extraMeta.localidad_procedencia) || '').trim();
+    if (manualComplete || prov || loc) {
+      const metaObj = { __meta: true };
+      if (manualComplete) metaObj.manual_complete = true;
+      if (prov) metaObj.provincia_procedencia = prov;
+      if (loc) metaObj.localidad_procedencia = loc;
+      clean.push(metaObj);
     }
     return clean;
   }
@@ -8416,6 +8806,8 @@ window.RoperiaDB = (() => {
     const full = ln || fn ? formatDisplayName(ln, fn) : String(raw.full_name || 'Sin nombre').trim();
     const meta = extractFichaMeta(raw.attachments);
     const manualComplete = raw.manual_complete === true || meta.manual_complete === true;
+    const provProc = String(raw.provincia_procedencia || meta.provincia_procedencia || '').trim();
+    const locProc = String(raw.localidad_procedencia || meta.localidad_procedencia || '').trim();
     return {
       id: raw.id,
       last_name: ln,
@@ -8429,6 +8821,8 @@ window.RoperiaDB = (() => {
       phone: String(raw.phone || '').trim(),
       birth_date: String(raw.birth_date || '').trim(),
       birth_place: String(raw.birth_place || '').trim(),
+      provincia_procedencia: provProc,
+      localidad_procedencia: locProc,
       current_location: String(raw.current_location || '').trim(),
       reference_address: String(raw.reference_address || '').trim(),
       family_group: String(raw.family_group || '').trim(),
@@ -8451,7 +8845,7 @@ window.RoperiaDB = (() => {
   function isFichaPopulated(f) {
     if (!f) return false;
     if (f.manual_complete) return true;
-    const fields = ['dni', 'dni_status', 'cuil', 'phone', 'birth_date', 'birth_place', 'current_location', 'reference_address', 'family_group', 'family_phone', 'health', 'education', 'trade', 'jobs', 'institutions', 'observations', 'photo_url'];
+    const fields = ['dni', 'dni_status', 'cuil', 'phone', 'birth_date', 'birth_place', 'provincia_procedencia', 'localidad_procedencia', 'current_location', 'reference_address', 'family_group', 'family_phone', 'health', 'education', 'trade', 'jobs', 'institutions', 'observations', 'photo_url'];
     if (fields.some((k) => Boolean(String(f[k] || '').trim()))) return true;
     if (f.age !== '' && f.age !== null && f.age !== undefined) return true;
     if (Array.isArray(f.attachments) && f.attachments.some((a) => a && !a.__meta)) return true;
@@ -8541,10 +8935,57 @@ window.RoperiaDB = (() => {
     return toAdd.length;
   }
 
-  async function listBeneficiaries() {
+  async function listBeneficiaries({ forcePhotos = false } = {}) {
     if (isCloudMode()) {
-      const rows = await supabaseRequest('/rest/v1/beneficiaries?select=*&active=eq.true&order=full_name.asc');
-      return (Array.isArray(rows) ? rows : []).map(normalizePerson);
+      const photoMap = Object.assign({}, (await idbGet('beneficiary_photos_v1')) || {});
+      // 1. Pedir solo metadatos livianos SIN photo_url + lista mínima de IDs que tienen foto (~20 KB vs ~6 MB)
+      const lightCols = 'id,last_name,first_name,full_name,dni,gender,age,size_top,size_pants,notes,active,created_by,created_at';
+      const [rows, withPhotoIds] = await Promise.all([
+        supabaseRequest(`/rest/v1/beneficiaries?select=${lightCols}&active=eq.true&order=full_name.asc`),
+        supabaseRequest('/rest/v1/beneficiaries?select=id&active=eq.true&photo_url=neq.').catch(() => null)
+      ]);
+      const list = Array.isArray(rows) ? rows : [];
+      const hasPhotoSet = Array.isArray(withPhotoIds)
+        ? new Set(withPhotoIds.map((x) => x && x.id).filter(Boolean))
+        : null;
+
+      // 2. Descargar photo_url ÚNICAMENTE para personas que tienen foto nueva y no está en caché local (o forcePhotos=true)
+      let mutated = false;
+      const missingIds = [];
+      list.forEach((r) => {
+        if (!r || !r.id) return;
+        const cached = photoMap[r.id];
+        if (hasPhotoSet && !hasPhotoSet.has(r.id)) {
+          if (!cached || cached.photo_url) {
+            photoMap[r.id] = { photo_url: '', cachedAt: Date.now() };
+            mutated = true;
+          }
+          return;
+        }
+        if (forcePhotos || !cached || (hasPhotoSet && !cached.photo_url)) {
+          missingIds.push(r.id);
+        }
+      });
+
+      if (missingIds.length > 0) {
+        mutated = true;
+        const chunks = chunkArray(missingIds, 25);
+        for (const ch of chunks) {
+          try {
+            const inExpr = ch.map((id) => encodeURIComponent(id)).join(',');
+            const pRows = await supabaseRequest(`/rest/v1/beneficiaries?id=in.(${inExpr})&select=id,photo_url`);
+            if (Array.isArray(pRows)) {
+              pRows.forEach((pr) => {
+                if (pr && pr.id) photoMap[pr.id] = { photo_url: String(pr.photo_url || ''), cachedAt: Date.now() };
+              });
+            }
+          } catch (_) {}
+        }
+      }
+      if (mutated) await idbSet('beneficiary_photos_v1', photoMap);
+      return list.map((r) => normalizePerson(Object.assign({}, r, {
+        photo_url: (photoMap[r.id] && photoMap[r.id].photo_url) ? photoMap[r.id].photo_url : ''
+      })));
     }
     ensureLocalInitialPadron();
     return readJSON(KEYS.BENEFICIARIES, [])
@@ -9083,12 +9524,28 @@ window.RoperiaDB = (() => {
       }
     }
 
+    // Actualizar caché local de foto de inmediato para no re-descargarla de Supabase
+    try {
+      const photoMap = Object.assign({}, (await idbGet('beneficiary_photos_v1')) || {});
+      if (saved && saved.id) {
+        photoMap[saved.id] = { photo_url: String(saved.photo_url || ''), cachedAt: Date.now() };
+        await idbSet('beneficiary_photos_v1', photoMap);
+      }
+    } catch (_) {}
+
     await crossSyncPersonToFicha(saved);
     return saved;
   }
 
   async function deleteBeneficiary(id) {
     if (!canEditRoperia()) throw new Error('No tenés autorización para eliminar personas del Padrón. Pedile permiso al Administrador.');
+    try {
+      const photoMap = Object.assign({}, (await idbGet('beneficiary_photos_v1')) || {});
+      if (id in photoMap) {
+        delete photoMap[id];
+        await idbSet('beneficiary_photos_v1', photoMap);
+      }
+    } catch (_) {}
     if (isCloudMode()) {
       await supabaseRequest(`/rest/v1/beneficiaries?id=eq.${encodeURIComponent(id)}`, { method: 'DELETE' });
       return;
@@ -9100,13 +9557,58 @@ window.RoperiaDB = (() => {
   // =========================================================================
   // FICHAS CONFIDENCIALES (CRUD + DOCUMENTACIÓN ADJUNTA)
   // =========================================================================
-  async function listFichas() {
+  async function listFichas({ forcePhotos = false } = {}) {
     if (isCloudMode()) {
       try {
+        const cachedMap = Object.assign({}, (await idbGet('fichas_cache_v1')) || {});
+        const hasCache = !forcePhotos && Object.keys(cachedMap).length > 0;
+        if (hasCache) {
+          // 1. Pedir solo id y updated_at (~3 KB) para detectar qué fichas cambiaron
+          const metaRows = await supabaseRequest('/rest/v1/fichas?select=id,updated_at');
+          if (Array.isArray(metaRows)) {
+            const serverIds = new Set();
+            const toFetch = [];
+            metaRows.forEach((mr) => {
+              if (!mr || !mr.id) return;
+              serverIds.add(mr.id);
+              const local = cachedMap[mr.id];
+              if (!local || String(local.updated_at || '') !== String(mr.updated_at || '')) {
+                toFetch.push(mr.id);
+              }
+            });
+            // Quitar fichas eliminadas en servidor
+            let mutated = false;
+            Object.keys(cachedMap).forEach((cid) => {
+              if (!serverIds.has(cid)) { delete cachedMap[cid]; mutated = true; }
+            });
+            // Descargar filas completas ÚNICAMENTE para fichas nuevas o modificadas
+            if (toFetch.length > 0) {
+              mutated = true;
+              const chunks = chunkArray(toFetch, 20);
+              for (const ch of chunks) {
+                const inExpr = ch.map((id) => encodeURIComponent(id)).join(',');
+                const fRows = await supabaseRequest(`/rest/v1/fichas?id=in.(${inExpr})&select=*`);
+                if (Array.isArray(fRows)) {
+                  fRows.forEach((fr) => {
+                    const norm = normalizeFicha(fr);
+                    if (norm && norm.id) cachedMap[norm.id] = norm;
+                  });
+                }
+              }
+            }
+            if (mutated) await idbSet('fichas_cache_v1', cachedMap);
+            return Object.values(cachedMap).sort((a, b) => a.full_name.localeCompare(b.full_name, 'es'));
+          }
+        }
         const rows = await supabaseRequest('/rest/v1/fichas?select=*&order=full_name.asc');
-        return (Array.isArray(rows) ? rows : []).map(normalizeFicha);
+        const list = (Array.isArray(rows) ? rows : []).map(normalizeFicha);
+        const freshMap = {};
+        list.forEach((f) => { if (f && f.id) freshMap[f.id] = f; });
+        await idbSet('fichas_cache_v1', freshMap);
+        return list;
       } catch (_) {
-        return [];
+        const cachedMap = (await idbGet('fichas_cache_v1')) || {};
+        return Object.values(cachedMap).sort((a, b) => a.full_name.localeCompare(b.full_name, 'es'));
       }
     }
     return readJSON(KEYS.FICHAS, [])
@@ -9139,11 +9641,17 @@ window.RoperiaDB = (() => {
 
     const user = getCurrentUser();
     let existingManualComplete = Boolean(data.manual_complete);
-    if (data.id && data.manual_complete === undefined) {
+    let existingProv = data.provincia_procedencia;
+    let existingLoc = data.localidad_procedencia;
+    if (data.id && (data.manual_complete === undefined || existingProv === undefined || existingLoc === undefined)) {
       try {
         const allPrev = await listFichas();
         const prev = allPrev.find((f) => f.id === data.id);
-        if (prev) existingManualComplete = Boolean(prev.manual_complete);
+        if (prev) {
+          if (data.manual_complete === undefined) existingManualComplete = Boolean(prev.manual_complete);
+          if (existingProv === undefined) existingProv = prev.provincia_procedencia || '';
+          if (existingLoc === undefined) existingLoc = prev.localidad_procedencia || '';
+        }
       } catch (_) {}
     }
     const payload = {
@@ -9169,7 +9677,10 @@ window.RoperiaDB = (() => {
       institutions: String(data.institutions || '').trim(),
       observations: String(data.observations || '').trim(),
       photo_url: String(data.photo_url || '').trim(),
-      attachments: packFichaAttachments(data.attachments, existingManualComplete),
+      attachments: packFichaAttachments(data.attachments, existingManualComplete, {
+        provincia_procedencia: existingProv || '',
+        localidad_procedencia: existingLoc || ''
+      }),
       updated_at: new Date().toISOString()
     };
 
@@ -9211,6 +9722,14 @@ window.RoperiaDB = (() => {
       }
     }
 
+    try {
+      const fMap = Object.assign({}, (await idbGet('fichas_cache_v1')) || {});
+      if (saved && saved.id) {
+        fMap[saved.id] = saved;
+        await idbSet('fichas_cache_v1', fMap);
+      }
+    } catch (_) {}
+
     await crossSyncFichaToPerson(saved);
     return saved;
   }
@@ -9222,7 +9741,10 @@ window.RoperiaDB = (() => {
     const allF = await listFichas();
     const target = allF.find((f) => f.id === id);
     if (!target) throw new Error('Ficha no encontrada.');
-    const packed = packFichaAttachments(target.attachments, Boolean(isComplete));
+    const packed = packFichaAttachments(target.attachments, Boolean(isComplete), {
+      provincia_procedencia: target.provincia_procedencia || '',
+      localidad_procedencia: target.localidad_procedencia || ''
+    });
     const nowIso = new Date().toISOString();
     if (isCloudMode()) {
       await supabaseRequest(`/rest/v1/fichas?id=eq.${encodeURIComponent(id)}`, {
@@ -9239,11 +9761,25 @@ window.RoperiaDB = (() => {
         writeJSON(KEYS.FICHAS, list);
       }
     }
+    try {
+      const fMap = Object.assign({}, (await idbGet('fichas_cache_v1')) || {});
+      if (fMap[id]) {
+        fMap[id] = Object.assign({}, fMap[id], { manual_complete: Boolean(isComplete), updated_at: nowIso });
+        await idbSet('fichas_cache_v1', fMap);
+      }
+    } catch (_) {}
     return Boolean(isComplete);
   }
 
   async function deleteFicha(id) {
     if (!isAdmin()) throw new Error('Solo el Administrador puede eliminar fichas.');
+    try {
+      const fMap = Object.assign({}, (await idbGet('fichas_cache_v1')) || {});
+      if (id in fMap) {
+        delete fMap[id];
+        await idbSet('fichas_cache_v1', fMap);
+      }
+    } catch (_) {}
     if (isCloudMode()) {
       await supabaseRequest(`/rest/v1/fichas?id=eq.${encodeURIComponent(id)}`, { method: 'DELETE' });
       return;
@@ -9771,7 +10307,7 @@ window.RoperiaDB = (() => {
   async function listAlmacenMovements() {
     if (isCloudMode()) {
       try {
-        const rows = await supabaseRequest('/rest/v1/almacen_movements?action=not.in.(novedad,almacen_nota,actividad,organigrama,codigo_conducta)&select=*&order=created_at.desc&limit=500');
+        const rows = await supabaseRequest('/rest/v1/almacen_movements?action=not.in.(novedad,almacen_nota,actividad,organigrama,codigo_conducta,institucional_perms,product_photo)&select=*&order=created_at.desc&limit=250');
         if (Array.isArray(rows)) return rows;
       } catch (_) {}
     }
@@ -11106,21 +11642,68 @@ window.RoperiaDB = (() => {
     return { id: videoId, title: cleanTitle, link_url: cleanUrl };
   }
 
-  async function listProductPhotos() {
+  async function listProductPhotos({ forcePhotos = false } = {}) {
     if (isCloudMode()) {
       try {
-        const rows = await supabaseRequest('/rest/v1/almacen_movements?action=eq.product_photo&select=id,item_name,note,created_at&order=created_at.desc&limit=300');
-        if (Array.isArray(rows)) {
-          const map = {};
-          rows.forEach((r) => {
-            if (r && r.item_name && !(r.item_name in map)) map[r.item_name] = String(r.note || '');
+        const cachedPhotos = Object.assign({}, (await idbGet('product_photos_v1')) || {});
+        // 1. Pedir solo metadatos livianos SIN note (donde está el base64 pesado)
+        const headers = await supabaseRequest('/rest/v1/almacen_movements?action=eq.product_photo&select=id,item_name,created_at&order=created_at.desc&limit=300');
+        if (Array.isArray(headers)) {
+          const latestByKey = {};
+          headers.forEach((h) => {
+            if (h && h.item_name && !(h.item_name in latestByKey)) {
+              latestByKey[h.item_name] = h;
+            }
           });
-          const localMoves = readJSON(KEYS.ALMACEN_MOVES, []).filter((m) => m && m.action !== 'product_photo');
-          rows.forEach((r) => localMoves.push(Object.assign({ action: 'product_photo' }, r)));
-          writeJSON(KEYS.ALMACEN_MOVES, localMoves);
+          // 2. Identificar qué fotos cambiaron o no están en caché local
+          const idsToFetch = [];
+          Object.keys(latestByKey).forEach((k) => {
+            const h = latestByKey[k];
+            const c = cachedPhotos[k];
+            if (forcePhotos || !c || String(c.id || '') !== String(h.id || '') || String(c.created_at || '') !== String(h.created_at || '')) {
+              if (h.id) idsToFetch.push(h.id);
+            }
+          });
+          // Limpiar claves ya inexistentes en servidor
+          let mutated = false;
+          Object.keys(cachedPhotos).forEach((k) => {
+            if (!(k in latestByKey)) { delete cachedPhotos[k]; mutated = true; }
+          });
+          // 3. Descargar el base64 ÚNICAMENTE para fotos nuevas o modificadas
+          if (idsToFetch.length > 0) {
+            mutated = true;
+            const chunks = chunkArray(idsToFetch, 15);
+            for (const ch of chunks) {
+              const inExpr = ch.map((id) => encodeURIComponent(id)).join(',');
+              const fullRows = await supabaseRequest(`/rest/v1/almacen_movements?id=in.(${inExpr})&select=id,item_name,note,created_at`);
+              if (Array.isArray(fullRows)) {
+                fullRows.forEach((r) => {
+                  if (r && r.item_name) {
+                    cachedPhotos[r.item_name] = {
+                      id: r.id,
+                      created_at: r.created_at || '',
+                      dataUrl: String(r.note || '')
+                    };
+                  }
+                });
+              }
+            }
+          }
+          if (mutated) await idbSet('product_photos_v1', cachedPhotos);
+          const map = {};
+          Object.keys(cachedPhotos).forEach((k) => {
+            map[k] = cachedPhotos[k] ? String(cachedPhotos[k].dataUrl || '') : '';
+          });
           return map;
         }
-      } catch (_) {}
+      } catch (_) {
+        const cachedPhotos = (await idbGet('product_photos_v1')) || {};
+        if (Object.keys(cachedPhotos).length > 0) {
+          const map = {};
+          Object.keys(cachedPhotos).forEach((k) => { map[k] = String((cachedPhotos[k] && cachedPhotos[k].dataUrl) || ''); });
+          return map;
+        }
+      }
     }
     const map = {};
     readJSON(KEYS.ALMACEN_MOVES, [])
@@ -11175,7 +11758,16 @@ window.RoperiaDB = (() => {
     }
     const localMoves = readJSON(KEYS.ALMACEN_MOVES, []).filter((m) => !(m && m.action === 'product_photo' && m.item_name === key));
     if (savedRow) localMoves.push(savedRow);
-    writeJSON(KEYS.ALMACEN_MOVES, localMoves);
+    try { writeJSON(KEYS.ALMACEN_MOVES, localMoves); } catch (_) {}
+    try {
+      const cachedPhotos = Object.assign({}, (await idbGet('product_photos_v1')) || {});
+      cachedPhotos[key] = {
+        id: savedRow ? savedRow.id : generateId(),
+        created_at: savedRow ? (savedRow.created_at || rowBody.created_at) : rowBody.created_at,
+        dataUrl: String(dataUrl || '')
+      };
+      await idbSet('product_photos_v1', cachedPhotos);
+    } catch (_) {}
     return String(dataUrl || '');
   }
 
@@ -11197,7 +11789,11 @@ window.RoperiaDB = (() => {
     getTheme,
     setTheme,
     getCachedSnapshot,
+    getCachedSnapshotAsync,
     saveCachedSnapshot,
+    isSnapshotFresh,
+    ensureFreshCloudSession,
+    clearLocalCache: idbClearAll,
     isOriginalPadronPerson,
     isNewPadronPerson,
     isFichaPopulated,
@@ -11965,6 +12561,8 @@ window.RoperiaPDF = (() => {
       ['Edad / Género', `${ficha.age !== '' && ficha.age !== null && ficha.age !== undefined ? `${ficha.age} años` : '—'}   |   ${ficha.gender || '—'}`],
       ['Fecha de nacimiento', ficha.birth_date ? formatDateAR(ficha.birth_date) : '—'],
       ['Lugar de nacimiento', ficha.birth_place || '—'],
+      ['Provincia de procedencia', ficha.provincia_procedencia || '—'],
+      ['Localidad de procedencia', ficha.localidad_procedencia || '—'],
       ['Lugar donde se encuentra', ficha.current_location || '—'],
       ['Dirección de referencia', ficha.reference_address || '—'],
       ['Grupo Familiar', ficha.family_group || '—'],
@@ -13136,7 +13734,7 @@ window.RoperiaPDF = (() => {
     if (lbl) lbl.textContent = dark ? 'Modo claro' : 'Modo oscuro';
   }
 
-  function compressImageToDataURL(file, maxDim = 320, quality = 0.78) {
+  function compressImageToDataURL(file, maxDim = 280, quality = 0.65) {
     return new Promise((resolve, reject) => {
       const reader = new FileReader();
       reader.onerror = () => reject(new Error('No se pudo leer la imagen.'));
@@ -13145,12 +13743,12 @@ window.RoperiaPDF = (() => {
         img.onerror = () => reject(new Error('El archivo no es una imagen válida.'));
         img.onload = () => {
           const canvas = document.createElement('canvas');
-          if (maxDim === 320) {
-            canvas.width = 320;
-            canvas.height = 320;
+          if (maxDim === 280) {
+            canvas.width = 280;
+            canvas.height = 280;
             const ctx = canvas.getContext('2d');
             const minSide = Math.min(img.width, img.height);
-            ctx.drawImage(img, (img.width - minSide) / 2, (img.height - minSide) / 2, minSide, minSide, 0, 0, 320, 320);
+            ctx.drawImage(img, (img.width - minSide) / 2, (img.height - minSide) / 2, minSide, minSide, 0, 0, 280, 280);
           } else {
             const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
             canvas.width = Math.round(img.width * scale);
@@ -13423,20 +14021,100 @@ window.RoperiaPDF = (() => {
     renderCurrentView();
   }
 
+  let _liveSyncTimer = null;
+  let _liveSyncInFlight = false;
+  async function runLiveLightSync() {
+    if (_liveSyncInFlight) return;
+    if (!DB.isCloudMode() || !DB.getCurrentUser()) return;
+    if (typeof document !== 'undefined' && document.visibilityState === 'hidden') return;
+    // No interrumpir si hay un modal abierto o un input en edición activa
+    const anyModalOpen = Boolean(document.querySelector('.modal-backdrop:not([hidden])'));
+    if (anyModalOpen) return;
+    const activeTag = document.activeElement && document.activeElement.tagName;
+    if (activeTag === 'INPUT' || activeTag === 'TEXTAREA' || activeTag === 'SELECT') return;
+
+    _liveSyncInFlight = true;
+    try {
+      // Sincronización liviana: trae solo cambios de texto/stock/entregas y fotos NUEVAS (0 bytes de fotos ya cacheadas)
+      const [beneficiaries, allDeliveries, almacenItems, almacenFreezers, productPhotos] = await Promise.all([
+        DB.listBeneficiaries({ forcePhotos: false }).catch(() => null),
+        DB.listDeliveries().catch(() => null),
+        DB.listAlmacenItems().catch(() => null),
+        DB.listAlmacenFreezers().catch(() => null),
+        typeof DB.listProductPhotos === 'function' ? DB.listProductPhotos({ forcePhotos: false }).catch(() => null) : Promise.resolve(null)
+      ]);
+      let changed = false;
+      if (Array.isArray(beneficiaries)) { state.beneficiaries = beneficiaries; changed = true; }
+      if (Array.isArray(allDeliveries)) {
+        state.allDeliveries = allDeliveries;
+        state.dayDeliveries = allDeliveries.filter((d) => d.delivery_date === state.selectedDate);
+        changed = true;
+      }
+      if (Array.isArray(almacenItems)) { state.almacenItems = almacenItems; changed = true; }
+      if (Array.isArray(almacenFreezers)) { state.almacenFreezers = almacenFreezers; changed = true; }
+      if (productPhotos && typeof productPhotos === 'object') { state.productPhotos = productPhotos; changed = true; }
+      if (changed) {
+        if (typeof DB.saveCachedSnapshot === 'function') {
+          DB.saveCachedSnapshot({
+            savedAt: Date.now(),
+            beneficiaries: state.beneficiaries,
+            allDeliveries: state.allDeliveries,
+            fichas: state.fichas,
+            almacenItems: state.almacenItems,
+            almacenFreezers: state.almacenFreezers,
+            almacenMovements: state.almacenMovements,
+            novedades: state.novedades,
+            almacenNotas: state.almacenNotas,
+            agendaActivities: state.agendaActivities,
+            organigrama: state.organigrama,
+            codigoConducta: state.codigoConducta && Array.isArray(state.codigoConducta.items) ? state.codigoConducta.items : null,
+            productPhotos: state.productPhotos
+          });
+        }
+        renderCurrentView();
+      }
+    } catch (_) {
+    } finally {
+      _liveSyncInFlight = false;
+    }
+  }
+
+  function startLiveLightSyncLoop() {
+    if (_liveSyncTimer) return;
+    _liveSyncTimer = setInterval(runLiveLightSync, 30000);
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') runLiveLightSync();
+    });
+  }
+
   let _bgMaintenanceRan = false;
-  async function loadAllData() {
-    // 1. Pintar al instante desde caché local (elimina espera inicial de ~4s)
-    if (!state.hasHydratedCache && typeof DB.getCachedSnapshot === 'function') {
+  let _loadAllRetryTimer = null;
+  async function loadAllData({ force = false, forcePhotos = false, _retryCount = 0 } = {}) {
+    // 1. Pintar al instante desde caché local (IndexedDB con personas, productos y TODAS las fotos)
+    const isInitialLoad = !state.hasHydratedCache;
+    if (isInitialLoad) {
       state.hasHydratedCache = true;
-      const snap = DB.getCachedSnapshot();
-      if (snap) {
-        applyLoadedDataToState(snap);
+      let hydratedSnap = null;
+      if (typeof DB.getCachedSnapshotAsync === 'function') {
+        hydratedSnap = await DB.getCachedSnapshotAsync().catch(() => null);
+      } else if (typeof DB.getCachedSnapshot === 'function') {
+        hydratedSnap = DB.getCachedSnapshot();
+      }
+      if (hydratedSnap) {
+        applyLoadedDataToState(hydratedSnap);
         maybeShowWelcomeRemindersOverlay();
       }
     }
 
-    // 2. Verificar permisos y traer todas las tablas EN PARALELO
+    // 1.5 Asegurar sesión cloud fresca (evita 401/JWT vencido al entrar con ingreso rápido o huella)
+    if (DB.isCloudMode() && typeof DB.ensureFreshCloudSession === 'function') {
+      await DB.ensureFreshCloudSession(false).catch(() => {});
+    }
+
+    // 2. Sincronizar en tiempo real SIN re-descargar fotos que ya están en caché local
     try {
+      let beneficiariesFailed = false;
+      let deliveriesFailed = false;
       const [
         permResult,
         beneficiariesRaw,
@@ -13453,18 +14131,18 @@ window.RoperiaPDF = (() => {
         productPhotos
       ] = await Promise.all([
         DB.refreshCurrentUserPermissions().catch((err) => ({ __err: err })),
-        DB.listBeneficiaries().catch(() => []),
-        DB.listDeliveries().catch(() => []),
-        DB.listAlmacenItems().catch(() => []),
-        DB.listAlmacenFreezers().catch(() => []),
-        DB.listAlmacenMovements().catch(() => []),
-        DB.listRoperiaNovedades().catch(() => []),
-        DB.listAlmacenNotas().catch(() => []),
-        DB.listFichas().catch(() => []),
-        typeof DB.listAgendaActivities === 'function' ? DB.listAgendaActivities().catch(() => []) : Promise.resolve([]),
-        typeof DB.getOrganigrama === 'function' ? DB.getOrganigrama().catch(() => null) : Promise.resolve(null),
-        typeof DB.getCodigoConducta === 'function' ? DB.getCodigoConducta().catch(() => null) : Promise.resolve(null),
-        typeof DB.listProductPhotos === 'function' ? DB.listProductPhotos().catch(() => ({})) : Promise.resolve({})
+        DB.listBeneficiaries({ forcePhotos }).catch(() => { beneficiariesFailed = true; return state.beneficiaries || []; }),
+        DB.listDeliveries().catch(() => { deliveriesFailed = true; return state.allDeliveries || []; }),
+        DB.listAlmacenItems().catch(() => state.almacenItems || []),
+        DB.listAlmacenFreezers().catch(() => state.almacenFreezers || []),
+        DB.listAlmacenMovements().catch(() => state.almacenMovements || []),
+        DB.listRoperiaNovedades().catch(() => state.novedades || []),
+        DB.listAlmacenNotas().catch(() => state.almacenNotas || []),
+        DB.listFichas({ forcePhotos }).catch(() => state.fichas || []),
+        typeof DB.listAgendaActivities === 'function' ? DB.listAgendaActivities().catch(() => state.agendaActivities || []) : Promise.resolve([]),
+        typeof DB.getOrganigrama === 'function' ? DB.getOrganigrama().catch(() => state.organigrama || null) : Promise.resolve(null),
+        typeof DB.getCodigoConducta === 'function' ? DB.getCodigoConducta().catch(() => state.codigoConducta || null) : Promise.resolve(null),
+        typeof DB.listProductPhotos === 'function' ? DB.listProductPhotos({ forcePhotos }).catch(() => state.productPhotos || {}) : Promise.resolve({})
       ]);
 
       if (permResult && permResult.__err) {
@@ -13477,14 +14155,27 @@ window.RoperiaPDF = (() => {
       }
 
       let beneficiaries = beneficiariesRaw;
-      if (DB.isCloudMode() && beneficiaries.length === 0) {
+      // Solo sembrar el padrón inicial si la consulta a la nube RESPONDIÓ bien y realmente vino vacía (nunca si hubo error de red/auth)
+      if (!beneficiariesFailed && DB.isCloudMode() && beneficiaries.length === 0) {
         try {
           const seeded = await DB.syncInitialPadronToActiveStore();
-          if (seeded > 0) beneficiaries = await DB.listBeneficiaries();
+          if (seeded > 0) beneficiaries = await DB.listBeneficiaries({ forcePhotos });
         } catch (_) {}
       }
 
+      // Si falló la carga de Padrón o Ropería y todavía quedó vacío, reintentar automáticamente una vez en 2.5 s
+      if ((beneficiariesFailed || deliveriesFailed) && _retryCount < 2) {
+        if (beneficiaries.length === 0) {
+          toast('Reconectando para cargar Padrón y Ropería...');
+        }
+        if (_loadAllRetryTimer) clearTimeout(_loadAllRetryTimer);
+        _loadAllRetryTimer = setTimeout(() => {
+          loadAllData({ force: true, forcePhotos: false, _retryCount: _retryCount + 1 });
+        }, 2200);
+      }
+
       const freshSnap = {
+        savedAt: Date.now(),
         beneficiaries,
         allDeliveries,
         fichas,
@@ -13499,9 +14190,12 @@ window.RoperiaPDF = (() => {
         productPhotos
       };
       applyLoadedDataToState(Object.assign({}, freshSnap, { codigoConducta }));
-      if (typeof DB.saveCachedSnapshot === 'function') DB.saveCachedSnapshot(freshSnap);
+      if (!beneficiariesFailed && typeof DB.saveCachedSnapshot === 'function') {
+        DB.saveCachedSnapshot(freshSnap);
+      }
       if (DB.isAdmin()) refreshAdminNotificationsBadge();
       if (!state.remindersDismissedThisSession) maybeShowWelcomeRemindersOverlay();
+      startLiveLightSyncLoop();
 
       // 3. Tareas únicas de mantenimiento en segundo plano (sin bloquear la carga inicial)
       if (!_bgMaintenanceRan) {
@@ -14582,6 +15276,10 @@ window.RoperiaPDF = (() => {
     document.getElementById('ficha-phone').value = ficha.phone || '';
     document.getElementById('ficha-birthdate').value = ficha.birth_date || '';
     document.getElementById('ficha-birthplace').value = ficha.birth_place || '';
+    const provEl = document.getElementById('ficha-provincia-procedencia');
+    if (provEl) provEl.value = ficha.provincia_procedencia || '';
+    const locEl = document.getElementById('ficha-localidad-procedencia');
+    if (locEl) locEl.value = ficha.localidad_procedencia || '';
     document.getElementById('ficha-location').value = ficha.current_location || '';
     document.getElementById('ficha-ref-address').value = ficha.reference_address || '';
     document.getElementById('ficha-family').value = ficha.family_group || '';
@@ -14653,6 +15351,8 @@ window.RoperiaPDF = (() => {
         ${fieldRow('Teléfono celular', f.phone)}
         ${fieldRow('Fecha de nacimiento', f.birth_date ? formatShortAR(f.birth_date) : '—')}
         ${fieldRow('Lugar de nacimiento', f.birth_place)}
+        ${fieldRow('Provincia de procedencia', f.provincia_procedencia)}
+        ${fieldRow('Localidad de procedencia', f.localidad_procedencia)}
         ${fieldRow('Lugar donde se encuentra', f.current_location)}
         ${fieldRow('Dirección de referencia', f.reference_address)}
         ${fieldRow('Grupo Familiar', f.family_group)}
@@ -17953,6 +18653,15 @@ window.RoperiaPDF = (() => {
         renderWelcomeRemindersOverlay(true);
       };
     }
+    const menuSync = document.getElementById('menu-item-sync');
+    if (menuSync) {
+      menuSync.onclick = async () => {
+        closeTopDropdown();
+        toast('Sincronizando datos y fotos con la nube...');
+        await loadAllData({ force: true, forcePhotos: true });
+        toast('Datos y fotos actualizados en caché local.', 'success');
+      };
+    }
     document.getElementById('btn-open-admin-from-alert').onclick = () => switchView('admin');
     document.getElementById('menu-item-config').onclick = () => switchView('config');
     document.getElementById('menu-item-dark').onclick = () => {
@@ -18608,7 +19317,7 @@ window.RoperiaPDF = (() => {
               const img = new Image();
               img.onerror = () => reject(new Error('Imagen no válida.'));
               img.onload = () => {
-                const maxSide = 480;
+                const maxSide = 360;
                 const scale = Math.min(1, maxSide / Math.max(img.width || 1, img.height || 1));
                 const w = Math.max(1, Math.round(img.width * scale));
                 const h = Math.max(1, Math.round(img.height * scale));
@@ -18616,7 +19325,7 @@ window.RoperiaPDF = (() => {
                 canvas.width = w;
                 canvas.height = h;
                 canvas.getContext('2d').drawImage(img, 0, 0, w, h);
-                resolve(canvas.toDataURL('image/jpeg', 0.72));
+                resolve(canvas.toDataURL('image/jpeg', 0.65));
               };
               img.src = reader.result;
             };
@@ -18779,6 +19488,8 @@ window.RoperiaPDF = (() => {
           phone: document.getElementById('ficha-phone').value,
           birth_date: document.getElementById('ficha-birthdate').value,
           birth_place: document.getElementById('ficha-birthplace').value,
+          provincia_procedencia: (document.getElementById('ficha-provincia-procedencia') || {}).value || '',
+          localidad_procedencia: (document.getElementById('ficha-localidad-procedencia') || {}).value || '',
           current_location: document.getElementById('ficha-location').value,
           reference_address: document.getElementById('ficha-ref-address').value,
           family_group: document.getElementById('ficha-family').value,
