@@ -11,12 +11,12 @@
 
   <title>Obra Bañadores</title>
 
-  <link rel="manifest" href="/manifest.webmanifest?v=43" />
-  <link rel="shortcut icon" href="/favicon.ico?v=43" />
-  <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png?v=43" />
-  <link rel="icon" type="image/png" sizes="512x512" href="/icons/icon-512.png?v=43" />
-  <link rel="icon" type="image/svg+xml" href="/icons/icon.svg?v=43" />
-  <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png?v=43" />
+  <link rel="manifest" href="/manifest.webmanifest?v=45" />
+  <link rel="shortcut icon" href="/favicon.ico?v=45" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png?v=45" />
+  <link rel="icon" type="image/png" sizes="512x512" href="/icons/icon-512.png?v=45" />
+  <link rel="icon" type="image/svg+xml" href="/icons/icon.svg?v=45" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png?v=45" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -4864,15 +4864,15 @@ h1, h2, h3, h4 {
                     </select>
                   </div>
                   <div class="field">
-                    <label for="ficha-en-salta-num">¿Desde cuándo se encuentra en Salta?</label>
-                    <div class="ficha-time-combo">
-                      <input id="ficha-en-salta-num" type="number" min="0" max="120" inputmode="numeric" placeholder="Nº" />
-                      <select id="ficha-en-salta-unidad" class="select-input ficha-select-chevron" aria-label="Unidad de tiempo en Salta">
-                        <option value="">— Mes / Año —</option>
-                        <option value="meses">Mes(es)</option>
-                        <option value="años">Año(s)</option>
-                      </select>
-                    </div>
+                    <label for="ficha-en-salta-rango">¿Desde cuándo se encuentra en Salta?</label>
+                    <select id="ficha-en-salta-rango" class="select-input ficha-select-chevron">
+                      <option value="">— Seleccionar —</option>
+                      <option value="Menos de 1 mes">Menos de 1 mes</option>
+                      <option value="1 a 12 meses">1 a 12 meses</option>
+                      <option value="Más de 1 año">Más de 1 año</option>
+                      <option value="Desde siempre">Desde siempre</option>
+                      <option value="Ns/Nc">Ns/Nc</option>
+                    </select>
                   </div>
                   <div class="field">
                     <label for="ficha-en-calle-num">¿Desde cuándo se encuentra en situación de calle?</label>
@@ -8845,6 +8845,7 @@ window.RoperiaDB = (() => {
     let manualComplete = false;
     let provinciaProcedencia = '';
     let localidadProcedencia = '';
+    let enSaltaRango = '';
     let enSaltaNum = '';
     let enSaltaUnidad = '';
     let enCalleNum = '';
@@ -8858,6 +8859,7 @@ window.RoperiaDB = (() => {
         if (item.manual_complete === true) manualComplete = true;
         if (typeof item.provincia_procedencia === 'string' && item.provincia_procedencia.trim()) provinciaProcedencia = item.provincia_procedencia.trim();
         if (typeof item.localidad_procedencia === 'string' && item.localidad_procedencia.trim()) localidadProcedencia = item.localidad_procedencia.trim();
+        if (typeof item.en_salta_rango === 'string' && item.en_salta_rango.trim()) enSaltaRango = item.en_salta_rango.trim();
         if (item.en_salta_num !== undefined && item.en_salta_num !== null && String(item.en_salta_num).trim() !== '') enSaltaNum = String(item.en_salta_num).trim();
         if (typeof item.en_salta_unidad === 'string' && item.en_salta_unidad.trim()) enSaltaUnidad = item.en_salta_unidad.trim();
         if (item.en_calle_num !== undefined && item.en_calle_num !== null && String(item.en_calle_num).trim() !== '') enCalleNum = String(item.en_calle_num).trim();
@@ -8874,6 +8876,7 @@ window.RoperiaDB = (() => {
       manual_complete: manualComplete,
       provincia_procedencia: provinciaProcedencia,
       localidad_procedencia: localidadProcedencia,
+      en_salta_rango: enSaltaRango,
       en_salta_num: enSaltaNum,
       en_salta_unidad: enSaltaUnidad,
       en_calle_num: enCalleNum,
@@ -8889,6 +8892,7 @@ window.RoperiaDB = (() => {
     const metaFields = {
       provincia_procedencia: String((extraMeta && extraMeta.provincia_procedencia) || '').trim(),
       localidad_procedencia: String((extraMeta && extraMeta.localidad_procedencia) || '').trim(),
+      en_salta_rango: String((extraMeta && extraMeta.en_salta_rango) || '').trim(),
       en_salta_num: String((extraMeta && extraMeta.en_salta_num) ?? '').trim(),
       en_salta_unidad: String((extraMeta && extraMeta.en_salta_unidad) || '').trim(),
       en_calle_num: String((extraMeta && extraMeta.en_calle_num) ?? '').trim(),
@@ -8929,6 +8933,7 @@ window.RoperiaDB = (() => {
       birth_place: String(raw.birth_place || '').trim(),
       provincia_procedencia: pickStr('provincia_procedencia'),
       localidad_procedencia: pickStr('localidad_procedencia'),
+      en_salta_rango: pickStr('en_salta_rango'),
       en_salta_num: pickStr('en_salta_num'),
       en_salta_unidad: pickStr('en_salta_unidad'),
       en_calle_num: pickStr('en_calle_num'),
@@ -8958,7 +8963,7 @@ window.RoperiaDB = (() => {
   function isFichaPopulated(f) {
     if (!f) return false;
     if (f.manual_complete) return true;
-    const fields = ['dni', 'dni_status', 'cuil', 'phone', 'birth_date', 'birth_place', 'provincia_procedencia', 'localidad_procedencia', 'en_salta_num', 'en_calle_num', 'primera_vez_calle', 'calle_anterior_num', 'current_location', 'reference_address', 'family_group', 'family_phone', 'health', 'education', 'trade', 'jobs', 'institutions', 'observations', 'photo_url'];
+    const fields = ['dni', 'dni_status', 'cuil', 'phone', 'birth_date', 'birth_place', 'provincia_procedencia', 'localidad_procedencia', 'en_salta_rango', 'en_salta_num', 'en_calle_num', 'primera_vez_calle', 'calle_anterior_num', 'current_location', 'reference_address', 'family_group', 'family_phone', 'health', 'education', 'trade', 'jobs', 'institutions', 'observations', 'photo_url'];
     if (fields.some((k) => Boolean(String(f[k] || '').trim()))) return true;
     if (f.age !== '' && f.age !== null && f.age !== undefined) return true;
     if (Array.isArray(f.attachments) && f.attachments.some((a) => a && !a.__meta)) return true;
@@ -9754,7 +9759,7 @@ window.RoperiaDB = (() => {
 
     const user = getCurrentUser();
     let existingManualComplete = Boolean(data.manual_complete);
-    const extraKeys = ['provincia_procedencia', 'localidad_procedencia', 'en_salta_num', 'en_salta_unidad', 'en_calle_num', 'en_calle_unidad', 'primera_vez_calle', 'calle_anterior_num', 'calle_anterior_unidad'];
+    const extraKeys = ['provincia_procedencia', 'localidad_procedencia', 'en_salta_rango', 'en_salta_num', 'en_salta_unidad', 'en_calle_num', 'en_calle_unidad', 'primera_vez_calle', 'calle_anterior_num', 'calle_anterior_unidad'];
     const mergedExtra = {};
     extraKeys.forEach((k) => { mergedExtra[k] = data[k]; });
     const needsPrevLookup = data.id && (data.manual_complete === undefined || extraKeys.some((k) => mergedExtra[k] === undefined));
@@ -9855,6 +9860,7 @@ window.RoperiaDB = (() => {
     const packed = packFichaAttachments(target.attachments, Boolean(isComplete), {
       provincia_procedencia: target.provincia_procedencia || '',
       localidad_procedencia: target.localidad_procedencia || '',
+      en_salta_rango: target.en_salta_rango || '',
       en_salta_num: target.en_salta_num || '',
       en_salta_unidad: target.en_salta_unidad || '',
       en_calle_num: target.en_calle_num || '',
@@ -12690,7 +12696,7 @@ window.RoperiaPDF = (() => {
       ['Lugar de nacimiento', ficha.birth_place || '—'],
       ['Provincia de procedencia', ficha.provincia_procedencia || '—'],
       ['Localidad de procedencia', ficha.localidad_procedencia || '—'],
-      ['¿Desde cuándo está en Salta?', fmtTiempo(ficha.en_salta_num, ficha.en_salta_unidad)],
+      ['¿Desde cuándo está en Salta?', ficha.en_salta_rango || fmtTiempo(ficha.en_salta_num, ficha.en_salta_unidad)],
       ['¿Desde cuándo en situación de calle?', fmtTiempo(ficha.en_calle_num, ficha.en_calle_unidad)],
       ['¿Primera vez en esta situación?', ficha.primera_vez_calle || '—'],
       ['Si ya atravesó antes, ¿cuánto tiempo?', ficha.primera_vez_calle === 'Sí' ? 'No aplica' : fmtTiempo(ficha.calle_anterior_num, ficha.calle_anterior_unidad)],
@@ -15312,11 +15318,40 @@ window.RoperiaPDF = (() => {
       allFichas.map((f) => toTotalMonths(f.en_calle_num, f.en_calle_unidad)),
       ['#f59e0b', '#ea580c', '#dc2626', '#991b1b']
     );
-    renderDurationChart(
-      'ficha-chart-tiempo-salta',
-      allFichas.map((f) => toTotalMonths(f.en_salta_num, f.en_salta_unidad)),
-      ['#38bdf8', '#0284c7', '#273576', '#1e1b4b']
-    );
+
+    // Tiempo de permanencia en Salta (5 categorías simplificadas)
+    const saltaEl = document.getElementById('ficha-chart-tiempo-salta');
+    if (saltaEl) {
+      const saltaRows = [
+        ['Menos de 1 mes', '#38bdf8'],
+        ['1 a 12 meses', '#0284c7'],
+        ['Más de 1 año', '#273576'],
+        ['Desde siempre', '#16804d'],
+        ['Ns/Nc', '#d97736'],
+        ['Sin relevar', '#9CA3AF']
+      ];
+      const saltaCounts = {};
+      saltaRows.forEach(([k]) => { saltaCounts[k] = 0; });
+      allFichas.forEach((f) => {
+        const val = String(f.en_salta_rango || '').trim();
+        if (val && saltaCounts[val] !== undefined) {
+          saltaCounts[val] += 1;
+        } else {
+          saltaCounts['Sin relevar'] += 1;
+        }
+      });
+      const maxS = Math.max(1, ...saltaRows.map(([k]) => saltaCounts[k] || 0));
+      saltaEl.innerHTML = saltaRows.map(([lbl, col]) => {
+        const v = saltaCounts[lbl] || 0;
+        const pct = totalF ? Math.round((v / totalF) * 100) : 0;
+        return `
+          <div class="hbar-row">
+            <span class="hbar-label"><span>${lbl}</span></span>
+            <div class="hbar-track"><div class="hbar-fill" style="width:${Math.round((v / maxS) * 100)}%;background:${col};"></div></div>
+            <span class="hbar-val" style="min-width:74px;">${v} (${pct}%)</span>
+          </div>`;
+      }).join('');
+    }
 
     // Fechas de relevamiento + tiempo previo en calle (para reincidencia)
     const fechasEl = document.getElementById('ficha-chart-fechas-calle');
@@ -15560,8 +15595,7 @@ window.RoperiaPDF = (() => {
     const locEl = document.getElementById('ficha-localidad-procedencia');
     if (locEl) locEl.value = ficha.localidad_procedencia || '';
     const setVal = (id, val) => { const el = document.getElementById(id); if (el) el.value = val || ''; };
-    setVal('ficha-en-salta-num', ficha.en_salta_num);
-    setVal('ficha-en-salta-unidad', ficha.en_salta_unidad);
+    setVal('ficha-en-salta-rango', ficha.en_salta_rango);
     setVal('ficha-en-calle-num', ficha.en_calle_num);
     setVal('ficha-en-calle-unidad', ficha.en_calle_unidad);
     setVal('ficha-primera-vez-calle', ficha.primera_vez_calle);
@@ -15641,7 +15675,7 @@ window.RoperiaPDF = (() => {
         ${fieldRow('Lugar de nacimiento', f.birth_place)}
         ${fieldRow('Provincia de procedencia', f.provincia_procedencia)}
         ${fieldRow('Localidad de procedencia', f.localidad_procedencia)}
-        ${fieldRow('¿Desde cuándo se encuentra en Salta?', formatTiempoUnidad(f.en_salta_num, f.en_salta_unidad))}
+        ${fieldRow('¿Desde cuándo se encuentra en Salta?', f.en_salta_rango || formatTiempoUnidad(f.en_salta_num, f.en_salta_unidad))}
         ${fieldRow('¿Desde cuándo se encuentra en situación de calle?', formatTiempoUnidad(f.en_calle_num, f.en_calle_unidad))}
         ${fieldRow('¿Primera vez en esta situación?', f.primera_vez_calle)}
         ${f.primera_vez_calle !== 'Sí' ? fieldRow('Si ya atravesó antes, ¿durante cuánto tiempo?', formatTiempoUnidad(f.calle_anterior_num, f.calle_anterior_unidad)) : ''}
@@ -19784,8 +19818,9 @@ window.RoperiaPDF = (() => {
           birth_place: document.getElementById('ficha-birthplace').value,
           provincia_procedencia: (document.getElementById('ficha-provincia-procedencia') || {}).value || '',
           localidad_procedencia: (document.getElementById('ficha-localidad-procedencia') || {}).value || '',
-          en_salta_num: (document.getElementById('ficha-en-salta-num') || {}).value || '',
-          en_salta_unidad: (document.getElementById('ficha-en-salta-unidad') || {}).value || '',
+          en_salta_rango: (document.getElementById('ficha-en-salta-rango') || {}).value || '',
+          en_salta_num: '',
+          en_salta_unidad: '',
           en_calle_num: (document.getElementById('ficha-en-calle-num') || {}).value || '',
           en_calle_unidad: (document.getElementById('ficha-en-calle-unidad') || {}).value || '',
           primera_vez_calle: (document.getElementById('ficha-primera-vez-calle') || {}).value || '',
